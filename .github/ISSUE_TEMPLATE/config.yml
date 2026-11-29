@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://elastixbend.vercel.app/
+    about: Guides, reference, and copy-paste recipes before opening an issue.

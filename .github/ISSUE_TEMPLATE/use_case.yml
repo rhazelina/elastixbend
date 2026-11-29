@@ -1,0 +1,67 @@
+name: Show your use case
+description: Tell us where the band ships. This shapes what gets built next.
+title: "[Use case]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is not a support request. It is a way to tell us what elastixbend looks like in the
+        wild, so the next release solves real pages instead of hypothetical ones.
+
+  - type: input
+    id: project
+    attributes:
+      label: Project or page
+      description: A public link if you have one, or just a name.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: preset
+    attributes:
+      label: Preset you use
+      options:
+        - edge
+        - surface
+        - drag
+        - Several
+    validations:
+      required: true
+
+  - type: dropdown
+    id: container
+    attributes:
+      label: Where it runs
+      options:
+        - Document page
+        - Horizontal gallery or carousel
+        - Modal or chat panel
+        - Kanban or list
+        - A single card or sheet
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Framework, axis, and any CSS the interaction needs.
+    validations:
+      required: true
+
+  - type: textarea
+    id: delight
+    attributes:
+      label: What works well
+    validations:
+      required: false
+
+  - type: textarea
+    id: friction
+    attributes:
+      label: What still gets in the way
+      description: This is the part we read most closely.
+    validations:
+      required: false

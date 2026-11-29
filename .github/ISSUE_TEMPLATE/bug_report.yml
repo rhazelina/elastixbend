@@ -1,0 +1,79 @@
+name: Bug report
+description: Something behaves differently from the documented contract.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. A short reproduction is more useful than a long description.
+        The library never writes scroll position and never cancels a gesture, so please say which
+        browser and which preset you used.
+
+  - type: input
+    id: version
+    attributes:
+      label: elastixbend version
+      description: The version from `npm ls elastixbend` or the package-lock file.
+      placeholder: 0.4.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: preset
+    attributes:
+      label: Preset
+      options:
+        - edge
+        - surface
+        - drag
+        - not using a preset / not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chromium / Chrome
+        - Firefox
+        - Safari / WebKit
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: One or two sentences.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: "Include any console warning from `debug: true`."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: A link, a short snippet, or the exact steps. Keep the page as small as possible.
+      render: ts
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I am not using a smooth-scroll library, or I have said which one.
+          required: false
+        - label: 'I checked that the target is the scroll container when using `scroller: "self"`.'
+          required: false

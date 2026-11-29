@@ -86,6 +86,7 @@ export default defineConfig({
         activeMatch: "/reference/",
       },
       { text: "Changelog", link: `${repo}/blob/main/CHANGELOG.md` },
+      { text: "Feedback", link: `${repo}/issues/new/choose` },
     ],
 
     sidebar: {

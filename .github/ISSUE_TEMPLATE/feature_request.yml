@@ -1,0 +1,58 @@
+name: Feature request
+description: A capability that would let you use elastixbend in a new situation.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the situation first and the API second. The package stays small on purpose,
+        so a use case that needs a new option is more useful than a name for that option.
+
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you building
+      description: The page, component, or interaction, and who uses it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: gap
+    attributes:
+      label: What currently blocks you
+      description: What you tried and where it stopped working.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Core preset or geometry
+        - React binding
+        - Documentation or recipe
+        - Packaging or framework subpath
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: sketch
+    attributes:
+      label: API sketch, optional
+      description: A few lines are enough. No need to design the whole thing.
+      render: ts
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: alternatives
+    attributes:
+      label: Constraints
+      options:
+        - label: This can be solved in application code or CSS without a library change.
+          required: false
+        - label: I would accept a documentation recipe instead of a new option.
+          required: false

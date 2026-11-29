@@ -12,6 +12,9 @@ hero:
     - theme: alt
       text: API reference
       link: /reference/options
+    - theme: alt
+      text: Share your use case
+      link: https://github.com/rhazelina/elastixbend/issues/new/choose
 
 features:
   - title: Never hijacks scroll
