@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { hasScrollableAncestor } from "../src/scrollTree";
+import { afterEach, describe, expect, it } from "vitest";
+import { hasForeignScroller, hasScrollableAncestor, registerScroller } from "../src/scrollTree";
 
 function scroller(style: Partial<CSSStyleDeclaration>, range: number): HTMLElement {
   const element = document.createElement("div");
@@ -64,5 +64,52 @@ describe("hasScrollableAncestor", () => {
 
   it("returns false for a detached target", () => {
     expect(hasScrollableAncestor(null, "y", 120)).toBe(false);
+  });
+});
+
+describe("self-scroller ownership", () => {
+  afterEach(() => {
+    document.body.innerHTML = "";
+  });
+
+  it("claims a gesture inside a registered scroller", () => {
+    const outer = document.createElement("div");
+    const inner = document.createElement("span");
+    outer.appendChild(inner);
+    document.body.appendChild(outer);
+    const unregister = registerScroller(outer);
+
+    expect(hasForeignScroller(inner, document.body)).toBe(true);
+    unregister();
+    expect(hasForeignScroller(inner, document.body)).toBe(false);
+  });
+
+  it("does not claim a gesture against its own scroller", () => {
+    const outer = document.createElement("div");
+    const inner = document.createElement("span");
+    outer.appendChild(inner);
+    document.body.appendChild(outer);
+    const unregister = registerScroller(outer);
+
+    expect(hasForeignScroller(inner, outer)).toBe(false);
+    unregister();
+  });
+
+  it("lets the nearest registered scroller win", () => {
+    const outer = document.createElement("div");
+    const inner = document.createElement("div");
+    const leaf = document.createElement("span");
+    outer.appendChild(inner);
+    inner.appendChild(leaf);
+    document.body.appendChild(outer);
+
+    const releaseOuter = registerScroller(outer);
+    const releaseInner = registerScroller(inner);
+
+    expect(hasForeignScroller(leaf, outer)).toBe(true);
+    expect(hasForeignScroller(leaf, inner)).toBe(false);
+
+    releaseInner();
+    releaseOuter();
   });
 });

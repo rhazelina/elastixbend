@@ -6,11 +6,27 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `scroller: "self"` makes the `edge` preset read an element's own scroll range,
+  so galleries, carousels, kanban columns, and modal lists get the same band.
+  The transform renderer moves the scroll container itself, which keeps its
+  `scrollWidth` and `scrollHeight` stable during a pull.
+- Gesture ownership between bands. A registered self-scroller claims the wheel
+  and touch gestures that start inside it, even at an edge, so scroll chaining
+  cannot pull two bands at once. The nearest instance wins.
+- `threshold` with `ratio` and `velocity`, plus `state.progress`, `state.armed`,
+  `onArm`, and `onRelease`. These are the primitives for pull to refresh and
+  swipe to dismiss. The spring and input handling are unchanged.
+- `autoTouchAction` for `drag`, an opt-in that sets and restores
+  `touch-action: none`. The default still leaves the declaration to your CSS.
+- Five copy-paste recipes and guides for scrolling containers and limitations.
+
 ### Changed
 
 - Lint now runs as part of `npm run verify`, so it also gates `prepublishOnly`.
-- Updated size figures to 4.06 kB brotli for the core and 4.52 kB for the React
-  binding plus core.
+- Updated size figures to 4.42 kB brotli for the core and 4.88 kB for the React
+  binding plus core, after the new options landed under the 5 kB budget.
 
 ### Fixed
 

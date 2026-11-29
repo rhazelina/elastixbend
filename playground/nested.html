@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>elastixbend · nested scroller</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <strong>nested</strong>
+      <span>galeri lokal dan halaman, masing-masing punya band</span>
+      <span class="grow"></span>
+      <a href="/">semua preset</a>
+    </header>
+
+    <main id="page-stage">
+      <div class="page">
+        <h1>Dua scroller, satu gestur</h1>
+        <p>
+          Gulir galeri sampai ujungnya, lalu terus gulir ke samping. Hanya band
+          galeri yang bergerak. Di luar galeri, band halaman yang bekerja.
+        </p>
+        <p class="note">
+          Galeri memakai <code>scroller: "self"</code>. Transform menimpa elemen
+          viewport-nya sendiri, sehingga <code>scrollWidth</code> tidak ikut
+          membesar saat tarikan berjalan.
+        </p>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <div class="gallery-track">
+          <div class="gallery-panel">01</div>
+          <div class="gallery-panel">02</div>
+          <div class="gallery-panel">03</div>
+          <div class="gallery-panel">04</div>
+          <div class="gallery-panel">05</div>
+        </div>
+      </div>
+
+      <div class="page">
+        <div class="spacer"></div>
+        <p id="bottom-marker">Ujung halaman. Gulir ke bawah untuk band halaman.</p>
+        <div class="spacer"></div>
+      </div>
+    </main>
+
+    <dl class="readout" aria-live="off" id="readout">
+      <dt>page pull</dt>
+      <dd><b id="page-pull">0.00</b> px</dd>
+      <dt>gallery pull</dt>
+      <dd><b id="gallery-pull">0.00</b> px</dd>
+      <dt>phase</dt>
+      <dd><b id="phase">idle</b></dd>
+    </dl>
+
+    <script type="module" src="/demo/nested.ts"></script>
+  </body>
+</html>

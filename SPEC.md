@@ -1,8 +1,8 @@
 # elastixbend: specification
 
-Version: `0.4.0`. This document is the contract. Anything not written here is not
-promised, including internals, file layout, and the exact numbers behind the
-defaults.
+Version: `0.5.0` (unreleased). This document is the contract. Anything not
+written here is not promised, including internals, file layout, and the exact
+numbers behind the defaults. The published package version follows at release.
 
 ## 1. What it is
 
@@ -20,7 +20,7 @@ These are invariants, not defaults. Code that breaks one is a bug.
 |---|---|
 | C1 | Never call `preventDefault` on `wheel`, `touchstart`, `touchmove`, `touchend`, or `pointerdown`. Every listener the library installs for input is registered `{ passive: true }`. |
 | C2 | Never write scroll position. No `scrollTo`, `scrollBy`, `scrollIntoView`, `scrollTop`, or `scrollLeft` assignment. |
-| C3 | Never set `touch-action` or `overscroll-behavior` to suppress native behaviour. |
+| C3 | Never set `touch-action` or `overscroll-behavior` by default. An explicit `autoTouchAction: true` may set and restore `touch-action: none` on the target; `overscroll-behavior` is always the page's. |
 | C4 | Never assume it is the only scroll effect on the page. A smooth-scroll library may run alongside it. |
 | C5 | Zero runtime dependencies. React is an optional peer, only for the `elastixbend/react` subpath. |
 | C6 | No layout read inside a frame tick. Layout is measured on resize, never polled. |
@@ -65,6 +65,11 @@ interface BendOptions {
   lagFactor?: number;                 // default 0.04, `surface` only
   drag?: "element";                   // default "element", `drag` only
   dragMaxRatio?: number;              // default 0.22, `drag` only
+  autoTouchAction?: boolean;          // default false, `drag` only, set and restore
+  scroller?: "document" | "self";     // default "document"
+  threshold?: { ratio?: number; velocity?: number }; // off when both are absent
+  onArm?: (state: BendState) => void;
+  onRelease?: (state: BendState) => void;
   ignore?: (element: Element) => boolean;
   releaseDelay?: number;              // default 140 ms, `edge` only
   respectReducedMotion?: boolean;     // default true
@@ -91,6 +96,23 @@ mid-gesture starts a new gesture rather than reusing the running sum.
 short pulls feel unchanged, and long gestures approach the pull limit instead of
 pinning it.
 
+`scroller: "self"` reads the target element's `scrollTop`/`scrollLeft` and its
+own scroll range instead of the document's. The transform renderer writes to the
+target itself, which is the scroll container, so the pull cannot enlarge the
+scroll range it is measuring. A registered self-scrolling band claims gestures
+whose origin lies inside it. The nearest registered element wins.
+
+`threshold` arms a gesture when the absolute pull crosses `ratio` of the
+ceiling the preset can reach, or when release velocity reaches `velocity` in
+px/s. `onArm` fires once per arming. `onRelease` fires at gesture end with a
+copied state whose `armed` flag is still true, then the flag clears. `progress`
+is absolute pull over the same ceiling, clamped to `0..1`. Omitting both keys
+keeps the feature off; an explicit zero is a valid threshold.
+
+`autoTouchAction: true` saves inline `touch-action`, sets `none` for the
+instance's lifetime, and restores the saved value on teardown. It applies to
+`drag` only and never touches `overscroll-behavior`.
+
 ### 4.3 `BendState`
 
 ```ts
@@ -98,6 +120,8 @@ interface BendState {
   readonly pull: number;      // CSS pixels; positive = down/right
   readonly velocity: number;  // px per second
   readonly phase: "idle" | "pulling" | "settling";
+  readonly progress: number;  // absolute pull / ceiling, clamped to 0..1
+  readonly armed: boolean;    // true while past `threshold`
 }
 ```
 
@@ -145,7 +169,8 @@ the same scheduler, spring integrator, clamp, and renderer.
 
 ### 5.1 `edge`
 
-Displacement at the document edges, driven by wheel and touch.
+Displacement at the document edges, or at the edges of a `scroller: "self"`
+element, driven by wheel and touch.
 
 - At the **start** edge (top, or left on `axis: "x"`), a wheel/touch gesture
   directed further outward produces a **positive** pull (content moves down or

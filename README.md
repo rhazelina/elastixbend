@@ -88,9 +88,48 @@ All three presets follow the axis, geometry included:
 createBend(el, { preset: "edge", axis: "x" });
 ```
 
-The document has to scroll horizontally, since the limit comes from
-`scrollWidth - clientWidth`. A wide element inside a scrolling `div` will not
-drive the effect.
+The document has to scroll horizontally, since the default limit comes from
+`scrollWidth - clientWidth`. For a scrolling `div`, bind the band to that
+element with `scroller: "self"` instead.
+
+### Local scrollers
+
+`edge` can read an element's own scroll range rather than the document's:
+
+```ts
+createBend(gallery, { preset: "edge", axis: "x", scroller: "self" });
+```
+
+```css
+.gallery {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+```
+
+Pass the scroll container itself. The transform renderer moves that element,
+not its content, so the pull never enlarges its `scrollWidth`. A document-level
+band leaves gestures inside a registered self-scroller to that instance.
+
+### Thresholds
+
+A threshold turns a pull into an intent without changing the physics:
+
+```ts
+createBend(card, {
+  preset: "drag",
+  threshold: { ratio: 0.5, velocity: 900 },
+  onArm: (state) => card.classList.add("armed"),
+  onRelease: (state) => {
+    if (state.armed) dismiss(card);
+  },
+});
+```
+
+`ratio` is a fraction of the ceiling the preset can reach. `velocity` is the
+release speed in px/s. `state.progress` tracks `0..1` and `state.armed` stays
+true through the release callback. This is the primitive behind pull to refresh
+and swipe to dismiss; see the recipes in the documentation.
 
 ### Composing with your own transform
 
@@ -181,8 +220,12 @@ Read these before shipping.
    you can rubber-band.
 8. **`drag` needs `touch-action: none` from your CSS.** It is the only preset
    that claims a gesture, and it can only do that because your stylesheet gives
-   up scrolling on that one element. Nothing sets it for you.
+   up scrolling on that one element. Pass `autoTouchAction: true` if you want the
+   instance to set and restore it for you; the default stays with your CSS.
 9. **No custom presets.** The host interface is typed but not exported.
+10. **Nested `drag` targets are not reconciled.** Two instances on nested
+    elements see the same pointer. Wheel and touch on `scroller: "self"` bands
+    are claimed by the nearest instance.
 
 ---
 
@@ -195,13 +238,13 @@ Reproduce with `npm run size` and `npm run measure`.
 
 | Entry | Brotli + deps (size-limit) | Minified + gzip | Budget |
 |---|---|---|---|
-| `elastixbend` (core) | **4.06 kB** | 4.77 kB | 5 kB |
-| `elastixbend/react` (binding only) | not applicable | **0.54 kB** | 1.5 kB |
-| `elastixbend/react` (binding + core) | **4.52 kB** | 4.95 kB | 5 kB |
+| `elastixbend` (core) | **4.42 kB** | 5.15 kB | 5 kB |
+| `elastixbend/react` (binding only) | not applicable | **0.57 kB** | 1.5 kB |
+| `elastixbend/react` (binding + core) | **4.88 kB** | 5.35 kB | 5 kB |
 
-The React binding is reported two ways on purpose: on its own (0.54 kB, what it
+The React binding is reported two ways on purpose: on its own (0.57 kB, what it
 adds to a page that already imported the core) and bundled with the core
-(4.52 kB, what a React-only consumer actually ships). `size-limit` cannot express
+(4.88 kB, what a React-only consumer actually ships). `size-limit` cannot express
 the first case because the built entry shares a chunk with the core, so it is
 measured by `npm run size:react` with the chunk marked external. `size-limit`'s
 figure is brotli; the gzip column is `esbuild --bundle --minify` plus `gzip -9`.

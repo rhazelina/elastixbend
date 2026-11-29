@@ -29,4 +29,5 @@ export type {
   Resistance,
   ResistanceConfig,
   SpringConfig,
+  ThresholdConfig,
 } from "./types";

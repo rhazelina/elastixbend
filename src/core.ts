@@ -10,7 +10,7 @@ import type { PresetHost, PresetModule } from "./presets/types";
 import { createCssVarRenderer, createTransformRenderer, type Renderer } from "./renderers/index";
 import { schedule, unschedule } from "./scheduler";
 import { isScrollLocked } from "./scrollLock";
-import { hasScrollableAncestor } from "./scrollTree";
+import { hasForeignScroller, hasScrollableAncestor, registerScroller } from "./scrollTree";
 import type { BendInstance, BendOptions, BendState, Phase } from "./types";
 
 type Mode = "idle" | "pull" | "spring";
@@ -36,7 +36,7 @@ interface Engine {
  */
 export function createBend(element: HTMLElement, options: BendOptions = {}): BendInstance {
   const resolved = resolveOptions(options);
-  const state: MutableState = { pull: 0, velocity: 0, phase: "idle" };
+  const state: MutableState = { pull: 0, velocity: 0, phase: "idle", progress: 0, armed: false };
   const listeners = new Set<Listener>();
 
   let destroyed = false;
@@ -109,13 +109,22 @@ function createEngine(
   isPaused: () => boolean,
 ): Engine {
   const axis = resolved.axis;
-  const geometry = createGeometry(axis);
+  const geometry = createGeometry(axis, resolved.scroller === "self" ? element : null);
+  const unregisterScroller = resolved.scroller === "self" ? registerScroller(element) : () => {};
 
   if (resolved.render === "transform") {
     warnContractViolations(element, resolved);
   }
-  if (resolved.preset === "drag" && resolved.debug) {
+  if (resolved.preset === "drag" && resolved.debug && !resolved.autoTouchAction) {
     warnMissingTouchAction(element);
+  }
+
+  // Opt-in only. The default stays with the page, so the original contract is
+  // untouched for existing users. Store the inline value, not the computed one,
+  // so destroy restores exactly what the author wrote.
+  const previousTouchAction = element.style.touchAction;
+  if (resolved.preset === "drag" && resolved.autoTouchAction) {
+    element.style.touchAction = "none";
   }
 
   const renderer: Renderer =
@@ -130,24 +139,55 @@ function createEngine(
   let velocity = 0;
   let phase: Phase = "idle";
 
-  const merge = (): BendState => {
-    state.pull = pull;
-    state.velocity = velocity;
-    state.phase = phase;
-    return state;
-  };
-
-  const notify = (): void => {
-    const snapshot = merge();
-    for (const listener of listeners) listener(snapshot);
-  };
-
   const limitForViewport = (): number =>
     computePullLimit(
       resolved.max.px,
       resolved.max.ratio,
       axis === "y" ? window.innerHeight : window.innerWidth,
     );
+
+  /**
+   * The ceiling each preset can actually reach. `drag` is capped by the size
+   * of its target as well as by the viewport, so a ratio threshold has to use
+   * the smaller number to mean what a reader expects.
+   */
+  const ceilingForThreshold = (): number => {
+    const viewportLimit = limitForViewport();
+    if (resolved.preset !== "drag") return viewportLimit;
+    const size = axis === "y" ? element.clientHeight : element.clientWidth;
+    return Math.max(0, Math.min(viewportLimit, size * resolved.dragMaxRatio));
+  };
+
+  let armed = false;
+
+  const merge = (): BendState => {
+    state.pull = pull;
+    state.velocity = velocity;
+    state.phase = phase;
+    const limit = ceilingForThreshold();
+    state.progress = limit > 0 ? Math.min(1, Math.abs(pull) / limit) : 0;
+    state.armed = armed;
+    return state;
+  };
+
+  /** Arm on the distance threshold and disarm if the gesture comes back. */
+  function updateArm(): void {
+    const ratio = resolved.threshold.ratio;
+    if (ratio === null) return;
+    const crossed = Math.abs(pull) >= ratio * ceilingForThreshold();
+    if (crossed && !armed) {
+      armed = true;
+      resolved.onArm?.({ ...merge() });
+    } else if (!crossed && armed) {
+      armed = false;
+    }
+  }
+
+  const notify = (): void => {
+    updateArm();
+    const snapshot = merge();
+    for (const listener of listeners) listener(snapshot);
+  };
 
   const host: PresetHost = {
     options: resolved,
@@ -171,6 +211,22 @@ function createEngine(
     },
     release(carried: number) {
       velocity = carried;
+      updateArm();
+      const velocityArmed =
+        resolved.threshold.velocity !== null && Math.abs(carried) >= resolved.threshold.velocity;
+      if (velocityArmed && !armed) {
+        armed = true;
+        resolved.onArm?.({ ...merge() });
+      }
+
+      // The release callback gets a copy: the live snapshot is reused every
+      // frame, so handing it out here would flip `armed` a frame later.
+      if (armed) {
+        resolved.onRelease?.({ ...merge() });
+        armed = false;
+        state.armed = false;
+      }
+
       springTarget = 0;
       mode = "spring";
       phase = "settling";
@@ -182,6 +238,7 @@ function createEngine(
       phase = "settling";
     },
     snapToRest() {
+      armed = false;
       if (pull === 0 && velocity === 0) return;
       pull = 0;
       velocity = 0;
@@ -200,6 +257,9 @@ function createEngine(
       return false;
     },
     isNested(origin: EventTarget | null, targetAxis, delta) {
+      // A registered self-scrolling band owns its gestures even at an edge,
+      // where the old ancestor check alone would hand them to this instance.
+      if (hasForeignScroller(origin, element)) return true;
       return hasScrollableAncestor(origin, targetAxis, delta);
     },
   };
@@ -274,13 +334,20 @@ function createEngine(
       preset.destroy();
       geometry.destroy();
       renderer.destroy();
+      unregisterScroller();
+      if (resolved.preset === "drag" && resolved.autoTouchAction) {
+        element.style.touchAction = previousTouchAction;
+      }
       pull = 0;
       velocity = 0;
+      armed = false;
       mode = "idle";
       phase = "idle";
       state.pull = 0;
       state.velocity = 0;
       state.phase = "idle";
+      state.progress = 0;
+      state.armed = false;
     },
   };
 }

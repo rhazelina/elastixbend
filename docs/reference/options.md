@@ -21,6 +21,11 @@ All options are optional. They are read **once** at creation; there is no
 | `lagFactor` | `number` | `0.04` | `surface` only; seconds of lag |
 | `drag` | `"element"` | `"element"` | `drag` only; what the pointer is bound to |
 | `dragMaxRatio` | `number` | `0.22` | `drag` only; ceiling as a fraction of the target's size |
+| `autoTouchAction` | `boolean` | `false` | `drag` only; set and restore `touch-action: none` for the instance's lifetime |
+| `scroller` | `"document" \| "self"` | `"document"` | What supplies the scroll range |
+| `threshold` | `{ ratio?, velocity? }` | off | Arm a gesture past a distance or release velocity |
+| `onArm` | `(state: BendState) => void` | — | Fired once when `threshold` is crossed |
+| `onRelease` | `(state: BendState) => void` | — | Fired at gesture end while `armed` is still true |
 | `ignore` | `(element: Element) => boolean` | — | Leave matching gesture origins alone |
 | `releaseDelay` | `number` | `140` | `edge` only; ms of quiet before release |
 | `respectReducedMotion` | `boolean` | `true` | Make the effect inert under reduced motion |
@@ -93,6 +98,75 @@ createBend(el, {
 
 `edge` only. Milliseconds of wheel quiet before the band releases and springs
 back. Touch releases on `touchend` regardless.
+
+## `autoTouchAction`
+
+`drag` only. When `true`, the instance saves the element's inline
+`touch-action`, sets it to `none`, and restores the saved value on `destroy`.
+The default stays `false`, so the stylesheet remains the owner of the gesture
+unless you explicitly hand that job to the library. `debug` does not warn when
+this option is on.
+
+```ts
+createBend(card, { preset: "drag", autoTouchAction: true });
+```
+
+Use this when a phone build keeps losing the drag to native scrolling. The
+trade is unchanged: while a finger is on the element, that element does not
+scroll the page.
+
+## `scroller`
+
+By default the `edge` preset measures the document's scroll range. Set
+`scroller: "self"` to measure the target element's own range instead, which is
+what a horizontal gallery, a carousel, or a chat list needs.
+
+```ts
+createBend(gallery, { preset: "edge", axis: "x", scroller: "self" });
+```
+
+The transform renderer writes to the target itself. With `scroller: "self"`
+that means the scroll container moves, not the content inside it. This matters:
+transforming the content would enlarge the element's own `scrollWidth`, so the
+edge would move while the gesture was running.
+
+A document-level band ignores gestures whose origin lies inside another
+`scroller: "self"` instance. The nearest instance owns the gesture, even when
+its scroller is already at an edge. See
+[Scrolling containers](/guide/scrolling-containers).
+
+## `threshold`
+
+A threshold adds intent detection on top of the existing motion. It does not
+change the spring or the input handling.
+
+| Key | Type | Meaning |
+|---|---|---|
+| `ratio` | `number` | Fraction of the band's reachable ceiling |
+| `velocity` | `number` | Absolute release velocity in px/s |
+
+`ratio` uses the ceiling the preset can actually reach. For `drag`, that is the
+smaller of `max` and `dragMaxRatio × target size`, so `0.5` means half of the
+card's own travel, not half of the viewport.
+
+```ts
+createBend(card, {
+  preset: "drag",
+  threshold: { ratio: 0.5, velocity: 600 },
+  onArm: (state) => card.classList.add("armed"),
+  onRelease: (state) => {
+    if (state.armed) dismiss(card);
+  },
+});
+```
+
+`state.progress` is the absolute pull as a fraction of the same ceiling,
+clamped to `0..1`. `state.armed` is true from the crossing until release, and
+turns off again if the gesture comes back below the threshold. The object passed
+to `onRelease` is a copy, so its `armed` flag stays true after the callback.
+
+Omit both keys to keep the feature off. Setting either key to `0` is valid and
+arms on any movement.
 
 ## `respectReducedMotion`
 

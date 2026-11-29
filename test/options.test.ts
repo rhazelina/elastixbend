@@ -34,6 +34,11 @@ describe("resolveOptions", () => {
     expect(resolved.releaseDelay).toBe(DEFAULT_RELEASE_DELAY);
     expect(resolved.respectReducedMotion).toBe(true);
     expect(resolved.ignore).toBeUndefined();
+    expect(resolved.scroller).toBe("document");
+    expect(resolved.autoTouchAction).toBe(false);
+    expect(resolved.threshold).toEqual({ ratio: null, velocity: null });
+    expect(resolved.onArm).toBeUndefined();
+    expect(resolved.onRelease).toBeUndefined();
   });
 
   it("merges partial spring config instead of replacing it", () => {
@@ -68,5 +73,30 @@ describe("resolveOptions", () => {
   it("keeps a provided ignore function", () => {
     const ignore = () => true;
     expect(resolveOptions({ ignore }).ignore).toBe(ignore);
+  });
+
+  it("resolves the new interaction options", () => {
+    const onArm = () => {};
+    const onRelease = () => {};
+    const resolved = resolveOptions({
+      scroller: "self",
+      autoTouchAction: true,
+      threshold: { ratio: 0.5, velocity: 800 },
+      onArm,
+      onRelease,
+    });
+
+    expect(resolved.scroller).toBe("self");
+    expect(resolved.autoTouchAction).toBe(true);
+    expect(resolved.threshold).toEqual({ ratio: 0.5, velocity: 800 });
+    expect(resolved.onArm).toBe(onArm);
+    expect(resolved.onRelease).toBe(onRelease);
+  });
+
+  it("keeps an explicit zero threshold instead of treating it as absent", () => {
+    expect(resolveOptions({ threshold: { ratio: 0, velocity: 0 } }).threshold).toEqual({
+      ratio: 0,
+      velocity: 0,
+    });
   });
 });

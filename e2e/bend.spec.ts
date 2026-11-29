@@ -201,6 +201,82 @@ test.describe("drag preset on the x axis", () => {
   });
 });
 
+test.describe("thresholds", () => {
+  const readArmed = (page: import("@playwright/test").Page): Promise<string> =>
+    page.locator("#armed").innerText();
+  const readReleased = (page: import("@playwright/test").Page): Promise<string> =>
+    page.locator("#released").innerText();
+
+  test.beforeEach(async ({ page }) => {
+    await open(page, "/drag.html?threshold=0.5");
+  });
+
+  test("arms on the crossing and reports the release", async ({ page }) => {
+    const box = await page.locator("#stage").boundingBox();
+    if (!box) throw new Error("drag card has no box");
+
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y + 60, { steps: 6 });
+
+    await expect.poll(() => readArmed(page)).toBe("yes");
+    await page.mouse.up();
+
+    await expect.poll(() => readReleased(page)).toBe("1");
+    await expect.poll(() => readPhase(page), { timeout: 3000 }).toBe("idle");
+  });
+});
+
+test.describe("nested scroller", () => {
+  const readGalleryPull = (page: import("@playwright/test").Page): Promise<number> =>
+    page.locator("#gallery-pull").innerText().then(Number.parseFloat);
+  const readPagePull = (page: import("@playwright/test").Page): Promise<number> =>
+    page.locator("#page-pull").innerText().then(Number.parseFloat);
+
+  test.beforeEach(async ({ page }) => {
+    await open(page, "/nested.html");
+  });
+
+  test("pulls the gallery at its own edge", async ({ page }) => {
+    await page.evaluate(() => {
+      const gallery = document.querySelector<HTMLElement>("#gallery")!;
+      gallery.scrollLeft = gallery.scrollWidth - gallery.clientWidth;
+    });
+    const box = await page.locator("#gallery").boundingBox();
+    if (!box) throw new Error("gallery has no box");
+
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.wheel(600, 0);
+
+    // The gallery is at its end edge, so the band pulls toward negative.
+    await expect
+      .poll(async () => Math.abs(await readGalleryPull(page)), { timeout: 3000 })
+      .toBeGreaterThan(2);
+    expect(await readPagePull(page)).toBe(0);
+  });
+
+  test("leaves page gestures inside the gallery to the gallery", async ({ page }) => {
+    const box = await page.locator("#gallery").boundingBox();
+    if (!box) throw new Error("gallery has no box");
+
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.wheel(0, -400);
+    await page.waitForTimeout(200);
+
+    expect(await readPagePull(page)).toBe(0);
+  });
+
+  test("still pulls the page band outside the gallery", async ({ page }) => {
+    await page.mouse.move(40, 200);
+    await page.mouse.wheel(0, -400);
+
+    await expect.poll(() => readPagePull(page)).toBeGreaterThan(2);
+    expect(await readGalleryPull(page)).toBe(0);
+  });
+});
+
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 

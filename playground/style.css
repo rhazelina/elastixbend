@@ -384,3 +384,34 @@ body.bare .controls-host {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 0.76rem;
 }
+
+/* ---------- nested scroller demo ---------- */
+
+/* The band is applied to the viewport itself. The page owns the rest of the
+   scroll, so the gallery contains horizontal chaining here. */
+.gallery {
+  width: min(46rem, 88vw);
+  margin: 2rem auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  border-block: 1px solid var(--rule);
+  scrollbar-width: thin;
+}
+
+.gallery-track {
+  display: flex;
+  width: max-content;
+}
+
+.gallery-panel {
+  display: grid;
+  place-content: center;
+  width: min(22rem, 70vw);
+  height: 12rem;
+  flex: none;
+  border-right: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 1.4rem;
+}

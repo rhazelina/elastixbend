@@ -41,17 +41,23 @@ function scrollRoot(): Element {
  * The axis is fixed at creation for the same reason the options are: a
  * horizontal page and a vertical page measure different scroll ranges, and one
  * geometry cannot report both without a second layout read per watcher.
+ *
+ * `scroller` selects what to measure. Null means the document, which is the
+ * default and keeps `createGeometry(axis)` behaving exactly as before. Passing
+ * an element reads that element's own scroll range, which is what
+ * `scroller: "self"` needs for a gallery or a kanban column.
  */
-export function createGeometry(axis: Axis = "y"): Geometry {
+export function createGeometry(axis: Axis = "y", scroller: HTMLElement | null = null): Geometry {
   const sizeKey = axis === "y" ? "scrollHeight" : "scrollWidth";
   const clientKey = axis === "y" ? "clientHeight" : "clientWidth";
+  const positionKey = axis === "y" ? "scrollTop" : "scrollLeft";
+  const root = scroller ?? scrollRoot();
 
   let limit = measureLimit();
   const watchers = new Set<() => void>();
   let observer: ResizeObserver | null = null;
 
   function measureLimit(): number {
-    const root = scrollRoot();
     return Math.max(0, root[sizeKey] - root[clientKey]);
   }
 
@@ -68,11 +74,12 @@ export function createGeometry(axis: Axis = "y"): Geometry {
 
   if (typeof ResizeObserver !== "undefined") {
     observer = new ResizeObserver(() => refresh());
-    observer.observe(scrollRoot());
+    observer.observe(root);
   }
 
   return {
     get offset() {
+      if (scroller) return scroller[positionKey];
       return axis === "y" ? window.scrollY : window.scrollX;
     },
     get limit() {

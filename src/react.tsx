@@ -95,6 +95,8 @@ export function useBendRef(): React.RefObject<BendState> {
     pull: 0,
     velocity: 0,
     phase: "idle",
+    progress: 0,
+    armed: false,
   });
 
   useEffect(() => {
@@ -104,11 +106,15 @@ export function useBendRef(): React.RefObject<BendState> {
     live.pull = bend.state.pull;
     live.velocity = bend.state.velocity;
     live.phase = bend.state.phase;
+    live.progress = bend.state.progress;
+    live.armed = bend.state.armed;
 
     return bend.subscribe((state) => {
       live.pull = state.pull;
       live.velocity = state.velocity;
       live.phase = state.phase;
+      live.progress = state.progress;
+      live.armed = state.armed;
     });
   }, [bend]);
 

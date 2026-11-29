@@ -312,3 +312,67 @@ pause survives both directions instead of silently resuming.
 
 Opting out with `respectReducedMotion: false` installs no query listener at all.
 That is cheaper than a listener that always answers the same way.
+
+## D18. With a local scroller, transform the container and not its content
+
+The obvious implementation of `scroller: "self"` is to keep the existing target
+and swap the geometry source. For a gallery that means putting the band on the
+track inside `overflow-x: auto`, because that is the element that visibly moves
+when you pull.
+
+A prototype in Chromium, Firefox, and WebKit showed why that is wrong. A
+transform on the track contributes to the container's scrollable overflow, so a
+40 px pull made `scrollWidth` 40 px larger. The edge that the preset was
+measuring moved while the gesture was running, which is a feedback loop.
+
+Transforming the scroll container itself leaves its own scroll range unchanged.
+The visual result is the same: the content shifts and a gap appears at the edge.
+The API therefore asks for the scroller as the target, and the docs say so
+plainly. An explicit `scroller: HTMLElement` option was considered and dropped,
+because it invites the caller to bind the band to something inside the scroller
+and reintroduce the same bug.
+
+## D19. The nearest self-scrolling band owns the gesture
+
+A document band already ignored gestures over an ancestor scroller that still
+had room. That check stops working at the edge: the ancestor has no room left,
+so the document band sees the same wheel event that the local band sees and both
+pull. Scroll chaining is native behaviour, so this happens in normal use.
+
+Self-scrolling targets are registered in a module-level set. A band ignores any
+gesture whose origin lies inside a different registered target. Walking from the
+origin toward its own target means the nearest registered element wins, which
+matches the visual expectation for nested galleries.
+
+This is ownership of the band, not of the browser gesture. Nothing is cancelled
+and no listener stops being passive.
+
+## D20. Thresholds describe intent, with the preset's own ceiling
+
+A ratio against the viewport limit would have been simpler, but `drag` already
+caps its pull by the target's size. A ratio of `0.5` would then mean different
+travel on a small card and a large one. The threshold and `state.progress`
+therefore share the ceiling the preset can actually reach, which for `drag` is
+the smaller of `max` and `dragMaxRatio × target size`.
+
+Velocity is accepted at release as a second way to arm. A quick flick can be a
+deliberate dismissal without ever covering the distance threshold. One `armed`
+flag covers both, so a consumer makes one decision at release.
+
+The object passed to `onRelease` is a copy. Every other snapshot is reused, but
+a callback that stores `armed` would otherwise see it flip on the next frame.
+Copying once at release costs little and removes a trap.
+
+## D21. `autoTouchAction` changes the default, not the contract
+
+D16 gave `touch-action` to the page because C1 and C3 both forbid the library
+from taking the gesture. That decision stayed: the default still writes nothing,
+and `debug` still warns. What the feedback showed was that a phone build can
+fail before anyone sees the warning, and that some consumers would rather hand
+one declaration to the library than wire it into their stylesheet.
+
+The escape hatch is opt-in. `autoTouchAction: true` stores the inline value, sets
+`none`, and restores the saved value on teardown. It only applies to `drag`,
+because `edge` and `surface` need native scrolling to work. C3 is amended to say
+"by default", with the exception stated in the spec. The page still owns
+`overscroll-behavior`, with no exception.

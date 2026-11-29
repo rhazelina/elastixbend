@@ -617,3 +617,162 @@ describe("surface preset", () => {
     expect(Math.abs(mounted.bend.state.pull)).toBeLessThan(1);
   });
 });
+
+describe("thresholds", () => {
+  function dragWithLimit(
+    ratio: number,
+    callbacks: Parameters<typeof createBend>[1],
+  ): ReturnType<typeof mount> {
+    const mounted = mount({ preset: "drag", threshold: { ratio }, ...callbacks });
+    Object.defineProperty(mounted.element, "clientHeight", {
+      configurable: true,
+      value: 400,
+    });
+    return mounted;
+  }
+
+  it("arms once on crossing and keeps the flag through release", () => {
+    const armed: number[] = [];
+    const released: Array<{ pull: number; armed: boolean }> = [];
+    const mounted = dragWithLimit(0.5, {
+      onArm: (state) => armed.push(state.pull),
+      onRelease: (state) => released.push({ pull: state.pull, armed: state.armed }),
+    });
+
+    mounted.element.dispatchEvent(pointer("pointerdown", { y: 100 }));
+    mounted.element.dispatchEvent(pointer("pointermove", { y: 160 }));
+    frames(30);
+
+    expect(armed).toHaveLength(1);
+    expect(bend?.state.armed).toBe(true);
+    expect(bend?.state.progress).toBeGreaterThanOrEqual(0.5);
+
+    mounted.element.dispatchEvent(pointer("pointerup", { y: 160 }));
+    expect(released).toHaveLength(1);
+    expect(released[0]?.armed).toBe(true);
+    expect(released[0]?.pull).toBeCloseTo(60, 1);
+    expect(bend?.state.armed).toBe(false);
+  });
+
+  it("disarms when the gesture comes back below the threshold", () => {
+    const mounted = dragWithLimit(0.5, {});
+    mounted.element.dispatchEvent(pointer("pointerdown", { y: 100 }));
+    mounted.element.dispatchEvent(pointer("pointermove", { y: 160 }));
+    frames(30);
+    expect(bend?.state.armed).toBe(true);
+
+    mounted.element.dispatchEvent(pointer("pointermove", { y: 100 }));
+    frames(30);
+    expect(bend?.state.armed).toBe(false);
+  });
+
+  it("arms on release velocity even if the distance was short", () => {
+    const armed = vi.fn();
+    const released = vi.fn();
+    const mounted = mount({
+      preset: "drag",
+      threshold: { ratio: 0.9, velocity: 1 },
+      onArm: armed,
+      onRelease: released,
+    });
+    Object.defineProperty(mounted.element, "clientHeight", {
+      configurable: true,
+      value: 400,
+    });
+
+    mounted.element.dispatchEvent(pointer("pointerdown", { y: 100 }));
+    mounted.element.dispatchEvent(pointer("pointermove", { y: 110 }));
+    frames(2);
+    mounted.element.dispatchEvent(pointer("pointerup", { y: 110 }));
+
+    expect(armed).toHaveBeenCalled();
+    expect(released).toHaveBeenCalled();
+  });
+});
+
+describe("autoTouchAction", () => {
+  it("sets and restores inline touch-action for drag", () => {
+    const mounted = mount({ preset: "drag", autoTouchAction: true });
+    expect(mounted.element.style.touchAction).toBe("none");
+
+    mounted.bend.destroy();
+    expect(mounted.element.style.touchAction).toBe("");
+  });
+
+  it("restores the author's original value", () => {
+    const element = document.createElement("div");
+    element.style.touchAction = "pan-y";
+    document.body.appendChild(element);
+    const instance = createBend(element, { preset: "drag", autoTouchAction: true });
+    expect(element.style.touchAction).toBe("none");
+
+    instance.destroy();
+    expect(element.style.touchAction).toBe("pan-y");
+  });
+
+  it("leaves touch-action alone by default", () => {
+    const mounted = mount({ preset: "drag" });
+    expect(mounted.element.style.touchAction).toBe("");
+  });
+});
+
+describe("self-scrolling bands", () => {
+  function localScroller(offset: number): HTMLElement {
+    const element = document.createElement("div");
+    Object.defineProperty(element, "scrollWidth", { configurable: true, value: 1000 });
+    Object.defineProperty(element, "clientWidth", { configurable: true, value: 400 });
+    Object.defineProperty(element, "scrollLeft", {
+      configurable: true,
+      value: offset,
+      writable: true,
+    });
+    return element;
+  }
+
+  it("pulls at the edge of the element's own range", () => {
+    const element = localScroller(600);
+    document.body.appendChild(element);
+    bend = createBend(element, {
+      preset: "edge",
+      axis: "x",
+      scroller: "self",
+      releaseDelay: 10_000,
+    });
+
+    wheelX(240);
+    frames(40);
+    expect(bend.state.pull).toBeCloseTo(-48, 1);
+  });
+
+  it("ignores a document band while a self-scrolling band owns the gesture", () => {
+    setupScrollX(2800, 4000, 1200);
+
+    const page = document.createElement("div");
+    const gallery = localScroller(600);
+    const leaf = document.createElement("span");
+    gallery.appendChild(leaf);
+    page.appendChild(gallery);
+    document.body.appendChild(page);
+
+    const documentBand = createBend(page, {
+      preset: "edge",
+      axis: "x",
+      releaseDelay: 10_000,
+    });
+    const localBand = createBend(gallery, {
+      preset: "edge",
+      axis: "x",
+      scroller: "self",
+      releaseDelay: 10_000,
+    });
+    bend = documentBand;
+
+    leaf.dispatchEvent(new WheelEvent("wheel", { deltaX: 240, bubbles: true, cancelable: true }));
+    frames(40);
+
+    expect(localBand.state.pull).toBeCloseTo(-48, 1);
+    expect(documentBand.state.pull).toBe(0);
+
+    localBand.destroy();
+  });
+});

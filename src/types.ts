@@ -59,6 +59,17 @@ export interface MaxPull {
   ratio?: number;
 }
 
+/**
+ * When a gesture counts as crossed. `ratio` is a fraction of the pull ceiling,
+ * so it stays meaningful across viewports. `velocity` is absolute px/s at
+ * release, which catches a flick that never reached the distance threshold.
+ * Leaving both out keeps the threshold feature off.
+ */
+export interface ThresholdConfig {
+  ratio?: number;
+  velocity?: number;
+}
+
 export interface BendOptions {
   /** `edge` pulls at document edges, `surface` leans behind velocity, `drag` follows a pointer. */
   preset?: PresetName;
@@ -80,6 +91,22 @@ export interface BendOptions {
   drag?: DragTarget;
   /** `drag` only: pull ceiling as a fraction of the target's height or width. */
   dragMaxRatio?: number;
+  /**
+   * `drag` only, default `false`. Set and restore `touch-action: none` on the
+   * target for the lifetime of the instance. The default stays with the page.
+   */
+  autoTouchAction?: boolean;
+  /**
+   * What supplies the scroll range. `"document"` (the default) reads the page;
+   * `"self"` reads the target's own range, for a gallery or a scrollable panel.
+   */
+  scroller?: "document" | "self";
+  /** Crossing a threshold arms the gesture. Off by default. */
+  threshold?: ThresholdConfig;
+  /** Fired once when a gesture crosses `threshold`. */
+  onArm?: (state: BendState) => void;
+  /** Fired at gesture end with `armed` still set, before the spring returns. */
+  onRelease?: (state: BendState) => void;
   /** Wheel and touch origins matching this are left alone. */
   ignore?: (element: Element) => boolean;
   /** `edge` only: how long after the last wheel event the pull is released, in ms. */
@@ -96,6 +123,10 @@ export interface BendState {
   /** Pixels per second. */
   readonly velocity: number;
   readonly phase: Phase;
+  /** Absolute pull as a fraction of the ceiling, clamped to `0..1`. */
+  readonly progress: number;
+  /** True while the current gesture is past `threshold`. */
+  readonly armed: boolean;
 }
 
 export interface BendInstance {

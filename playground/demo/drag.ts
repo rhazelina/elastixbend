@@ -11,6 +11,20 @@ const stage = document.querySelector<HTMLElement>("#stage");
 const panel = document.querySelector<HTMLElement>("#controls");
 const pullOut = document.querySelector<HTMLElement>("#pull");
 const phaseOut = document.querySelector<HTMLElement>("#phase");
+const armedOut = document.querySelector<HTMLElement>("#armed");
+const releasedOut = document.querySelector<HTMLElement>("#released");
+
+// `?threshold=0.5` arms a ratio of the band's own ceiling. `?velocity=600`
+// arms a fast flick that never reached that distance. Both are off by default.
+const ratioParam = params.get("threshold");
+const velocityParam = params.get("velocity");
+const threshold =
+  ratioParam !== null || velocityParam !== null
+    ? {
+        ratio: ratioParam === null ? undefined : Number(ratioParam),
+        velocity: velocityParam === null ? undefined : Number(velocityParam),
+      }
+    : undefined;
 
 if (!stage) throw new Error("playground markup changed: #stage is missing");
 const stageElement = stage;
@@ -26,6 +40,7 @@ function watch(instance: BendInstance): () => void {
       pending = false;
       if (pullOut) pullOut.textContent = instance.state.pull.toFixed(2);
       if (phaseOut) phaseOut.textContent = instance.state.phase;
+      if (armedOut) armedOut.textContent = instance.state.armed ? "yes" : "no";
     });
   });
 }
@@ -38,6 +53,10 @@ function optionsFrom(raw: Record<string, number> = {}): Parameters<typeof create
     dragMaxRatio: raw.dragMaxRatio ?? 0.22,
     max: { px: raw.maxPx ?? 160, ratio: raw.maxRatio ?? 0.3 },
     spring: { stiffness: raw.stiffness ?? 240, damping: raw.damping ?? 26 },
+    threshold,
+    onRelease: () => {
+      if (releasedOut) releasedOut.textContent = String(Number(releasedOut.textContent) + 1);
+    },
   };
 }
 
@@ -47,6 +66,7 @@ let unsubscribe: () => void = () => {};
 function mount(raw?: Record<string, number>): void {
   unsubscribe();
   bend?.destroy();
+  if (releasedOut) releasedOut.textContent = "0";
   bend = createBend(stageElement, optionsFrom(raw));
   unsubscribe = watch(bend);
 }

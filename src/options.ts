@@ -11,6 +11,7 @@ import {
 import type {
   Axis,
   BendOptions,
+  BendState,
   Curve,
   DragTarget,
   MaxPull,
@@ -32,6 +33,12 @@ export interface ResolvedOptions {
   lagFactor: number;
   drag: DragTarget;
   dragMaxRatio: number;
+  autoTouchAction: boolean;
+  scroller: "document" | "self";
+  /** Null means that part of the threshold is disabled. */
+  threshold: { ratio: number | null; velocity: number | null };
+  onArm: ((state: BendState) => void) | undefined;
+  onRelease: ((state: BendState) => void) | undefined;
   // `exactOptionalPropertyTypes` is off, so an explicit undefined here is fine.
   ignore: ((element: Element) => boolean) | undefined;
   releaseDelay: number;
@@ -70,6 +77,14 @@ export function resolveOptions(options: BendOptions = {}): ResolvedOptions {
     lagFactor: options.lagFactor ?? DEFAULT_LAG_FACTOR,
     drag: options.drag ?? "element",
     dragMaxRatio: options.dragMaxRatio ?? DEFAULT_DRAG_MAX_RATIO,
+    autoTouchAction: options.autoTouchAction ?? false,
+    scroller: options.scroller ?? "document",
+    threshold: {
+      ratio: options.threshold?.ratio ?? null,
+      velocity: options.threshold?.velocity ?? null,
+    },
+    onArm: options.onArm,
+    onRelease: options.onRelease,
     ignore: options.ignore,
     releaseDelay: options.releaseDelay ?? DEFAULT_RELEASE_DELAY,
     respectReducedMotion: options.respectReducedMotion ?? true,

@@ -19,11 +19,18 @@ interface BendState {
   readonly pull: number;      // CSS pixels; positive = down/right
   readonly velocity: number;  // px per second
   readonly phase: "idle" | "pulling" | "settling";
+  readonly progress: number;  // absolute pull / ceiling, clamped to 0..1
+  readonly armed: boolean;    // true while past `threshold`
 }
 ```
 
 The object is **reused**. Read its fields; do not store the object and expect
 fresh values. `instance.state` always returns the same reference.
+
+`progress` is useful for scaling a spinner or a sheet as the gesture grows.
+`armed` reflects the `threshold` option and is always false when no threshold
+is configured. The snapshot handed to `onRelease` is a copy, so its `armed`
+value survives the spring's return to rest.
 
 ## `BendInstance`
 

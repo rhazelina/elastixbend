@@ -78,6 +78,7 @@ export default defineConfig({
 
     nav: [
       { text: "How-to", link: "/how-to/rubber-band-at-the-edge", activeMatch: "/how-to/" },
+      { text: "Recipes", link: "/recipes/ios-style-overscroll", activeMatch: "/recipes/" },
       { text: "Guide", link: "/guide/getting-started", activeMatch: "/guide/" },
       {
         text: "Reference",
@@ -112,6 +113,20 @@ export default defineConfig({
             { text: "Drag preset", link: "/guide/drag" },
             { text: "Tuning", link: "/guide/tuning" },
             { text: "React", link: "/guide/react" },
+            { text: "Scrolling containers", link: "/guide/scrolling-containers" },
+            { text: "Limitations", link: "/guide/limitations" },
+          ],
+        },
+      ],
+      "/recipes/": [
+        {
+          text: "Recipes",
+          items: [
+            { text: "iOS-style overscroll", link: "/recipes/ios-style-overscroll" },
+            { text: "Spring card", link: "/recipes/spring-card" },
+            { text: "Pull to refresh", link: "/recipes/pull-to-refresh" },
+            { text: "Swipe to dismiss", link: "/recipes/swipe-to-dismiss" },
+            { text: "Elastic horizontal gallery", link: "/recipes/elastic-horizontal-gallery" },
           ],
         },
       ],

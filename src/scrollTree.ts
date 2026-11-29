@@ -1,6 +1,36 @@
 import type { Axis } from "./types";
 
 /**
+ * Elements that advertise themselves as self-scrolling bands. A document-level
+ * band must leave their gestures alone even when they are at an edge, because
+ * scroll chaining would otherwise pull two bands at once.
+ */
+const selfScrollers = new Set<HTMLElement>();
+
+/** Registers a `scroller: "self"` target and returns its cleanup function. */
+export function registerScroller(element: HTMLElement): () => void {
+  selfScrollers.add(element);
+  return () => {
+    selfScrollers.delete(element);
+  };
+}
+
+/**
+ * True when the gesture starts inside a self-scrolling band other than `own`.
+ * The nearest registered scroller wins, so nested galleries do not fight.
+ */
+export function hasForeignScroller(origin: EventTarget | null, own: HTMLElement): boolean {
+  if (!(origin instanceof Element)) return false;
+
+  let node: Element | null = origin;
+  while (node && node !== own) {
+    if (selfScrollers.has(node as HTMLElement)) return true;
+    node = node.parentElement;
+  }
+  return false;
+}
+
+/**
  * True when an ancestor between the event target and the root can still scroll
  * in the gesture direction. Those gestures belong to that scroller, not to us.
  *
