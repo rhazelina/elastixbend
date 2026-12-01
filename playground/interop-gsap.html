@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>elastixbend · interop GSAP ScrollTrigger</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <strong>interop</strong>
+      <span>ScrollTrigger menganimasi konten, surface membaca scroll</span>
+      <span class="grow"></span>
+      <a href="/">semua preset</a>
+    </header>
+
+    <main class="stage interop-stage" id="stage">
+      <div class="page">
+        <h1>ScrollTrigger dan band berdampingan</h1>
+        <p>
+          GSAP memakai <code>transform</code> pada kotak. Band menulis
+          <code>--bend-pull</code> pada wrapper, lalu CSS yang menyusunnya.
+        </p>
+        <div class="spacer"></div>
+        <div class="gsap-box" id="gsap-box">ScrollTrigger</div>
+        <div class="spacer"></div>
+        <p id="bottom-marker">Ujung halaman.</p>
+        <div class="spacer"></div>
+      </div>
+    </main>
+
+    <dl class="readout" aria-live="off" id="readout">
+      <dt>pull</dt>
+      <dd><b id="pull">0.00</b> px</dd>
+      <dt>phase</dt>
+      <dd><b id="phase">idle</b></dd>
+      <dt>scrollY</dt>
+      <dd><b id="scroll">0</b></dd>
+    </dl>
+
+    <script type="module" src="/demo/interop-gsap.ts"></script>
+  </body>
+</html>

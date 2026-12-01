@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>elastixbend · interop Lenis</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <strong>interop</strong>
+      <span>Lenis memiliki scroll, surface membaca kecepatannya</span>
+      <span class="grow"></span>
+      <a href="/">semua preset</a>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="page">
+        <h1>Lenis di halaman, band di atasnya</h1>
+        <p>
+          Lenis menggerakkan posisi scroll. <code>surface</code> hanya membaca
+          posisi itu lewat event scroll, jadi tidak ada dua pihak yang menulis
+          transform yang sama.
+        </p>
+        <div class="spacer"></div>
+        <p id="bottom-marker">Ujung halaman.</p>
+        <div class="spacer"></div>
+      </div>
+    </main>
+
+    <dl class="readout" aria-live="off" id="readout">
+      <dt>pull</dt>
+      <dd><b id="pull">0.00</b> px</dd>
+      <dt>phase</dt>
+      <dd><b id="phase">idle</b></dd>
+      <dt>scrollY</dt>
+      <dd><b id="scroll">0</b></dd>
+    </dl>
+
+    <script type="module" src="/demo/interop-lenis.ts"></script>
+  </body>
+</html>

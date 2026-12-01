@@ -415,3 +415,38 @@ body.bare .controls-host {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 1.4rem;
 }
+
+/* ---------- interop fixtures ---------- */
+
+/* The CSS-variable renderer writes only --bend-pull, so the page composes it
+   with whatever another animation library does to the same element. */
+.interop-card,
+.interop-stage {
+  transform: translate3d(0, var(--bend-pull, 0px), 0);
+}
+
+.framer-box {
+  display: grid;
+  place-content: center;
+  height: 5rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--paper) 80%, #fff);
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.9rem;
+  opacity: 0.4;
+}
+
+.gsap-box {
+  display: grid;
+  place-content: center;
+  width: 14rem;
+  height: 10rem;
+  margin: 2rem 0;
+  border: 1px dashed var(--rule);
+  border-radius: 6px;
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  opacity: 0.35;
+}

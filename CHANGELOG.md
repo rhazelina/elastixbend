@@ -32,6 +32,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `measure/harness.mjs` and `measure/browser-harness.js`, a device benchmark
   that works without CDP. The browser script can be pasted into Safari's remote
   console, and `measure/compare.mjs` compares result directories across versions.
+- Tested interop recipes for Lenis, Framer Motion, GSAP ScrollTrigger, and
+  Next.js App Router. Three playground fixtures and an e2e spec prove that each
+  combination leaves the other library's transform or scroll position alone.
+  A Node test also renders `<Bend>` with `renderToString`.
 - `npm run lint:package` runs `publint` and `attw` against the packed package and
   is part of `verify`. `attw` uses the `esm-only` profile because CommonJS is a
   non-goal.
@@ -75,6 +79,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   creation tests in a Node environment, and assertions for the dev warnings.
 - React tests unmount before clearing the DOM, so a running engine cannot leak
   a scheduled frame into the next test.
+- Interop e2e coverage runs in all three browsers and covers Lenis scroll
+  ownership, Framer Motion transform composition, and GSAP ScrollTrigger scrub
+  alongside `surface`.
 
 ## [0.4.0] - 2026-11-28
 

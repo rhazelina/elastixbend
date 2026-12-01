@@ -1,6 +1,9 @@
 // @vitest-environment node
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { createBend } from "../src/core";
+import { Bend, type BendProps } from "../src/react";
 
 /**
  * This file runs without jsdom. Any accidental read of `window`, `document`,
@@ -39,5 +42,18 @@ describe("createBend on the server", () => {
   it("accepts a real-looking element argument without reading it", () => {
     const element = { style: {}, addEventListener: () => {} } as unknown as HTMLElement;
     expect(() => createBend(element).destroy()).not.toThrow();
+  });
+
+  it("renders the React wrapper without touching a browser API", () => {
+    const html = renderToString(
+      createElement(
+        Bend,
+        { className: "stage" } as unknown as BendProps,
+        createElement("span", null, "child"),
+      ),
+    );
+    expect(html).toContain('class="stage"');
+    expect(html).toContain("child");
+    expect(html).not.toContain("transform");
   });
 });

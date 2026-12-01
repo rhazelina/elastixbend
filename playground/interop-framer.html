@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>elastixbend · interop Framer Motion</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <strong>interop</strong>
+      <span>Framer Motion menganimasi anak, band memakai CSS variable</span>
+      <span class="grow"></span>
+      <a href="/">semua preset</a>
+    </header>
+
+    <main class="page">
+      <h1>Dua transform, satu halaman</h1>
+      <p>
+        Band menulis <code>--bend-pull</code> pada kartu. Framer Motion bebas
+        menganimasi elemen di dalamnya tanpa saling menimpa.
+      </p>
+
+      <div class="drag-card interop-card" id="card" tabindex="0">
+        <div class="framer-box" id="framer-box">Framer Motion</div>
+      </div>
+    </main>
+
+    <dl class="readout" aria-live="off" id="readout">
+      <dt>pull</dt>
+      <dd><b id="pull">0.00</b> px</dd>
+      <dt>phase</dt>
+      <dd><b id="phase">idle</b></dd>
+    </dl>
+
+    <script type="module" src="/demo/interop-framer.ts"></script>
+  </body>
+</html>

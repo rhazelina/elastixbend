@@ -8,6 +8,13 @@ There is no Lenis adapter. The library never writes scroll position and never
 cancels an input event, so it does not need to coordinate with whoever does. What
 it does need is a preset that reads the same scroll source Lenis animates.
 
+## Verified
+
+`e2e/interop.spec.ts` opens `playground/interop-lenis.html`, asks Lenis to scroll
+to a target, and checks that `surface` produces a non-zero pull while Lenis is
+still animating. It then waits for idle, confirms Lenis reached the target, and
+checks that the band restored the target's inline transform.
+
 ## Pick the right preset
 
 | Setup | Use | Why |
