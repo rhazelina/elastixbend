@@ -22,6 +22,60 @@ readout and controls, then enable remote debugging.
 Keep the same page, the same preset, and the same options across devices. Record
 them in the table below.
 
+## Automated harness
+
+`measure/harness.mjs` drives a browser-side script that needs no CDP. It reads
+frame times with `performance.now()` and `requestAnimationFrame`, and reads the
+loop state from `window.__bendDebug.activeTaskCount()` in the playground.
+
+```bash
+# Baseline on one machine, with Chromium-only layout and style counters
+npm run bench -- --version 0.4.0 --device local --cdp --samples 3
+
+# Safari engine on a laptop, as a stand-in for the real device
+npm run bench -- --version 0.5.0 --device local --browser webkit --pages edge
+
+# A phone served from your machine over the LAN
+npm run bench -- --version 0.5.0 --device android-low \
+  --base http://192.168.1.4:5173 --cdp
+```
+
+Useful flags: `--browser chromium|firefox|webkit`, `--pages edge,drag`,
+`--samples`, `--count`, `--interval`, `--version`, `--device`, and `--cdp`.
+`--cdp` is Chromium only. Each run writes one file to
+`measure/results/<version>/<device>-<browser>-<page>.json`. That directory is
+gitignored so exploratory runs do not enter the repository by accident.
+
+For iOS Safari, Playwright cannot drive the phone browser. Open the page in the
+remote inspector, paste the contents of `measure/browser-harness.js` into the
+console, then run:
+
+```js
+copy(JSON.stringify(
+  await __bendBenchEnvelope({
+    version: "0.5.0", device: "iphone-13", browser: "webkit", page: "edge"
+  }),
+  null,
+  2
+));
+```
+
+Save the copied text to `measure/results/0.5.0/iphone-13-webkit-edge.json`. The
+envelope has the same shape as the automated files, so the comparison script
+treats both sources alike.
+
+## Comparing versions
+
+```bash
+npm run bench:compare -- measure/results/0.4.0 measure/results/0.5.0
+```
+
+Results are matched by device, browser, and page. Frame statistics compare
+directly. Layout, style recalc, and script counters appear only for runs
+captured with `--cdp`; the comparison prints `missing` on the other side rather
+than treating it as zero. This is how to check whether the style recalc change
+from 0.1.2 held up on hardware.
+
 ## What to record
 
 | Field | How to read it |
@@ -33,8 +87,8 @@ them in the table below.
 | p50 frame | Median frame time during the gesture, in ms |
 | p95 frame | 95th percentile frame time, in ms |
 | Frames over 32 ms | Count during the same window |
-| Layout and style recalc | From the browser Performance panel, in ms |
-| Script | Same panel, in ms |
+| Layout and style recalc | From the browser Performance panel, or from `--cdp` on Chromium. Unavailable in WebKit and Firefox, so record as missing there |
+| Script | Same panel, or from `--cdp` on Chromium |
 | Loop settles | Frames from release until `activeTaskCount()` reaches zero |
 | Scroll writes | Must be zero. Check that `scrollTop` and `scrollLeft` are untouched |
 | Console | Any `[elastixbend]` warning from `debug: true` |

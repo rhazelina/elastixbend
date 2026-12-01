@@ -29,6 +29,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and why `edge` on the same document is not.
 - A device measurement protocol with a results table waiting for real iOS Safari
   and low-end Android data. No device numbers are claimed yet.
+- `measure/harness.mjs` and `measure/browser-harness.js`, a device benchmark
+  that works without CDP. The browser script can be pasted into Safari's remote
+  console, and `measure/compare.mjs` compares result directories across versions.
 - `npm run lint:package` runs `publint` and `attw` against the packed package and
   is part of `verify`. `attw` uses the `esm-only` profile because CommonJS is a
   non-goal.

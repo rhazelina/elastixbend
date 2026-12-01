@@ -359,7 +359,9 @@ npm run build      # tsup → dist/ (ESM + .d.ts)
 npm run lint:package # publint + attw, needs a build first
 npm run size       # size-limit gate
 npm run size:react # react binding alone vs with core, gzip
-npm run measure    # frame/layout measurement, needs the dev server running
+npm run measure     # frame/layout measurement, needs the dev server running
+npm run bench       # device benchmark, writes measure/results/<version>/*.json
+npm run bench:compare # compare two result directories across versions
 npm --prefix docs install  # once, installs the docs site
 npm run docs:dev   # documentation site (VitePress)
 npm run docs:build # static docs in docs/.vitepress/dist

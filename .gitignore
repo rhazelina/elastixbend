@@ -3,6 +3,7 @@ dist
 playground-dist
 test-results
 playwright-report
+measure/results
 *.log
 
 # Docs
