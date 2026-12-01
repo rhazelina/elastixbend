@@ -350,24 +350,31 @@ createBend(el, { resistance: { touch: 6 } });       // wheel keeps 5
 
 ```bash
 npm install
-npm run dev        # playground at :5173 (index / edge / surface)
+npm run dev        # playground at :5173 (index / edge / edge-x / surface / drag / nested)
+npm run lint       # oxlint
 npm run typecheck
-npm run test       # unit tests, jsdom
+npm run test       # unit tests, jsdom, plus a Node-only SSR file
 npm run test:e2e   # Playwright; E2E_ALL_BROWSERS=1 adds Firefox and WebKit
 npm run build      # tsup → dist/ (ESM + .d.ts)
+npm run lint:package # publint + attw, needs a build first
 npm run size       # size-limit gate
 npm run size:react # react binding alone vs with core, gzip
 npm run measure    # frame/layout measurement, needs the dev server running
 npm --prefix docs install  # once, installs the docs site
 npm run docs:dev   # documentation site (VitePress)
 npm run docs:build # static docs in docs/.vitepress/dist
-npm run verify     # typecheck + test + build + size + size:react
+npm run verify     # lint + typecheck + test + build + package audit + size
 ```
 
 Chromium runs out of the box. Firefox and WebKit need Playwright's system
 libraries (`npx playwright install --with-deps`), which is what CI installs.
 Without them, WebKit cannot launch at all, so it is opt-in locally rather than a
 silent skip.
+
+`lint:package` runs `publint` and `attw` with the `esm-only` profile. The package
+is ESM by design, so a require call resolving to ESM is expected and reported as
+a warning rather than a failure. The profile still checks ESM and bundler
+resolution and the `.d.ts` files for both entry points.
 
 Playground pages take query flags used by the measurement scripts:
 

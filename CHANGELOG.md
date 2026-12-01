@@ -29,10 +29,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and why `edge` on the same document is not.
 - A device measurement protocol with a results table waiting for real iOS Safari
   and low-end Android data. No device numbers are claimed yet.
+- `npm run lint:package` runs `publint` and `attw` against the packed package and
+  is part of `verify`. `attw` uses the `esm-only` profile because CommonJS is a
+  non-goal.
 
 ### Changed
 
-- Lint now runs as part of `npm run verify`, so it also gates `prepublishOnly`.
+- Lint and the package/typing audit now run as part of `npm run verify`, so they
+  also gate `prepublishOnly`.
 - Updated size figures to 4.53 kB brotli for the core and 4.99 kB for the React
   binding plus core. The React bundle stays under the 5 kB budget by 10 B.
 
@@ -45,6 +49,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   warning mentions `render: "cssVar"`.
 - An empty computed transform is treated as no transform, which stops a false
   warning in DOM shims that report an empty string.
+- Added `typesVersions` for the `react` subpath, so TypeScript's legacy `node10`
+  resolver finds `dist/react.d.ts` instead of reporting no resolution. The
+  package stays ESM-only.
 - Caveats about containing blocks, `touch-action`, and Lenis now appear at the
   top of Getting started instead of deep in the reference. The C3 wording in
   How it works and the drag guide matches the amended spec.

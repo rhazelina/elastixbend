@@ -46,7 +46,9 @@ root `README.md`.
 ## Content
 
 - `index.md` — landing page.
-- `guide/` — task-oriented pages.
+- `how-to/` — short task pages, first in the navigation.
+- `recipes/` — copy-paste integrations, including Lenis and device measurement.
+- `guide/` — task-oriented explanation pages.
 - `reference/` — the API, derived from `../SPEC.md`.
 - `../SPEC.md` remains the contract. If a page and the spec disagree, fix the
   page.

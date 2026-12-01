@@ -409,3 +409,19 @@ Raising the limit would have been easier, but the budget is a design constraint
 rather than a reporting detail. When a future feature genuinely needs more room,
 the limit should be raised in an explicit decision with the new measurement in
 it. That keeps the number meaningful.
+
+## D24. Audit the package with an ESM-only profile
+
+`publint` passed without changes. `attw` found two results worth separating.
+
+The first was a real gap: with TypeScript's legacy `node10` resolver,
+`elastixbend/react` had no type declarations because that resolver does not read
+`exports`. A small `typesVersions` map fixes it without adding a runtime file or
+changing the ESM-only build.
+
+The second was a require call resolving to ESM. That is exactly what an ESM-only
+package does, and CommonJS is a non-goal. Running `attw` with the strict profile
+would make every publish fail for an intended property of the package, so the
+audit uses `--profile esm-only`. ESM and bundler resolution and both `.d.ts`
+entry points are still checked. Running the audit in `verify` keeps the check
+from becoming something we only remember before a release.
