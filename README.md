@@ -76,9 +76,11 @@ it the browser takes the touch gesture for scrolling, `pointermove` stops arrivi
 and the drag dies quietly on a phone while still working with a mouse. `debug`
 reports the missing declaration at creation.
 
-The library never sets `touch-action` and never calls `preventDefault`, so the
-gesture is given up by your CSS on one small area, not by the package on the
-whole page. Outside that element the page scrolls exactly as before.
+The library does not set `touch-action` by default and never calls
+`preventDefault`, so the gesture is given up by your CSS on one small area, not
+by the package on the whole page. Pass `autoTouchAction: true` when you want the
+instance to set and restore it. Outside that element the page scrolls exactly
+as before.
 
 ### `axis: "x"`
 
@@ -219,7 +221,8 @@ Read these before shipping.
    next to it. `surface` is the preset that tolerates one.
 4. **No Lenis adapter.** `surface` works next to a smooth-scroll library because
    it reads scroll position. `edge` reads wheel events, so the two will double up.
-   See `DECISIONS.md` D2.
+   See the [coexistence recipe](https://elastixbend.vercel.app/recipes/smooth-scroll-coexistence)
+   and `DECISIONS.md` D2.
 5. **Options are immutable.** No `setOptions`. Destroy and recreate.
 6. **`axis: "x"` moves the whole preset onto the horizontal axis.** Geometry,
    `deltaX`, touch, and rendering all follow it; the page still has to scroll

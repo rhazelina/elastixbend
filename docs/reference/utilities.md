@@ -141,7 +141,7 @@ function edgeAt(
 ): "start" | "end" | null;
 ```
 
-Returns which document edge the offset sits on, with a one-pixel tolerance for
+Returns which scroll edge the offset sits on, with a one-pixel tolerance for
 fractional offsets produced by display scaling and browser zoom.
 
 ## Constants

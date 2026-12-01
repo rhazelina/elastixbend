@@ -1,7 +1,9 @@
 # Edge preset
 
 `preset: "edge"` (the default) pulls content outward when a wheel or touch
-gesture reaches the start or end of the document, then springs it back.
+gesture reaches the start or end of the scroll container, then springs it back.
+That container is the document by default, or the target itself with
+`scroller: "self"`.
 
 ```ts
 createBend(el, {
@@ -20,9 +22,12 @@ createBend(el, {
 | Keyboard, scrollbar, programmatic scroll | Releases the band; it does not drive it |
 | `pointerdown` while displaced | Snaps to rest immediately, so a click cannot land on a shifted target |
 | Gesture over a nested scroller that still has room | Belongs to that ancestor, not to the preset |
+| Gesture inside a `scroller: "self"` band | Claimed by that band, even when it is at an edge |
 
-The last two rules matter in practice. A modal with its own scroll area keeps
-its gestures, and a button inside the band stays clickable.
+The last three rules matter in practice. A modal with its own scroll area keeps
+its gestures, a second registered band does not fight the first, and a button
+inside the band stays clickable. See
+[Scrolling containers](/guide/scrolling-containers).
 
 ## Axis
 

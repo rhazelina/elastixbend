@@ -224,9 +224,10 @@ Displacement driven by a pointer inside the target itself.
   element. Capture is not cancellation.
 - `pointerup` and `pointercancel` both release into the spring with the band's
   own velocity.
-- Requires `touch-action: none` on the target, declared by the consumer. The
-  library never writes it (C3) and never calls `preventDefault` (C1). With
-  `debug`, a missing declaration is reported at creation.
+- Requires `touch-action: none` on the target, declared by the consumer by
+  default. The library does not write it unless `autoTouchAction` is on, and
+  never calls `preventDefault` (C1). With `debug`, a missing declaration is
+  reported at creation.
 
 ## 6. Renderers
 

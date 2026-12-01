@@ -46,15 +46,15 @@ from the page. Two constraints make that explicit.
 A drag needs one of those two to work at all on a touchscreen; there is no third
 option. By default the choice moves to your CSS, where you can give up scrolling
 on one small area instead of the whole page. The library reads the declaration
-and never writes it. Passing `autoTouchAction: true` hands that one declaration
+and does not write it. Passing `autoTouchAction: true` hands that one declaration
 to the instance for its lifetime.
 
 With `debug: true`, a missing or wrong `touch-action` is reported at creation:
 
 ```
-[elastixbend] `preset: "drag"` needs `touch-action: none` on the target, set by
-your CSS. The library does not set it, because that would take the gesture away
-from the page. Current value: auto.
+[elastixbend] div.card: `preset: "drag"` with `touch-action: auto`.
+Touch drags will be taken by the browser. Set `touch-action: none` in CSS or
+pass `autoTouchAction: true`.
 ```
 
 ## What you lose

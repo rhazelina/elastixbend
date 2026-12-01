@@ -18,7 +18,7 @@ hero:
 
 features:
   - title: Never hijacks scroll
-    details: No preventDefault, no scroll writes, no touch-action tricks. Every input listener is passive, so trackpads, wheels, keyboards, scrollbars, and screen readers keep working.
+    details: No preventDefault, no scroll writes, no touch-action changes by default. Every input listener is passive, so trackpads, wheels, keyboards, scrollbars, and screen readers keep working.
   - title: Same feel on every device
     details: Resistance applies to the cumulative gesture distance, and a fixed 1/240 s substep drives the spring. One coarse wheel tick and twenty fine touch moves settle in the same place.
   - title: Zero runtime dependencies

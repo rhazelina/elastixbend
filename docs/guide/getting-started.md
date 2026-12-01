@@ -72,7 +72,7 @@ The instance does nothing until the first gesture. Creating it does not start a
 
 | Preset | Input | Behaviour |
 |---|---|---|
-| `edge` (default) | Wheel and touch at the document edge | Content pulls outward, then springs back after `releaseDelay` of quiet |
+| `edge` (default) | Wheel and touch at a scroll edge, document or `scroller: "self"` | Content pulls outward, then springs back after `releaseDelay` of quiet |
 | `surface` | Any scroll source | Content trails behind scroll velocity by `lagFactor` seconds |
 
 ```ts

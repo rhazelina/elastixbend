@@ -63,5 +63,6 @@ the same rule: pass a new `key` to `<Bend>` when options change.
 ## Environment support
 
 The effect needs `requestAnimationFrame`, `matchMedia`, and modern CSS. CommonJS
-and pre-2020 browsers are not targets. Importing on a server is safe; the effect
-only starts when `createBend` runs in a browser.
+and pre-2020 browsers are not targets. Importing on a server is safe, and
+`createBend` there returns an inert instance with an idle state. The effect only
+starts once the call has a browser element to bind to.

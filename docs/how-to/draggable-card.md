@@ -57,9 +57,10 @@ The card follows the pointer 1:1, clamped to `dragMaxRatio × card size` and the
 usual `max`. On release, the spring takes over with the band's own velocity, so a
 flick keeps travelling before it turns around.
 
-The library never calls `preventDefault` and never writes `touch-action`. The
-gesture is given up by your stylesheet on one small element, not by the package
-on the whole page.
+The library never calls `preventDefault` and does not write `touch-action` by
+default. The gesture is given up by your stylesheet on one small element, not by
+the package on the whole page. Pass `autoTouchAction: true` if you want the
+instance to handle that one declaration instead.
 
 ## Caveat
 

@@ -48,6 +48,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Caveats about containing blocks, `touch-action`, and Lenis now appear at the
   top of Getting started instead of deep in the reference. The C3 wording in
   How it works and the drag guide matches the amended spec.
+- A stale claim in How it works said the `drag` preset did not exist because it
+  needed `preventDefault`. The preset has shipped since 0.3.0 and uses CSS
+  `touch-action`. The drag warning example now matches the text the library
+  actually prints.
+- SSR wording now matches the inert instance in Getting started, How it works,
+  and Limitations. `edge` and `edgeAt` are described in terms of a scroll edge
+  rather than only the document, and `ignore` no longer suggests replacing
+  `scroller: "self"` ownership.
 
 ### Tests
 

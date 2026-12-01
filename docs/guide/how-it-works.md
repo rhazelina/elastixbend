@@ -2,9 +2,10 @@
 
 ## Displacement, not scrolling
 
-The document scrolls exactly as it would without the library. On top of that,
-one element receives a small offset — a `translate3d` in the default renderer —
-while a gesture is active or a spring is settling.
+The scroll container scrolls exactly as it would without the library. On top of
+that, one element receives a small offset, a `translate3d` in the default
+renderer, while a gesture is active or a spring is settling. This is the
+document by default, or the target itself with `scroller: "self"`.
 
 The offset is always bounded. It cannot accumulate into a second scroll
 position, and it cannot move the page under the pointer.
@@ -50,9 +51,9 @@ idle ─────────────────────────
   └──────────────────────────────────── spring ◀── settle()
 ```
 
-- **`idle`** — no work scheduled. The rAF loop is not running.
-- **`pulling`** — a preset writes displacement each frame.
-- **`settling`** — the integrator moves toward a target, usually zero.
+- **`idle`**: no work scheduled. The rAF loop is not running.
+- **`pulling`**: a preset writes displacement each frame.
+- **`settling`**: the integrator moves toward a target, usually zero.
 
 The loop is scheduled on demand and unscheduled the frame it goes idle (C7).
 `bend.state.phase` exposes the current state.
@@ -71,10 +72,14 @@ paused state.
 ## What it deliberately does not do
 
 - Smooth scrolling or scroll hijacking, in any form.
-- A Lenis adapter or any scroll-library compatibility layer.
-- A `drag` preset (rubber band on pointer drag), because it needs
-  `preventDefault`.
+- A Lenis adapter or any scroll-library compatibility layer. See
+  [Smooth-scroll coexistence](/recipes/smooth-scroll-coexistence).
 - Custom presets from outside the package.
-- Server rendering of the effect. Importing is SSR-safe; the effect starts only
-  when `createBend` runs in a browser.
+- `setOptions` or reactive option updates. Destroy and recreate the instance.
+- Server rendering of the effect itself. Importing is SSR-safe, and calling
+  `createBend` without a DOM returns an inert instance that installs no listener
+  and writes nothing.
 - CommonJS, IE, or pre-2020 browsers.
+
+The `drag` preset is supported. It holds a pointer gesture through CSS that the
+page declares, not through `preventDefault`. See the [drag guide](/guide/drag).

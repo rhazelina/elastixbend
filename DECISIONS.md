@@ -20,6 +20,10 @@ with native touch scrolling in a way no amount of `touch-action` styling fixes
 cleanly. `lean` gets most of the perceived weight and is compatible with the
 hard constraint, so the first release ships `lean` only.
 
+That last point changed in D16. `drag` shipped in 0.3.0 once the gesture was
+handed to a CSS declaration on a small element instead of to `preventDefault`.
+This entry records why `surface` came first, not a permanent ban on `drag`.
+
 `lean` is also the reason `surface` needs no input listeners at all: one passive
 `scroll` listener is enough.
 

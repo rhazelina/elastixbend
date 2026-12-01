@@ -86,7 +86,8 @@ heavier.
 ## `ignore`
 
 Receives the wheel or touch origin and returns `true` to leave that gesture
-alone. Use it for nested scrollers or widgets that should keep their own input.
+alone. A registered `scroller: "self"` band already claims its own gestures, so
+use `ignore` for widgets that are not bands, such as a map or a slider.
 
 ```ts
 createBend(el, {
