@@ -26,7 +26,8 @@ if (!("ResizeObserver" in globalThis)) {
   Object.defineProperty(globalThis, "ResizeObserver", { value: ResizeObserverStub });
 }
 
-if (!("matchMedia" in window)) {
+// The SSR test file runs without jsdom, so the setup must not assume a window.
+if (typeof window !== "undefined" && !("matchMedia" in window)) {
   Object.defineProperty(window, "matchMedia", {
     writable: true,
     value: (query: string) => new MatchMediaStub(query),

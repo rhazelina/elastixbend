@@ -1,9 +1,15 @@
-import { act, render, screen } from "@testing-library/react";
-import { createElement } from "react";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import { StrictMode, createElement } from "react";
+import { stopAllTasks } from "../src/scheduler";
+import type { BendInstance } from "../src/types";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Bend, useBend, useBendPhase, useBendRef } from "../src/react";
 
 afterEach(() => {
+  // Unmount before clearing the DOM. Otherwise an engine keeps its listeners
+  // and its scheduled frame, and the next test inherits a stale clock.
+  cleanup();
+  stopAllTasks();
   document.body.innerHTML = "";
 });
 
@@ -75,5 +81,41 @@ describe("Bend", () => {
 
     const view = render(createElement(Bend, null, createElement(Child)));
     expect(() => view.unmount()).not.toThrow();
+  });
+
+  it("hands children a live instance under StrictMode", () => {
+    vi.useFakeTimers({
+      toFake: ["setTimeout", "clearTimeout", "requestAnimationFrame", "cancelAnimationFrame"],
+    });
+
+    const holder: { current: BendInstance | null } = { current: null };
+    let wrapper: HTMLElement | null = null;
+
+    function Child() {
+      holder.current = useBend();
+      return createElement("span", null, "child");
+    }
+
+    const view = render(
+      <StrictMode>
+        <Bend className="stage"><Child /></Bend>
+      </StrictMode>,
+    );
+
+    wrapper = document.querySelector<HTMLElement>(".stage");
+    expect(holder.current).not.toBeNull();
+
+    // StrictMode runs setup, cleanup, setup. The instance handed to children
+    // must be the second one, not the one that was already destroyed.
+    act(() => {
+      window.dispatchEvent(new WheelEvent("wheel", { deltaY: -240, cancelable: true }));
+      vi.advanceTimersByTime(32);
+    });
+    expect(holder.current?.state.pull).toBeGreaterThan(0);
+    expect(wrapper?.style.transform).toContain("translate3d");
+
+    expect(() => view.unmount()).not.toThrow();
+    expect(wrapper?.style.transform).toBe("");
+    vi.useRealTimers();
   });
 });

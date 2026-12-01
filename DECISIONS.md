@@ -376,3 +376,32 @@ The escape hatch is opt-in. `autoTouchAction: true` stores the inline value, set
 because `edge` and `surface` need native scrolling to work. C3 is amended to say
 "by default", with the exception stated in the spec. The page still owns
 `overscroll-behavior`, with no exception.
+
+## D22. The server gets an inert instance, not an error
+
+The docs already said that importing is safe and that `createBend` needs a
+browser. That left a gap for hydration: a hook can hold an instance during a
+server render, and throwing would turn a harmless render into a crash. The two
+options were a clear error and an inert object.
+
+The inert object wins because the public shape is already small and unchanged
+across both sides. It has an idle state, a `subscribe` that never fires, and
+no-op methods. Nothing reads `window`, `document`, `matchMedia`, or computed
+style, because the check sits above option resolution and above any module that
+touches a browser global on first use.
+
+The cost is that a server-side caller cannot tell it made a mistake. The docs
+state the behavior plainly and the Next.js example puts the binding behind a
+client boundary, which is where it belongs.
+
+## D23. Keep the 5 kB budget, with a small margin
+
+The dev warning improvements and the SSR guard pushed the React plus core bundle
+to 5.01 kB, 15 B over the existing limit. Warning text was shortened and the
+element label reduced to tag, id, and first class to fit again. The measured
+result is 4.99 kB, leaving 10 B of headroom.
+
+Raising the limit would have been easier, but the budget is a design constraint
+rather than a reporting detail. When a future feature genuinely needs more room,
+the limit should be raised in an explicit decision with the new measurement in
+it. That keeps the number meaningful.

@@ -4,6 +4,25 @@
 scrolling natively. It is not a scroll library: it never owns scroll position,
 never smooths it, and never replaces the scrollbar.
 
+## Read these first
+
+Three consequences of the design are worth knowing before you wire anything up.
+
+1. **The target becomes a containing block.** With the default `transform`
+   renderer, a `position: fixed` child inside the target moves with the band.
+   Put fixed elements outside the wrapper, or use `render: "cssVar"`.
+2. **`drag` needs `touch-action: none` on the target.** The declaration belongs
+   to your CSS by default. Without it, a touch drag works on desktop and dies on
+   a phone. Pass `autoTouchAction: true` if you want the instance to set and
+   restore it.
+3. **There is no Lenis adapter.** `surface` works next to a smooth-scroll
+   library because it reads scroll position. `edge` reads wheel and touch at
+   native edges, so a smooth-scroll library can pull the same band twice. See
+   [Smooth-scroll coexistence](/recipes/smooth-scroll-coexistence).
+
+Each one is a trade the library makes on purpose, not a missing feature.
+Details live in [Limitations](/guide/limitations).
+
 ## Install
 
 ```bash
@@ -36,8 +55,9 @@ if (stage) {
 ```
 
 Call it in the browser, after the element exists. Importing the module is
-SSR-safe; calling `createBend` during server rendering is not, because it reads
-`window` and `document`.
+SSR-safe. Calling `createBend` on the server is also safe now: it returns an
+inert instance with an idle state and no DOM work, so a hook can hold it through
+hydration. See [React and SSR](/guide/react#ssr).
 
 ::: tip Choose the moving element deliberately
 The target is the element that moves. Wrapping your page content in a `<div>`

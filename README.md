@@ -180,6 +180,15 @@ function Child() {
 There's no `useState(pull)`. A 60 Hz React re-render is the exact cost this
 library exists to avoid.
 
+### Server rendering
+
+Importing the package is safe on the server. Calling `createBend` without
+`window` or `document` returns an inert instance: state stays idle, `subscribe`
+never fires, and every method is a no-op. The same shape exists on both sides of
+hydration. In Next.js App Router, put `<Bend>` in a `"use client"` component and
+let the server page render only its wrapper. See the React guide for a full
+example.
+
 ---
 
 ## Reduced motion
@@ -238,13 +247,13 @@ Reproduce with `npm run size` and `npm run measure`.
 
 | Entry | Brotli + deps (size-limit) | Minified + gzip | Budget |
 |---|---|---|---|
-| `elastixbend` (core) | **4.42 kB** | 5.15 kB | 5 kB |
+| `elastixbend` (core) | **4.53 kB** | 5.24 kB | 5 kB |
 | `elastixbend/react` (binding only) | not applicable | **0.57 kB** | 1.5 kB |
-| `elastixbend/react` (binding + core) | **4.88 kB** | 5.35 kB | 5 kB |
+| `elastixbend/react` (binding + core) | **4.99 kB** | 5.43 kB | 5 kB |
 
 The React binding is reported two ways on purpose: on its own (0.57 kB, what it
 adds to a page that already imported the core) and bundled with the core
-(4.88 kB, what a React-only consumer actually ships). `size-limit` cannot express
+(4.99 kB, what a React-only consumer actually ships). `size-limit` cannot express
 the first case because the built entry shares a chunk with the core, so it is
 measured by `npm run size:react` with the chunk marked external. `size-limit`'s
 figure is brotli; the gzip column is `esbuild --bundle --minify` plus `gzip -9`.

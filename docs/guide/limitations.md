@@ -48,9 +48,11 @@ pointer. Avoid nesting drag targets, or pass `ignore` on the outer instance.
 
 There is no Lenis or Locomotive adapter. `surface` reads native scroll velocity
 and `edge` reads native scroll position, so neither writes to the same state a
-smooth-scroll library animates. A smooth-scroll integration is a recipe in your
-application, not a subpackage here. See the
-[non-goals in the spec](https://github.com/rhazelina/elastixbend/blob/main/SPEC.md#10-non-goals).
+smooth-scroll library animates. Combining `edge` with a smooth-scroll library on
+the same document gives both libraries the same gesture and two ideas of where
+the edge is. Use `surface` for the document, or bind `edge` to a local scroller
+with `scroller: "self"`. See
+[Smooth-scroll coexistence](/recipes/smooth-scroll-coexistence).
 
 ## Change of options
 

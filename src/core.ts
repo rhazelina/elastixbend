@@ -35,6 +35,14 @@ interface Engine {
  * scheduler task, preset, geometry, and renderer come and go.
  */
 export function createBend(element: HTMLElement, options: BendOptions = {}): BendInstance {
+  // Server rendering has no layout, no event target, and no frame clock. The
+  // public shape still exists so a hook can hold it during hydration, but no
+  // DOM API may be touched here. This check has to stay above `resolveOptions`
+  // and above any module that reads `window` on first use.
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return createInertInstance();
+  }
+
   const resolved = resolveOptions(options);
   const state: MutableState = { pull: 0, velocity: 0, phase: "idle", progress: 0, armed: false };
   const listeners = new Set<Listener>();
@@ -352,6 +360,32 @@ function createEngine(
   };
 }
 
+/**
+ * The server-side shape. It is deliberately not an engine with no work: an
+ * engine would still read `window.innerHeight`, `matchMedia`, or computed style
+ * the moment it was created. Nothing here touches the DOM.
+ */
+function createInertInstance(): BendInstance {
+  const state: BendState = {
+    pull: 0,
+    velocity: 0,
+    phase: "idle",
+    progress: 0,
+    armed: false,
+  };
+  return {
+    state,
+    subscribe(listener) {
+      void listener;
+      return () => {};
+    },
+    settle() {},
+    pause() {},
+    resume() {},
+    destroy() {},
+  };
+}
+
 function reducedMotionQuery(): MediaQueryList | null {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") return null;
   return window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -368,10 +402,17 @@ function warnMissingTouchAction(element: HTMLElement): void {
   const value = getComputedStyle(element).touchAction;
   if (value === "none" || value === "pan-x" || value === "pan-y") return;
   console.warn(
-    "[elastixbend] `preset: \"drag\"` needs `touch-action: none` on the target, set by your CSS. " +
-      "The library does not set it, because that would take the gesture away from the page. " +
-      `Current value: ${value}.`,
+    `[elastixbend] ${describeElement(element)}: \`preset: "drag"\` with ` +
+      `\`touch-action: ${value}\`. Touch drags will be taken by the browser. ` +
+      "Set `touch-action: none` in CSS or pass `autoTouchAction: true`.",
   );
+}
+
+/** A short, human-readable target name for dev warnings. */
+function describeElement(element: Element): string {
+  const id = element.id ? `#${element.id}` : "";
+  const first = typeof element.className === "string" ? element.className.split(" ")[0] : "";
+  return `${element.tagName.toLowerCase()}${id}${first ? `.${first}` : ""}`;
 }
 
 /**
@@ -384,10 +425,11 @@ function warnContractViolations(element: HTMLElement, options: ResolvedOptions):
   if (!options.debug) return;
 
   const computed = getComputedStyle(element).transform;
-  if (computed !== "none") {
+  // jsdom reports an empty string where browsers report "none".
+  if (computed !== "none" && computed !== "") {
     console.warn(
-      "[elastixbend] The target already has a transform. The `transform` renderer takes it over; " +
-        'use `render: "cssVar"` to compose with CSS instead.',
+      `[elastixbend] ${describeElement(element)} already has transform ${computed}; ` +
+        'the `transform` renderer takes it over. Use `render: "cssVar"` to compose.',
     );
   }
 
@@ -397,9 +439,11 @@ function warnContractViolations(element: HTMLElement, options: ResolvedOptions):
     const node = candidates[index];
     if (!node) continue;
     if (getComputedStyle(node).position === "fixed") {
+      const covered = candidates.length > scan ? ` (${scan}/${candidates.length} checked)` : "";
       console.warn(
-        "[elastixbend] A `position: fixed` descendant was found inside the target. " +
-          "A transformed ancestor becomes its containing block, so it will move with the band.",
+        `[elastixbend] ${describeElement(node)} is fixed inside ${describeElement(element)}; ` +
+          `a transformed ancestor becomes its containing block.${covered} ` +
+          'Move it out or use `render: "cssVar"`.',
       );
       return;
     }

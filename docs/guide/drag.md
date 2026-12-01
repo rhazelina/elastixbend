@@ -41,12 +41,13 @@ from the page. Two constraints make that explicit.
 | Constraint | What it forbids |
 |---|---|
 | C1 | Calling `preventDefault` on input events |
-| C3 | Setting `touch-action` or `overscroll-behavior` to suppress native behaviour |
+| C3 | Setting `touch-action` or `overscroll-behavior` by default. `autoTouchAction: true` may set and restore `touch-action: none` on the target |
 
 A drag needs one of those two to work at all on a touchscreen; there is no third
-option. So the choice moves to your CSS, where you can give up scrolling on one
-small area instead of the whole page. The library reads the declaration and
-never writes it.
+option. By default the choice moves to your CSS, where you can give up scrolling
+on one small area instead of the whole page. The library reads the declaration
+and never writes it. Passing `autoTouchAction: true` hands that one declaration
+to the instance for its lifetime.
 
 With `debug: true`, a missing or wrong `touch-action` is reported at creation:
 
@@ -72,6 +73,7 @@ If you want a rubber band that never claims a gesture at all, use `edge` or
 | `dragMaxRatio` | `0.22` | Ceiling as a fraction of the target's height (or width on `axis: "x"`) |
 | `max` | `{ px: 120, ratio: 0.18 }` | Still applies; the smaller ceiling wins |
 | `spring` | `{ stiffness: 200, damping: 25, mass: 1 }` | The release feel |
+| `autoTouchAction` | `false` | Set and restore `touch-action: none` on the target |
 
 ## Caveats
 

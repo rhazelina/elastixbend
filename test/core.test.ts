@@ -716,6 +716,34 @@ describe("autoTouchAction", () => {
   });
 });
 
+describe("dev warnings", () => {
+  it("names the target and the fix when touch-action is missing", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const element = document.createElement("div");
+    element.className = "card";
+    document.body.appendChild(element);
+
+    const instance = createBend(element, { preset: "drag", debug: true });
+    expect(warn).toHaveBeenCalled();
+    expect(String(warn.mock.calls[0]?.[0])).toContain("div.card");
+    expect(String(warn.mock.calls[0]?.[0])).toContain("autoTouchAction");
+    instance.destroy();
+  });
+
+  it("names the target when an existing transform is taken over", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const element = document.createElement("div");
+    element.id = "stage";
+    element.style.transform = "translateX(4px)";
+    document.body.appendChild(element);
+
+    const instance = createBend(element, { debug: true });
+    expect(warn).toHaveBeenCalled();
+    expect(String(warn.mock.calls[0]?.[0])).toContain("div#stage");
+    instance.destroy();
+  });
+});
+
 describe("self-scrolling bands", () => {
   function localScroller(offset: number): HTMLElement {
     const element = document.createElement("div");

@@ -18,7 +18,7 @@ end-to-end suite (`e2e/contract.spec.ts`) exists to keep the first two honest.
 |---|---|
 | C1 | Never call `preventDefault` on `wheel`, `touchstart`, `touchmove`, `touchend`, or `pointerdown`. Every input listener is registered `{ passive: true }`. |
 | C2 | Never write scroll position. No `scrollTo`, `scrollBy`, `scrollIntoView`, `scrollTop`, or `scrollLeft` assignment. |
-| C3 | Never set `touch-action` or `overscroll-behavior` to suppress native behaviour. |
+| C3 | Never set `touch-action` or `overscroll-behavior` by default. An explicit `autoTouchAction: true` may set and restore `touch-action: none` on the target; `overscroll-behavior` is always the page's. |
 | C4 | Never assume it is the only scroll effect on the page. A smooth-scroll library may run alongside it. |
 | C5 | Zero runtime dependencies. React is an optional peer, only for `elastixbend/react`. |
 | C6 | No layout read inside a frame tick. Layout is measured on resize, never polled. |

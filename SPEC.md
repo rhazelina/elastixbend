@@ -50,6 +50,11 @@ will fight over `style.transform`; nothing detects that for you.
 
 The instance does not touch the DOM until the first gesture.
 
+If `window` or `document` is unavailable, the call returns an inert instance
+instead of throwing. Its state stays idle, `subscribe` never fires, and every
+method is a no-op. The check happens before option resolution and before any
+function that reads a browser global.
+
 ### 4.2 `BendOptions`
 
 ```ts
@@ -307,8 +312,9 @@ Not implemented:
 - Smooth scrolling / scroll hijacking, in any form.
 - A Lenis adapter or any scroll-library compatibility layer.
 - Custom presets from outside the package.
-- SSE/SSR rendering of the effect. Importing is SSR-safe; the effect does nothing
-  until `createBend` is called in a browser.
+- Server rendering of the effect itself. Importing is SSR-safe, and calling
+  `createBend` without a DOM returns an inert instance with an idle state. No
+  listener, layout read, or DOM write happens on the server.
 - CommonJS.
 - IE or pre-2020 browser support.
 
