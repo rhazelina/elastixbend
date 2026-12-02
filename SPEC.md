@@ -1,8 +1,8 @@
 # elastixbend: specification
 
-Version: `0.5.0` (unreleased). This document is the contract. Anything not
-written here is not promised, including internals, file layout, and the exact
-numbers behind the defaults. The published package version follows at release.
+Version: `0.5.0`. This document is the contract. Anything not written here is
+not promised, including internals, file layout, and the exact numbers behind the
+defaults.
 
 ## 1. What it is
 
