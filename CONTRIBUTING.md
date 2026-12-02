@@ -73,6 +73,8 @@ Language rules matter for review:
 
 - Docs, README, CHANGELOG, SPEC, and DECISIONS are written in English.
 - Playground copy is written in Indonesian.
+- This guide is available in English and Indonesian. Keep the two sections in
+  sync when you edit one of them.
 - Do not use em dashes in prose. Use a comma, a colon, a semicolon, or a
   parenthetical instead.
 - No Tailwind. No React migration of the docs site. VitePress stays.
@@ -195,3 +197,208 @@ does not produce the provenance the workflow is configured to emit.
 
 By contributing you agree that your work is licensed under the BSD 3-Clause
 License, the same terms as the rest of the repository.
+
+---
+
+# Kontribusi
+
+Terima kasih sudah membantu mengembangkan elastixbend. Berkas ini menjelaskan
+cara bekerja di repositori, bukan cara memakai library. Untuk kontrak publik,
+baca [SPEC.md](SPEC.md). Untuk alasan di balik keputusan yang mudah
+disalahpahami, baca [DECISIONS.md](DECISIONS.md). Jika ada halaman yang
+bertentangan dengan spesifikasi, spesifikasi yang menang.
+
+## Aturan yang tidak bisa ditawar
+
+Ini adalah invariant, bukan pengaturan yang bisa diubah. Perubahan yang
+melanggarnya adalah bug, walaupun hasilnya terlihat lebih bagus pada satu demo.
+
+- Jangan pernah memanggil `preventDefault` pada `wheel`, `touchstart`,
+  `touchmove`, `touchend`, atau `pointerdown`. Semua listener input dipasang
+  dengan `{ passive: true }`.
+- Jangan pernah menulis posisi scroll. Tidak ada `scrollTo`, `scrollBy`,
+  `scrollIntoView`, atau penugasan pada `scrollTop` dan `scrollLeft`.
+- `touch-action` menjadi milik stylesheet halaman. Library boleh memasang dan
+  mengembalikannya hanya jika pemanggil memilih `autoTouchAction: true`.
+- `overscroll-behavior` selalu menjadi milik halaman. Library tidak pernah
+  menulisnya.
+- Nol dependensi runtime. React adalah peer opsional untuk `elastixbend/react`.
+- `prefers-reduced-motion: reduce` membuat efek menjadi inert, bukan lebih
+  lambat.
+- Loop frame berhenti saat tidak ada yang bergerak.
+- Core tetap di bawah 5 kB brotli. Binding React plus core tetap di bawah 5 kB
+  brotli, dan binding saja di bawah 1,5 kB gzip.
+
+Non-goal di `SPEC.md` bagian 10 berada di luar cakupan pull request: smooth
+scrolling, adapter Lenis, preset kustom dari luar paket, CommonJS, dan browser
+sebelum 2020. Buka issue untuk mendiskusikannya, jangan mengirimkannya lewat
+patch.
+
+## Menyiapkan workspace
+
+Gunakan Node 22 atau 24 untuk pengembangan. Paket yang diterbitkan menyatakan
+`>=18`, tetapi alat lokal dan CI tidak menguji Node 18. Gunakan versi npm yang
+tercantum di `packageManager` pada `package.json`.
+
+```bash
+npm ci
+npm run dev        # playground di :5173
+```
+
+Situs docs adalah paket terpisah supaya manifest yang diterbitkan tidak memuat
+dependensi docs:
+
+```bash
+npm --prefix docs install
+npm run docs:dev
+```
+
+Playwright memasang Chromium secara default. Firefox dan WebKit membutuhkan
+pustaka sistem:
+
+```bash
+npx playwright install --with-deps chromium firefox webkit
+```
+
+Workflow CI sudah melakukan ini dan menjalankan ketiga browser. Secara lokal,
+tambahkan `E2E_ALL_BROWSERS=1` untuk mengikutinya.
+
+## Bekerja pada sebuah perubahan
+
+Buat branch dari `main` dan cukup satu topik per pull request. Subjek commit
+adalah kalimat perintah singkat dengan huruf pertama huruf kecil, mengikuti
+riwayat yang ada:
+
+```text
+Add gesture ownership between bands
+Fix stale warning text in the drag guide
+```
+
+Aturan bahasa perlu diperhatikan saat review:
+
+- Docs, README, CHANGELOG, SPEC, dan DECISIONS ditulis dalam bahasa Inggris.
+- Teks playground ditulis dalam bahasa Indonesia.
+- Panduan ini tersedia dalam bahasa Inggris dan Indonesia. Jaga keduanya tetap
+  sinkron jika kamu mengubah salah satu bagian.
+- Jangan memakai em dash dalam prosa. Gunakan koma, titik dua, titik koma, atau
+  kurungan.
+- Tanpa Tailwind. Tanpa migrasi docs ke React. VitePress tetap dipakai.
+
+Jangan meng-commit hasil build: `dist`, `playground-dist`, `test-results`,
+`docs/.vitepress/dist`, dan `measure/results` sengaja diabaikan.
+
+## Sebelum membuka pull request
+
+Semua perintah berikut harus lulus. `verify` sudah mencakup lint, typecheck,
+unit test, build, audit paket, dan kedua batas ukuran.
+
+```bash
+npm run verify
+npm run test:e2e
+E2E_ALL_BROWSERS=1 npm run test:e2e
+npm --prefix docs run build
+npm --prefix docs run check:links
+npm pack --dry-run
+```
+
+Jika perubahan menyangkut gerakan, jalankan juga benchmark dan sertakan
+hasilnya di deskripsi pull request:
+
+```bash
+npm run bench -- --version local --device local --cdp --samples 3
+npm run bench -- --version local --device local --browser webkit --pages edge
+```
+
+Panduan benchmark di `docs/guide/device-measurement.md` menjelaskan cara
+mengumpulkan data dari ponsel nyata dan membandingkan versi. Jangan mengklaim
+performa perangkat dari angka headless saja.
+
+## Letak test dan cara menulisnya
+
+Unit test berada di `test/` dan dijalankan dengan Vitest. Environment bawaan
+adalah jsdom. Test SSR memakai komentar di level berkas
+`// @vitest-environment node` supaya pembacaan global browser yang tidak
+sengaja langsung gagal.
+
+End-to-end test berada di `e2e/` dan memakai Playwright. Selalu buka halaman
+lewat helper:
+
+```ts
+import { open } from "./helpers";
+
+await open(page, "/edge.html");
+```
+
+`open()` membawa halaman ke depan dan menunggu `data-bend-ready`. Tanpa itu,
+WebKit dan Firefox headless bisa mem-throttle `requestAnimationFrame`, sehingga
+test mengirim gestur sebelum listener terpasang. Suite dijalankan dengan satu
+worker untuk alasan yang sama.
+
+Halaman playground menerima dua query flag yang dipakai skrip pengukuran:
+`?bare=1` menyembunyikan readout dan kontrol, sedangkan `?off=1` melewati
+pembuatan instance untuk baris baseline.
+
+Visual regression dan ukuran composited layer belum diotomatisasi. API layer
+tidak memancarkan event di Chromium headless, seperti yang dicatat
+`measure/layer-probe.mjs`. Untuk perubahan pada painting, ikuti pemeriksaan
+manual DevTools Layers dan tuliskan apa yang kamu amati, bukan mengarang
+assertion.
+
+## Menambah fitur
+
+Urutannya penting. Ini menjaga kontrak, alasan, kode, dan docs tidak melenceng.
+
+1. Perbarui `SPEC.md` lebih dulu jika kontrak publik berubah.
+2. Tambahkan entri di `DECISIONS.md` jika ada tradeoff, pengecualian, atau
+   alternatif yang ditolak dan perlu diingat.
+3. Terapkan kode dan testnya.
+4. Tambahkan entri pada bagian `[Unreleased]` di `CHANGELOG.md`.
+5. Tulis docs. How-to atau recipe lebih dulu, lalu guide dan halaman reference.
+
+Aturan khusus fitur:
+
+- Binding React tidak pernah memakai `useState(pull)`. Pakai `useBend`,
+  `useBendPhase`, dan `useBendRef`. Render React pada 60 Hz adalah biaya yang
+  justru dihindari library ini.
+- Jika perubahan melewati batas ukuran, berhenti dan laporkan. Naikkan batas
+  hanya lewat keputusan eksplisit dengan pengukuran baru, seperti D23.
+- Subpath baru butuh entri di `tsup.config.ts`, `exports` dan `typesVersions`
+  pada `package.json`, serta halaman reference di docs. Audit pada
+  `npm run lint:package` akan menangkap entry point yang setengah tersambung.
+- Warning baru sebaiknya menyebut elemen dan arah perbaikannya. Teks warning
+  dipendekan ketika bundle mendekati batas.
+
+## Issue dan feedback
+
+Pakai tiga issue form GitHub:
+
+- **Bug report** untuk kontrak yang rusak, dengan versi, preset, browser, dan
+  repro minimal.
+- **Feature request** untuk kemampuan baru, diawali dari kasus pakai baru lalu
+  sketch API.
+- **Show your use case** untuk tempat library dipakai. Ini sinyal terkuat untuk
+  menentukan apa yang dibangun berikutnya.
+
+Jangan laporkan kerentanan lewat issue publik. Lihat
+[SECURITY.md](SECURITY.md) untuk pelaporan private dan versi yang didukung.
+
+## Merilis
+
+Bagian ini untuk maintainer. Kontributor tidak melakukan publish.
+
+1. Naikkan `version` di `package.json`, tutup `[Unreleased]` di `CHANGELOG.md`
+   dengan tanggal, dan samakan `SPEC.md` dengan versi itu.
+2. Commit, lalu beri tag `vX.Y.Z` pada commit tersebut.
+3. Terbitkan GitHub Release dari tag. `publish.yml` memeriksa kecocokan tag
+   dengan `package.json`, menjalankan `verify`, lalu publish dengan provenance.
+4. Cek `npm view elastixbend dist-tags` dan URL attestation pada versi yang
+   terbit.
+
+Trusted Publishing memakai OIDC GitHub Actions. Tidak ada token npm
+berumur panjang di repositori. Jangan menjalankan `npm publish` dari laptop,
+karena jalur itu tidak menghasilkan provenance yang diharapkan workflow.
+
+## Lisensi
+
+Dengan berkontribusi kamu menyetujui bahwa karyanya dilisensikan di bawah BSD
+3-Clause, sama seperti berkas lain di repositori ini.
