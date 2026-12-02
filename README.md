@@ -16,6 +16,10 @@ Zero runtime dependencies. React is an optional peer, only if you import
 
 Documentation: **https://elastixbend.vercel.app**
 
+Before opening an issue or a pull request, read [CONTRIBUTING.md](CONTRIBUTING.md).
+All participants are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Security reports go through [SECURITY.md](SECURITY.md), not a public issue.
+
 ---
 
 ## Quickstart
