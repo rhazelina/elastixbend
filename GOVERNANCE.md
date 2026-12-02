@@ -38,10 +38,9 @@ the person who raised it.
 
 ## Tiebreaker
 
-The primary maintainer is the tiebreaker. If a second maintainer is added later,
-tiebreaker responsibility should be recorded here at the same time. A tiebreak
-is a last resort. Consensus seeking comes first: people should feel heard even
-when the final answer is not exactly theirs.
+The maintainer is the tiebreaker. A tiebreak is a last resort. Consensus
+seeking comes first: people should feel heard even when the final answer is not
+exactly theirs.
 
 ## Saying no
 
@@ -67,5 +66,4 @@ Both have private reporting paths described in `SECURITY.md` and
 ## Changing this file
 
 A change to governance should be proposed in an issue and merged by the
-maintainer. If a maintainer is added or removed, update this file and
-`CONTRIBUTORS.md` in the same commit.
+maintainer.
