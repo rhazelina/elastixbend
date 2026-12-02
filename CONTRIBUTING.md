@@ -1,6 +1,7 @@
 # Contributing
 
-Thanks for helping improve elastixbend. This file covers how to work on the
+Thanks for helping improve elastixbend. By participating you agree to follow
+the [Code of Conduct](CODE_OF_CONDUCT.md). This file covers how to work on the
 repository, not how to use the library. For the public contract, read
 [SPEC.md](SPEC.md). For the reasoning behind decisions that are easy to
 second-guess, read [DECISIONS.md](DECISIONS.md). When a page and the spec
@@ -81,6 +82,26 @@ Language rules matter for review:
 
 Do not commit generated output: `dist`, `playground-dist`, `test-results`,
 `docs/.vitepress/dist`, or `measure/results` are ignored on purpose.
+
+### What maintainers look for
+
+This project is maintained part time. A maintainer aims to acknowledge an
+issue or pull request within seven days. If there is no reply by then, a ping in
+the thread is welcome.
+
+Contributions are welcome in several forms:
+
+- Bug reports with a minimal reproduction
+- Tests for a contract that is not covered yet
+- Docs fixes, how-to pages, and copy-paste recipes
+- Browser-specific behaviour reports, especially from iOS Safari and low-end
+  Android devices
+- Code changes that keep the invariants and the size budgets intact
+
+Open an issue before a large pull request. That avoids spending time on a change
+that conflicts with the non-goals in `SPEC.md`. If a request does not fit, a
+maintainer will thank you, explain why, and point to the relevant documentation
+rather than leaving the thread open indefinitely.
 
 ## Before you open a pull request
 
@@ -202,7 +223,9 @@ License, the same terms as the rest of the repository.
 
 # Kontribusi
 
-Terima kasih sudah membantu mengembangkan elastixbend. Berkas ini menjelaskan
+Terima kasih sudah membantu mengembangkan elastixbend. Sebelum berpartisipasi,
+baca [Code of Conduct](CODE_OF_CONDUCT.md) yang tersedia dalam bahasa Inggris
+dan ringkasan Bahasa Indonesia. Berkas ini menjelaskan
 cara bekerja di repositori, bukan cara memakai library. Untuk kontrak publik,
 baca [SPEC.md](SPEC.md). Untuk alasan di balik keputusan yang mudah
 disalahpahami, baca [DECISIONS.md](DECISIONS.md). Jika ada halaman yang
@@ -286,6 +309,25 @@ Aturan bahasa perlu diperhatikan saat review:
 
 Jangan meng-commit hasil build: `dist`, `playground-dist`, `test-results`,
 `docs/.vitepress/dist`, dan `measure/results` sengaja diabaikan.
+
+### Yang diperhatikan maintainer
+
+Proyek ini dikelola secara paruh waktu. Maintainer berusaha merespons issue atau
+pull request dalam tujuh hari. Jika belum ada balasan setelah itu, menandai
+utasnya kembali dipersilakan.
+
+Kontribusi diterima dalam beberapa bentuk:
+
+- Laporan bug dengan repro minimal
+- Test untuk kontrak yang belum tercakup
+- Perbaikan docs, how-to, dan resep siap pakai
+- Laporan perilaku khusus browser, terutama iOS Safari dan Android low-end
+- Perubahan kode yang menjaga invariant dan batas ukuran
+
+Buka issue lebih dulu untuk pull request besar. Ini menghindarkan waktu terbuang
+pada perubahan yang bertentangan dengan non-goal di `SPEC.md`. Jika permintaan
+tidak cocok, maintainer akan berterima kasih, menjelaskan alasannya, dan
+menunjukkan dokumentasi yang relevan, bukan membiarkan utas menggantung.
 
 ## Sebelum membuka pull request
 
