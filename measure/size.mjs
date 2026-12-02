@@ -41,6 +41,12 @@ function report(label, buffer) {
 const chunk = readdirSync("dist").find((name) => name.startsWith("chunk-") && name.endsWith(".js"));
 if (!chunk) throw new Error("dist has no shared chunk; run `npm run build` first");
 
+// The debug overlay is opt-in. If it ever leaks into the core entry, the
+// bundle would carry DOM strings that production users never asked for.
+if (readFileSync("dist/index.js", "utf8").includes("data-elastixbend-debug")) {
+  throw new Error("debug overlay leaked into the core entry");
+}
+
 const reactExternal = ["react", "react-dom", "react/jsx-runtime"];
 
 report(

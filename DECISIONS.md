@@ -425,3 +425,17 @@ would make every publish fail for an intended property of the package, so the
 audit uses `--profile esm-only`. ESM and bundler resolution and both `.d.ts`
 entry points are still checked. Running the audit in `verify` keeps the check
 from becoming something we only remember before a release.
+
+## D25. The debug overlay is an entry point, not a flag
+
+Adding an overlay to `createBend` would put DOM strings and a subscriber in
+every bundle, including production builds that never open a console. The
+playground already has a readout, but users cannot copy that into their own
+app. A separate `elastixbend/debug` entry solves both: calling code opts in, and
+a dynamic import behind a dev check keeps it out of the production graph.
+
+The overlay only reads the snapshot and writes its own text. It has no reference
+to the core at runtime, only a type import, so importing the debug entry does
+not create a second copy of the kernel. `measure/size.mjs` checks that the debug
+attribute never appears in the core entry, which turns the separation into a
+test rather than a convention.

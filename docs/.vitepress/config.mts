@@ -144,6 +144,7 @@ export default defineConfig({
             { text: "Instance & state", link: "/reference/instance" },
             { text: "Renderers", link: "/reference/renderers" },
             { text: "Utilities", link: "/reference/utilities" },
+            { text: "Debug overlay", link: "/reference/debug-overlay" },
           ],
         },
       ],

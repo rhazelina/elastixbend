@@ -36,6 +36,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Next.js App Router. Three playground fixtures and an e2e spec prove that each
   combination leaves the other library's transform or scroll position alone.
   A Node test also renders `<Bend>` with `renderToString`.
+- An `elastixbend/debug` entry point with `attachDebugOverlay`, a read-only panel
+  for pull, velocity, and phase. It is a separate ESM file with its own `.d.ts`,
+  and `size:react` now guards against it leaking into the core entry.
 - `npm run lint:package` runs `publint` and `attw` against the packed package and
   is part of `verify`. `attw` uses the `esm-only` profile because CommonJS is a
   non-goal.

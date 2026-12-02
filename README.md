@@ -182,6 +182,20 @@ function Child() {
 There's no `useState(pull)`. A 60 Hz React re-render is the exact cost this
 library exists to avoid.
 
+### Debug overlay
+
+`elastixbend/debug` is a separate entry point with a small panel showing pull,
+velocity, and phase. It is meant for development and never enters the core
+bundle unless you import it:
+
+```ts
+if (import.meta.env.DEV) {
+  const { attachDebugOverlay } = await import("elastixbend/debug");
+  const overlay = attachDebugOverlay(bend);
+  // overlay.destroy() when you are done
+}
+```
+
 ### Server rendering
 
 Importing the package is safe on the server. Calling `createBend` without

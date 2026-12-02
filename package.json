@@ -43,6 +43,9 @@
     "*": {
       "react": [
         "dist/react.d.ts"
+      ],
+      "debug": [
+        "dist/debug.d.ts"
       ]
     }
   },
@@ -56,6 +59,11 @@
       "types": "./dist/react.d.ts",
       "import": "./dist/react.js",
       "default": "./dist/react.js"
+    },
+    "./debug": {
+      "types": "./dist/debug.d.ts",
+      "import": "./dist/debug.js",
+      "default": "./dist/debug.js"
     },
     "./package.json": "./package.json"
   },

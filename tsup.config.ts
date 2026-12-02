@@ -4,6 +4,7 @@ export default defineConfig({
   entry: {
     index: "src/index.ts",
     react: "src/react.tsx",
+    debug: "src/debug.ts",
   },
   format: ["esm"],
   target: "es2020",
