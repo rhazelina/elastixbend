@@ -31,6 +31,7 @@
   "files": [
     "dist",
     "README.md",
+    "CONTRIBUTING.md",
     "SECURITY.md",
     "SPEC.md",
     "DECISIONS.md",
