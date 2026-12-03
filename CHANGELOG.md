@@ -4,6 +4,15 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Device benchmark now records `fpsMedian`, `fpsP95`, `longFrames`, and
+  `dropRatio` alongside frame times. `bench:compare` compares the new metrics
+  across versions, and the device measurement guide has a template ready for
+  real iOS Safari and low-end Android results. No device numbers are claimed yet.
+
 ## [0.5.0] - 2026-12-02
 
 ### Added

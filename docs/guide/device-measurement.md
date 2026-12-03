@@ -70,8 +70,9 @@ treats both sources alike.
 npm run bench:compare -- measure/results/0.4.0 measure/results/0.5.0
 ```
 
-Results are matched by device, browser, and page. Frame statistics compare
-directly. Layout, style recalc, and script counters appear only for runs
+Results are matched by device, browser, and page. Frame time, FPS, frame drops,
+and loop settling compare directly. Layout, style recalc, and script counters
+appear only for runs
 captured with `--cdp`; the comparison prints `missing` on the other side rather
 than treating it as zero. This is how to check whether the style recalc change
 from 0.1.2 held up on hardware.
@@ -86,7 +87,11 @@ from 0.1.2 held up on hardware.
 | Gesture | Wheel notches, or touch move count and duration |
 | p50 frame | Median frame time during the gesture, in ms |
 | p95 frame | 95th percentile frame time, in ms |
-| Frames over 32 ms | Count during the same window |
+| FPS median | `1000 / p50`, the frame rate a typical frame suggests |
+| FPS p95 | `1000 / p95`, the frame rate of the slowest five percent of frames |
+| Frames over 32 ms | Count during the same window, roughly frames below 30 FPS |
+| Frames over 50 ms | Count of long frames, roughly frames below 20 FPS |
+| Drop ratio | Frames over 32 ms divided by all sampled frames |
 | Layout and style recalc | From the browser Performance panel, or from `--cdp` on Chromium. Unavailable in WebKit and Firefox, so record as missing there |
 | Script | Same panel, or from `--cdp` on Chromium |
 | Loop settles | Frames from release until `activeTaskCount()` reaches zero |
@@ -117,12 +122,17 @@ throttled numbers separately from measured ones.
 
 ## Results
 
-| Device | Browser | Preset | p50 | p95 | Over 32 ms | Loop settles | Status |
-|---|---|---|---|---|---|---|---|
-| Not measured | iOS Safari | edge | | | | | Pending |
-| Not measured | iOS Safari | drag | | | | | Pending |
-| Not measured | Android Chrome, low end | edge | | | | | Pending |
-| Not measured | Android Chrome, low end | drag | | | | | Pending |
+| Device | Browser | Preset | p50 ms | p95 ms | FPS med | FPS p95 | Over 32 | Over 50 | Drop ratio | Loop settles | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Not measured | iOS Safari | edge | | | | | | | | | Pending |
+| Not measured | iOS Safari | drag | | | | | | | | | Pending |
+| Not measured | Android Chrome, low end | edge | | | | | | | | | Pending |
+| Not measured | Android Chrome, low end | drag | | | | | | | | | Pending |
 
-Fill this table only with data collected using the protocol above. When a row
-is filled, link the raw trace or recording next to it.
+Fill this table only with data collected using the protocol above. Take the
+values from the `summary` block of the JSON file, not from a single run, and
+write the version being measured in the status column. When a row is filled,
+link the raw JSON file or recording next to it.
+
+No device numbers are published yet. A headless run is useful for regressions
+but must not be copied into these rows.

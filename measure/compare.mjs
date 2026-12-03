@@ -41,7 +41,11 @@ function metrics(payload) {
   return {
     p50: payload.summary?.p50 ?? null,
     p95: payload.summary?.p95 ?? null,
+    fpsMedian: payload.summary?.fpsMedian ?? null,
+    fpsP95: payload.summary?.fpsP95 ?? null,
     over32: payload.summary?.over32 ?? null,
+    longFrames: payload.summary?.longFrames ?? null,
+    dropRatio: payload.summary?.dropRatio ?? null,
     settleMs: payload.summary?.settleMs ?? null,
     ...counters(payload),
   };
@@ -83,7 +87,7 @@ async function main() {
   const keys = [...new Set([...before.keys(), ...after.keys()])].sort();
 
   console.log(`comparing ${beforeDir} (${before.size}) with ${afterDir} (${after.size})`);
-  console.log("device | browser | page | p50 (ms) | p95 (ms) | frames >32 | settle (ms) | style recalc | layout | script (ms)");
+  console.log("device | browser | page | p50 (ms) | p95 (ms) | fps median | fps p95 | frames >32 | frames >50 | drop ratio | settle (ms) | style recalc | layout | script (ms)");
 
   for (const key of keys) {
     const a = before.get(key);
@@ -100,7 +104,11 @@ async function main() {
         label,
         cell(left.p50, right.p50),
         cell(left.p95, right.p95),
+        cell(left.fpsMedian, right.fpsMedian),
+        cell(left.fpsP95, right.fpsP95),
         cell(left.over32, right.over32),
+        cell(left.longFrames, right.longFrames),
+        cell(left.dropRatio, right.dropRatio),
         cell(left.settleMs, right.settleMs),
         cell(left.styleRecalc, right.styleRecalc),
         cell(left.layout, right.layout),
