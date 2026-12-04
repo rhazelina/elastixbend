@@ -9,20 +9,20 @@
   <body>
     <header class="topbar">
       <strong>nested</strong>
-      <span>galeri lokal dan halaman, masing-masing punya band</span>
+      <span data-i18n="top_nested">galeri lokal dan halaman, masing-masing punya band</span>
       <span class="grow"></span>
-      <a href="/">semua preset</a>
-      <a href="https://github.com/rhazelina/elastixbend/issues/new/choose">masukan</a>
+      <a href="/" data-i18n="nav_all">semua preset</a>
+      <a href="https://github.com/rhazelina/elastixbend/issues/new/choose" data-i18n="nav_feedback">masukan</a>
     </header>
 
     <main id="page-stage">
       <div class="page">
-        <h1>Dua scroller, satu gestur</h1>
-        <p>
+        <h1 data-i18n="nested_h1">Dua scroller, satu gestur</h1>
+        <p data-i18n="nested_lede">
           Gulir galeri sampai ujungnya, lalu terus gulir ke samping. Hanya band
           galeri yang bergerak. Di luar galeri, band halaman yang bekerja.
         </p>
-        <p class="note">
+        <p class="note" data-i18n="nested_note">
           Galeri memakai <code>scroller: "self"</code>. Transform menimpa elemen
           viewport-nya sendiri, sehingga <code>scrollWidth</code> tidak ikut
           membesar saat tarikan berjalan.
@@ -41,11 +41,12 @@
 
       <div class="page">
         <div class="spacer"></div>
-        <p id="bottom-marker">Ujung halaman. Gulir ke bawah untuk band halaman.</p>
+        <p id="bottom-marker" data-i18n="nested_bottom">Ujung halaman. Gulir ke bawah untuk band halaman.</p>
         <div class="spacer"></div>
       </div>
     </main>
 
+    <div class="dock">
     <dl class="readout" aria-live="off" id="readout">
       <dt>page pull</dt>
       <dd><b id="page-pull">0.00</b> px</dd>
@@ -54,6 +55,7 @@
       <dt>phase</dt>
       <dd><b id="phase">idle</b></dd>
     </dl>
+    </div>
 
     <script type="module" src="/demo/nested.ts"></script>
   </body>

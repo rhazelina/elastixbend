@@ -368,7 +368,7 @@ createBend(el, { resistance: { touch: 6 } });       // wheel keeps 5
 
 ```bash
 npm install
-npm run dev        # playground at :5173 (index / edge / edge-x / surface / drag / nested)
+npm run dev        # playground at :5173, bilingual ID/EN with a language toggle
 npm run lint       # oxlint
 npm run typecheck
 npm run test       # unit tests, jsdom, plus a Node-only SSR file

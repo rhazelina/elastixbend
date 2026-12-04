@@ -4,6 +4,21 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Playground copy is bilingual. A language toggle in the demo chrome switches
+  between Indonesian and English, remembers the choice, and accepts `?lang=en`.
+- The playground follows `prefers-color-scheme`, with checked contrast in both
+  appearances and no app-specific appearance switch.
+
+### Changed
+
+- Readout and controls now share one dock, so they no longer overlap on narrow
+  screens. Keyboard focus, control heights, and small type sizes were improved.
+- A polite live region announces phase changes without reading every frame.
+
 ## [0.5.0] - 2026-12-02
 
 ### Added
