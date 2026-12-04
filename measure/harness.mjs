@@ -109,7 +109,11 @@ function summary(runs) {
     samples: runs.length,
     p50: median(pick("p50")),
     p95: median(pick("p95")),
+    fpsMedian: median(pick("fpsMedian")),
+    fpsP95: median(pick("fpsP95")),
     over32: median(pick("over32")),
+    longFrames: median(pick("longFrames")),
+    dropRatio: median(pick("dropRatio")),
     settleMs: median(pick("settleMs")),
   };
 }
