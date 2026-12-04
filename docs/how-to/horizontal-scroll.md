@@ -60,6 +60,12 @@ The scroll range has to belong to the document, because that is what geometry
 measures. Putting a scroll view inside another scroll view on the same axis is
 also a poor interface regardless of this library.
 
+## Try it
+
+<PlaygroundEmbed demo="edge-x" title="Horizontal edge demo" />
+
+Change a slider, then repeat the gesture. The code above uses the same options.
+
 ## Next
 
 - [Work with nested scrollers](/guide/how-it-works)

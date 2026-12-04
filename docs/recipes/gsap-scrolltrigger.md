@@ -55,6 +55,12 @@ steps so the scroll velocity is a gesture rather than an anchor jump, then
 checks that the ScrollTrigger transform changed and that the stage transform
 comes from `--bend-pull`.
 
+## Try it
+
+<PlaygroundEmbed demo="interop-gsap" title="GSAP ScrollTrigger demo" />
+
+Change a slider, then repeat the gesture. The code above uses the same options.
+
 ## Next
 
 - [Surface preset](/guide/surface)

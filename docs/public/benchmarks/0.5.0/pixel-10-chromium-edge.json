@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "version": "0.5.0",
+  "device": "pixel-10",
+  "browser": "chromium",
+  "page": "edge",
+  "mode": "touch",
+  "capturedAt": "2026-12-04T01:26:58.491Z",
+  "cdp": false,
+  "notes": [
+    "Metadata corrected from the submitted envelope: the userAgent reports Android 16 on Pixel 10 with Chrome 155, so this is not an iOS Safari result.",
+    "Touch input was dispatched as synthetic touch events from the browser console, not as a native finger gesture.",
+    "One sample only. Treat it as a directional Android Chromium signal, not a release gate."
+  ],
+  "summary": {
+    "samples": 1,
+    "p50": 10,
+    "p95": 10.1,
+    "fpsMedian": 100,
+    "fpsP95": 99.01,
+    "over32": 0,
+    "longFrames": 0,
+    "dropRatio": 0,
+    "settleMs": 476
+  },
+  "runs": [
+    {
+      "mode": "touch",
+      "count": 24,
+      "interval": 16,
+      "frames": 87,
+      "p50": 10,
+      "p95": 10.1,
+      "fpsMedian": 100,
+      "fpsP95": 99.01,
+      "over32": 0,
+      "longFrames": 0,
+      "dropRatio": 0,
+      "settleMs": 476,
+      "activeTasks": 0,
+      "userAgent": "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Mobile Safari/537.36",
+      "viewport": {
+        "width": 425,
+        "height": 792
+      }
+    }
+  ]
+}

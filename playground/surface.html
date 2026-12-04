@@ -9,41 +9,42 @@
   <body>
     <header class="topbar">
       <strong>surface</strong>
-      <span>konten tertinggal dari kecepatan scroll</span>
+      <span data-i18n="top_surface">konten tertinggal dari kecepatan scroll</span>
       <span class="grow"></span>
-      <a href="/">semua preset</a>
-      <a href="https://github.com/rhazelina/elastixbend/issues/new/choose">masukan</a>
+      <a href="/" data-i18n="nav_all">semua preset</a>
+      <a href="https://github.com/rhazelina/elastixbend/issues/new/choose" data-i18n="nav_feedback">masukan</a>
     </header>
 
     <main class="stage" id="stage">
       <div class="page">
-        <h1>Gulir cepat, lalu berhenti</h1>
-        <p>
+        <h1 data-i18n="surface_h1">Gulir cepat, lalu berhenti</h1>
+        <p data-i18n="surface_lede">
           Konten tertinggal sedikit di belakang arah gulir dan menyusul beberapa
           saat kemudian. Tidak ada gestur yang ditahan: scroll tetap native, jadi
           trackpad, roda mouse, keyboard, dan scrollbar semuanya terasa sama.
         </p>
-        <p class="note">
+        <p class="note" data-i18n="surface_note">
           Preset ini membaca kecepatan scroll, bukan gestur. Itu sebabnya ia
           bekerja sama untuk semua jalur input, dan tidak pernah memanggil
           <code>preventDefault</code>.
         </p>
         <div class="spacer"></div>
-        <p>Gulir naik-turun di sini dengan cepat untuk melihat efeknya.</p>
+        <p data-i18n="surface_mid1">Gulir naik-turun di sini dengan cepat untuk melihat efeknya.</p>
         <div class="spacer"></div>
-        <p>Makin cepat gulirnya, makin jauh tarikan yang terbentuk.</p>
+        <p data-i18n="surface_mid2">Makin cepat gulirnya, makin jauh tarikan yang terbentuk.</p>
         <div class="spacer"></div>
       </div>
     </main>
 
+    <div class="dock">
     <dl class="readout" aria-live="off" id="readout">
       <dt>pull</dt>
       <dd><b id="pull">0.00</b> px</dd>
       <dt>phase</dt>
       <dd><b id="phase">idle</b></dd>
     </dl>
-
     <section class="controls-host" id="controls" aria-label="Parameter"></section>
+    </div>
 
     <script type="module" src="/demo/surface.ts"></script>
   </body>

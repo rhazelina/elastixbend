@@ -1,4 +1,7 @@
 import { activeTaskCount } from "../../src/scheduler";
+import { initI18n } from "./i18n";
+
+initI18n();
 
 /**
  * Playground-only harness hooks.
@@ -7,9 +10,12 @@ import { activeTaskCount } from "../../src/scheduler";
  * library's own work and nothing else. The debug handle exposes the scheduler
  * so a measurement can prove the frame loop sleeps when the band is idle.
  */
-export const bare = new URLSearchParams(location.search).has("bare");
+const params = new URLSearchParams(location.search);
+export const bare = params.has("bare");
+export const embed = params.has("embed");
 
 if (bare) document.body.classList.add("bare");
+if (embed) document.body.classList.add("embed");
 
 (window as unknown as { __bendDebug?: unknown }).__bendDebug = {
   activeTaskCount,
@@ -23,4 +29,23 @@ if (bare) document.body.classList.add("bare");
  */
 export function markReady(): void {
   document.body.dataset.bendReady = "1";
+}
+
+// The visual readout updates every frame, so it stays aria-live="off" to avoid
+// flooding a screen reader. This companion announces only phase changes.
+const phaseStatus = document.createElement("span");
+phaseStatus.className = "sr-only";
+phaseStatus.setAttribute("aria-live", "polite");
+phaseStatus.setAttribute("aria-atomic", "true");
+document.body.append(phaseStatus);
+
+const phaseReadout = document.querySelector<HTMLElement>("#phase");
+if (phaseReadout) {
+  let announced = phaseReadout.textContent;
+  new MutationObserver(() => {
+    const next = phaseReadout.textContent;
+    if (next === announced) return;
+    announced = next;
+    phaseStatus.textContent = `phase: ${next ?? "idle"}`;
+  }).observe(phaseReadout, { childList: true, characterData: true, subtree: true });
 }

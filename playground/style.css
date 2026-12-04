@@ -4,7 +4,17 @@
   --muted: #6a6357;
   --rule: #d5cfc2;
   --accent: #9a3412;
-  color-scheme: light;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17150f;
+    --ink: #f4f1ea;
+    --muted: #c8c0b0;
+    --rule: #4a4438;
+    --accent: #e7a17a;
+  }
 }
 
 * {
@@ -27,6 +37,59 @@ label {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.lang-toggle button {
+  min-width: 44px;
+  min-height: 28px;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.lang-toggle button.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+/* The hub has no topbar or axis nav to host the toggle, so pin the fallback
+   to the corner where it stays visible and does not cover the demo chrome. */
+body > .lang-toggle {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 30;
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -130,7 +193,8 @@ code {
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--rule);
-  font-size: 0.86rem;
+  font-size: 0.9375rem;
+  align-items: center;
 }
 
 .topbar strong {
@@ -156,9 +220,58 @@ code {
 }
 
 /* `?bare=1` hides the demo chrome so measurements see the library only. */
-body.bare .readout,
-body.bare .controls-host {
+body.bare .dock {
   display: none;
+}
+
+/* `?embed=1` is used by the docs iframes. Keep the readout and controls so a
+   reader can feel and tune the preset, but drop the standalone-page chrome. */
+body.embed .topbar,
+body.embed .axis-nav,
+body.embed .lang-toggle,
+body.embed .note-path {
+  display: none;
+}
+
+body.embed .page,
+body.embed .hub {
+  padding: 1.25rem 1.25rem 3rem;
+}
+
+body.embed .page h1 {
+  margin-top: 0;
+  font-size: 1.4rem;
+}
+
+body.embed .hub h1 {
+  font-size: 1.8rem;
+}
+
+body.embed .hub-list {
+  margin-top: 1.5rem;
+}
+
+body.embed .spacer {
+  height: 50vh;
+}
+
+/* One floating dock keeps the readout and controls from overlapping when the
+   viewport gets narrow. The safe-area inset matters on phones with a bar. */
+.dock {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.dock > * {
+  pointer-events: auto;
 }
 
 .page {
@@ -185,10 +298,6 @@ body.bare .controls-host {
 }
 
 .readout {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 20;
   display: grid;
   gap: 0.15rem;
   padding: 0.65rem 0.85rem;
@@ -196,9 +305,8 @@ body.bare .controls-host {
   border-radius: 6px;
   background: color-mix(in srgb, var(--paper) 92%, transparent);
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
-  pointer-events: none;
 }
 
 .readout dt {
@@ -216,10 +324,7 @@ body.bare .controls-host {
 /* ---------- controls ---------- */
 
 .controls-host {
-  position: fixed;
-  left: 1rem;
-  bottom: 1rem;
-  z-index: 20;
+  width: 100%;
   max-width: 15rem;
 }
 
@@ -232,7 +337,7 @@ body.bare .controls-host {
   border-radius: 6px;
   background: color-mix(in srgb, var(--paper) 94%, transparent);
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
 }
 
 .control {
@@ -247,16 +352,26 @@ body.bare .controls-host {
   font-variant-numeric: tabular-nums;
 }
 
-.control input {
+.control input,
+.control select {
   grid-column: 1 / -1;
   width: 100%;
+  min-height: 28px;
   accent-color: var(--accent);
+  font: inherit;
 }
 
 @media (max-width: 40rem) {
-  .controls-host {
+  .dock {
     left: 0.5rem;
     right: 0.5rem;
+    bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .controls-host {
     max-width: none;
   }
 
@@ -264,12 +379,13 @@ body.bare .controls-host {
     grid-template-columns: 1fr 1fr;
   }
 
-  /* The control sheet owns the bottom edge on phones, so the readout moves up
-     under the topbar instead of guessing the sheet's height. */
-  .readout {
-    top: 3.5rem;
-    right: 0.5rem;
-    bottom: auto;
+  .topbar a,
+  .lang-toggle button,
+  .axis-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.25rem;
   }
 }
 
@@ -339,7 +455,7 @@ body.bare .controls-host {
   border-radius: 6px;
   background: color-mix(in srgb, var(--paper) 92%, transparent);
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
 }
 
 .axis-nav a {
@@ -382,7 +498,7 @@ body.bare .controls-host {
 
 .drag-card span {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
 }
 
 /* ---------- nested scroller demo ---------- */

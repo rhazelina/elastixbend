@@ -64,6 +64,12 @@ gesture is still running.
 the page. Ownership is separate: a document-level band ignores gestures that
 start inside this gallery, even when the gallery is at an edge.
 
+## Try it
+
+<PlaygroundEmbed demo="nested" title="Nested gallery demo" />
+
+Change a slider, then repeat the gesture. The code above uses the same options.
+
 ## Next
 
 - [Scrolling containers](/guide/scrolling-containers)

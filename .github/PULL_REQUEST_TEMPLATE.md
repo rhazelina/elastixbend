@@ -12,7 +12,7 @@ Explain the user problem or the contract gap this closes. If it changes
 - [ ] `npm run verify` passes
 - [ ] `npm run test:e2e` passes
 - [ ] `E2E_ALL_BROWSERS=1 npm run test:e2e` passes when input or motion changed
-- [ ] `npm --prefix docs run build` and `npm --prefix docs run check:links` pass
+- [ ] `npm run docs:build` and `npm run docs:check:links` pass
 - [ ] `SPEC.md` and `DECISIONS.md` updated if the contract or a tradeoff changed
 - [ ] `CHANGELOG.md` has an entry under `[Unreleased]`
 - [ ] Docs updated when behaviour or options changed

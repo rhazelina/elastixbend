@@ -29,6 +29,10 @@
     return value === null ? null : Math.round(value * 100) / 100;
   }
 
+  function fps(frameMs) {
+    return frameMs && frameMs > 0 ? round(1000 / frameMs) : null;
+  }
+
   function wheelGesture(count, interval) {
     window.scrollTo(0, 0);
     window.dispatchEvent(
@@ -144,17 +148,26 @@
     var usable = deltas.filter(function (delta) {
       return delta > 0 && delta < 1000;
     });
+    var p50 = round(percentile(usable, 0.5));
+    var p95 = round(percentile(usable, 0.95));
+    var over32 = usable.filter(function (delta) {
+      return delta > 32;
+    }).length;
 
     return {
       mode: mode,
       count: count,
       interval: interval,
       frames: usable.length,
-      p50: round(percentile(usable, 0.5)),
-      p95: round(percentile(usable, 0.95)),
-      over32: usable.filter(function (delta) {
-        return delta > 32;
+      p50: p50,
+      p95: p95,
+      fpsMedian: fps(p50),
+      fpsP95: fps(p95),
+      over32: over32,
+      longFrames: usable.filter(function (delta) {
+        return delta > 50;
       }).length,
+      dropRatio: usable.length ? round(over32 / usable.length) : null,
       settleMs: settleMs,
       activeTasks: debug.activeTaskCount(),
       userAgent: navigator.userAgent,
@@ -179,7 +192,11 @@
         samples: 1,
         p50: runResult.p50,
         p95: runResult.p95,
+        fpsMedian: runResult.fpsMedian,
+        fpsP95: runResult.fpsP95,
         over32: runResult.over32,
+        longFrames: runResult.longFrames,
+        dropRatio: runResult.dropRatio,
         settleMs: runResult.settleMs,
       },
       runs: [runResult],

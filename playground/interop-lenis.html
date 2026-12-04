@@ -9,25 +9,26 @@
   <body>
     <header class="topbar">
       <strong>interop</strong>
-      <span>Lenis memiliki scroll, surface membaca kecepatannya</span>
+      <span data-i18n="top_lenis">Lenis memiliki scroll, surface membaca kecepatannya</span>
       <span class="grow"></span>
-      <a href="/">semua preset</a>
+      <a href="/" data-i18n="nav_all">semua preset</a>
     </header>
 
     <main class="stage" id="stage">
       <div class="page">
-        <h1>Lenis di halaman, band di atasnya</h1>
-        <p>
+        <h1 data-i18n="lenis_h1">Lenis di halaman, band di atasnya</h1>
+        <p data-i18n="lenis_lede">
           Lenis menggerakkan posisi scroll. <code>surface</code> hanya membaca
           posisi itu lewat event scroll, jadi tidak ada dua pihak yang menulis
           transform yang sama.
         </p>
         <div class="spacer"></div>
-        <p id="bottom-marker">Ujung halaman.</p>
+        <p id="bottom-marker" data-i18n="bottom_page">Ujung halaman.</p>
         <div class="spacer"></div>
       </div>
     </main>
 
+    <div class="dock">
     <dl class="readout" aria-live="off" id="readout">
       <dt>pull</dt>
       <dd><b id="pull">0.00</b> px</dd>
@@ -36,6 +37,7 @@
       <dt>scrollY</dt>
       <dd><b id="scroll">0</b></dd>
     </dl>
+    </div>
 
     <script type="module" src="/demo/interop-lenis.ts"></script>
   </body>

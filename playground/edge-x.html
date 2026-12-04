@@ -9,43 +9,44 @@
   <body data-axis="x" class="axis-x">
     <main class="stage rail" id="stage">
       <div class="rail-page">
-        <h1>Gulir ke kiri, lalu terus gulir</h1>
-        <p>
+        <h1 data-i18n="edgex_h1">Gulir ke kiri, lalu terus gulir</h1>
+        <p data-i18n="edgex_lede">
           Sumbu horizontal. Konten tertarik ke kanan dengan tahanan, lalu memantul
           balik saat gestur berhenti. Scroll tetap native.
         </p>
-        <p class="note">
+        <p class="note" data-i18n="edgex_note">
           Untuk menggeser ke kiri di desktop: <code>Shift</code> + roda mouse,
           trackpad dua jari, atau scrollbar bawah.
         </p>
         <p>
-          <a href="https://github.com/rhazelina/elastixbend/issues/new/choose">Kirim masukan lewat GitHub Issues</a>.
+          <a href="https://github.com/rhazelina/elastixbend/issues/new/choose" data-i18n="feedback_long">Kirim masukan lewat GitHub Issues</a>.
         </p>
       </div>
       <div class="rail-panel">
-        <p>Bagian tengah. Di sini tidak ada efek.</p>
+        <p data-i18n="edgex_mid">Bagian tengah. Di sini tidak ada efek.</p>
       </div>
       <div class="rail-panel">
-        <p>Hampir ujung kanan.</p>
+        <p data-i18n="edgex_near">Hampir ujung kanan.</p>
       </div>
       <div class="rail-page rail-end">
-        <h2>Ujung kanan</h2>
-        <p>Terus gulir ke kanan untuk melihat tarikan ke arah sebaliknya.</p>
+        <h2 data-i18n="edgex_end_h2">Ujung kanan</h2>
+        <p data-i18n="edgex_end_p">Terus gulir ke kanan untuk melihat tarikan ke arah sebaliknya.</p>
       </div>
     </main>
 
+    <div class="dock">
     <dl class="readout" aria-live="off" id="readout">
       <dt>pull</dt>
       <dd><b id="pull">0.00</b> px</dd>
       <dt>phase</dt>
       <dd><b id="phase">idle</b></dd>
     </dl>
-
     <section class="controls-host" id="controls" aria-label="Parameter"></section>
+    </div>
 
-    <ul class="axis-nav" aria-label="Halaman">
+    <ul class="axis-nav" aria-label="Halaman" data-i18n-aria="pages_label">
       <li><a href="/edge.html">vertical</a></li>
-      <li><a href="/">semua preset</a></li>
+      <li><a href="/" data-i18n="nav_all">semua preset</a></li>
     </ul>
 
     <script type="module" src="/demo/edge.ts"></script>

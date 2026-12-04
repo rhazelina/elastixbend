@@ -28,6 +28,11 @@ function resolves(page, href) {
     : resolve(dirname(page), clean);
 
   const candidates = [target];
+  // VitePress serves files in `public/` from the site root. Absolute links to
+  // raw results and other assets must resolve there, not only in source dirs.
+  if (clean.startsWith("/")) {
+    candidates.push(join(root, "public", clean.slice(1)));
+  }
   if (!target.endsWith(".md")) {
     candidates.push(`${target}.md`);
     candidates.push(join(target, "index.md"));

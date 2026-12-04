@@ -9,14 +9,14 @@
   <body>
     <header class="topbar">
       <strong>interop</strong>
-      <span>Framer Motion menganimasi anak, band memakai CSS variable</span>
+      <span data-i18n="top_framer">Framer Motion menganimasi anak, band memakai CSS variable</span>
       <span class="grow"></span>
-      <a href="/">semua preset</a>
+      <a href="/" data-i18n="nav_all">semua preset</a>
     </header>
 
     <main class="page">
-      <h1>Dua transform, satu halaman</h1>
-      <p>
+      <h1 data-i18n="framer_h1">Dua transform, satu halaman</h1>
+      <p data-i18n="framer_lede">
         Band menulis <code>--bend-pull</code> pada kartu. Framer Motion bebas
         menganimasi elemen di dalamnya tanpa saling menimpa.
       </p>
@@ -26,12 +26,14 @@
       </div>
     </main>
 
+    <div class="dock">
     <dl class="readout" aria-live="off" id="readout">
       <dt>pull</dt>
       <dd><b id="pull">0.00</b> px</dd>
       <dt>phase</dt>
       <dd><b id="phase">idle</b></dd>
     </dl>
+    </div>
 
     <script type="module" src="/demo/interop-framer.ts"></script>
   </body>
