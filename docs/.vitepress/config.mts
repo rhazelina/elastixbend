@@ -6,7 +6,9 @@ import { defineConfig, type HeadConfig } from "vitepress";
  * custom domain, so canonical URLs and the sitemap follow without a code edit.
  */
 const hostname = process.env.DOCS_HOSTNAME ?? "https://elastixbend.vercel.app";
-const playground = process.env.PLAYGROUND_URL ?? "http://localhost:5173";
+// The playground is built into the docs at /play, so the default stays on the
+// same origin. Override it only when the playground lives on another host.
+const playground = process.env.PLAYGROUND_URL ?? "/play";
 const repo = "https://github.com/rhazelina/elastixbend";
 
 function pageUrl(relativePath: string): string {

@@ -383,7 +383,7 @@ npm run bench:compare # compare two result directories across versions
 npm run docs:dev   # documentation site (VitePress), no separate install
 npm run docs:build # static docs in docs/.vitepress/dist
 npm run docs:check:links # internal link check
-# PLAYGROUND_URL=http://localhost:5173 npm run docs:dev  # for embedded demos
+# docs build also publishes the playground at /play for embedded demos
 npm run verify     # lint + typecheck + test + build + package audit + size + docs
 ```
 

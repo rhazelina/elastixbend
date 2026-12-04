@@ -42,6 +42,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   published raw benchmark result can be linked from a guide.
 - The horizontal edge e2e test now waits for the first WebKit frame and sends a
   short burst of wheel events, removing a CI-only timing flake.
+- Docs build the playground into `/play`, so embedded demos and the Playground
+  link stay on the deployed origin instead of pointing to localhost.
 
 ## [0.5.0] - 2026-12-02
 
