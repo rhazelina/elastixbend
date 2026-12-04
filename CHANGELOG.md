@@ -40,6 +40,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and pinned to the corner instead of missing entirely.
 - The docs link checker now resolves absolute links to files in `public/`, so a
   published raw benchmark result can be linked from a guide.
+- The horizontal edge e2e test now waits for the first WebKit frame and sends a
+  short burst of wheel events, removing a CI-only timing flake.
 
 ## [0.5.0] - 2026-12-02
 
