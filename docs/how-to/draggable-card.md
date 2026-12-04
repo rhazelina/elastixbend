@@ -51,6 +51,8 @@ A card that follows a mouse, finger, or pen 1:1 and springs back on release.
 
 <BendDemo />
 
+<PlaygroundEmbed demo="drag" title="Drag playground" />
+
 ## Result
 
 The card follows the pointer 1:1, clamped to `dragMaxRatio × card size` and the

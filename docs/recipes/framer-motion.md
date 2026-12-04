@@ -51,6 +51,12 @@ default `transform` renderer is fine and costs one less CSS rule. Use
 `cssVar` when another animation library writes `transform` on the same element
 or one of its ancestors.
 
+## Try it
+
+<PlaygroundEmbed demo="interop-framer" title="Framer Motion demo" />
+
+Change a slider, then repeat the gesture. The code above uses the same options.
+
 ## Next
 
 - [CSS variable renderer](/reference/renderers)

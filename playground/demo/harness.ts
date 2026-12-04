@@ -10,9 +10,12 @@ initI18n();
  * library's own work and nothing else. The debug handle exposes the scheduler
  * so a measurement can prove the frame loop sleeps when the band is idle.
  */
-export const bare = new URLSearchParams(location.search).has("bare");
+const params = new URLSearchParams(location.search);
+export const bare = params.has("bare");
+export const embed = params.has("embed");
 
 if (bare) document.body.classList.add("bare");
+if (embed) document.body.classList.add("embed");
 
 (window as unknown as { __bendDebug?: unknown }).__bendDebug = {
   activeTaskCount,

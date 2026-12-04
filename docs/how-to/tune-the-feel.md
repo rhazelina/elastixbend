@@ -62,6 +62,12 @@ the cumulative gesture distance and the spring runs on a fixed substep.
 default stays `"linear"`. Options are read once at creation, so changing them
 means destroying and recreating the instance.
 
+## Try it
+
+<PlaygroundEmbed demo="edge" title="Edge tuning demo" />
+
+Change a slider, then repeat the gesture. The code above uses the same options.
+
 ## Next
 
 - [Read the full options reference](/reference/options)

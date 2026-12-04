@@ -43,6 +43,12 @@ Raise `resistance.touch` for a heavier finger feel. Lower `damping` for a longer
 settle. Keep `max.ratio` below `0.2` so a phone does not get a desktop-sized
 pull.
 
+## Try it
+
+<PlaygroundEmbed demo="edge" title="Overscroll demo" />
+
+Change a slider, then repeat the gesture. The code above uses the same options.
+
 ## Next
 
 - [Pull to refresh](/recipes/pull-to-refresh)

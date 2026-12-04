@@ -4,6 +4,7 @@ import { h } from "vue";
 import BendDemo from "./components/BendDemo.vue";
 import HeroInfo from "./components/HeroInfo.vue";
 import HeroProof from "./components/HeroProof.vue";
+import PlaygroundEmbed from "./components/PlaygroundEmbed.vue";
 import PlaygroundLink from "./components/PlaygroundLink.vue";
 import PresetTabs from "./components/PresetTabs.vue";
 import "./custom.css";
@@ -20,6 +21,7 @@ export default {
     app.component("BendDemo", BendDemo);
     app.component("HeroInfo", HeroInfo);
     app.component("HeroProof", HeroProof);
+    app.component("PlaygroundEmbed", PlaygroundEmbed);
     app.component("PlaygroundLink", PlaygroundLink);
     app.component("PresetTabs", PresetTabs);
   },

@@ -59,6 +59,12 @@ Remove the `touch-action` declaration from the CSS when you pass
 sheet's own transition on opacity rather than transform, because the `transform`
 renderer owns the transform property while the instance lives.
 
+## Try it
+
+<PlaygroundEmbed demo="drag" title="Swipe-to-dismiss demo" />
+
+Change a slider, then repeat the gesture. The code above uses the same options.
+
 ## Next
 
 - [Spring card](/recipes/spring-card)

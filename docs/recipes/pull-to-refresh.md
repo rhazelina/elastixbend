@@ -64,6 +64,12 @@ only once with `state.armed` preserved in a copied snapshot.
 Because the threshold `ratio` is relative to the band's reachable ceiling, the
 same `0.6` works on a phone and on a desktop.
 
+## Try it
+
+<PlaygroundEmbed demo="edge" title="Pull-to-refresh threshold demo" />
+
+Change a slider, then repeat the gesture. The code above uses the same options.
+
 ## Next
 
 - [Threshold reference](/reference/options#threshold)

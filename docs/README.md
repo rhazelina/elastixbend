@@ -31,6 +31,10 @@ From the repo root, the same commands are `npm run docs:dev`,
 `docs/package-lock.json` must stay committed, otherwise `npm ci` fails and the
 install becomes non-deterministic.
 
+Set `PLAYGROUND_URL` when the playground has a public URL. Docs use it for the
+Playground nav item, the end-of-page link, and embedded demos. The default is
+`http://localhost:5173`, which is useful in development.
+
 ## Changing the domain
 
 The production origin is defined once in `.vitepress/config.mts`:

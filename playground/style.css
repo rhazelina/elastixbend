@@ -224,6 +224,37 @@ body.bare .dock {
   display: none;
 }
 
+/* `?embed=1` is used by the docs iframes. Keep the readout and controls so a
+   reader can feel and tune the preset, but drop the standalone-page chrome. */
+body.embed .topbar,
+body.embed .axis-nav,
+body.embed .lang-toggle,
+body.embed .note-path {
+  display: none;
+}
+
+body.embed .page,
+body.embed .hub {
+  padding: 1.25rem 1.25rem 3rem;
+}
+
+body.embed .page h1 {
+  margin-top: 0;
+  font-size: 1.4rem;
+}
+
+body.embed .hub h1 {
+  font-size: 1.8rem;
+}
+
+body.embed .hub-list {
+  margin-top: 1.5rem;
+}
+
+body.embed .spacer {
+  height: 50vh;
+}
+
 /* One floating dock keeps the readout and controls from overlapping when the
    viewport gets narrow. The safe-area inset matters on phones with a bar. */
 .dock {

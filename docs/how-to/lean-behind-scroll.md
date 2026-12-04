@@ -54,6 +54,12 @@ navigation, so clicking an in-page anchor does not fling the content. There is
 also no edge pull in this preset. If you want resistance at the document edges,
 use [`edge`](/how-to/rubber-band-at-the-edge).
 
+## Try it
+
+<PlaygroundEmbed demo="surface" title="Surface demo" />
+
+Change a slider, then repeat the gesture. The code above uses the same options.
+
 ## Next
 
 - [Tune the weight and curve](/how-to/tune-the-feel)

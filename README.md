@@ -383,6 +383,7 @@ npm run bench:compare # compare two result directories across versions
 npm --prefix docs install  # once, installs the docs site
 npm run docs:dev   # documentation site (VitePress)
 npm run docs:build # static docs in docs/.vitepress/dist
+# PLAYGROUND_URL=http://localhost:5173 npm run docs:dev  # for embedded demos
 npm run verify     # lint + typecheck + test + build + package audit + size
 ```
 

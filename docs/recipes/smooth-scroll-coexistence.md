@@ -90,6 +90,12 @@ createBend(stage, { preset: "surface", render: "cssVar" });
 }
 ```
 
+## Try it
+
+<PlaygroundEmbed demo="interop-lenis" title="Lenis coexistence demo" />
+
+Change a slider, then repeat the gesture. The code above uses the same options.
+
 ## Next
 
 - [Surface preset](/guide/surface)

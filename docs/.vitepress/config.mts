@@ -6,6 +6,7 @@ import { defineConfig, type HeadConfig } from "vitepress";
  * custom domain, so canonical URLs and the sitemap follow without a code edit.
  */
 const hostname = process.env.DOCS_HOSTNAME ?? "https://elastixbend.vercel.app";
+const playground = process.env.PLAYGROUND_URL ?? "http://localhost:5173";
 const repo = "https://github.com/rhazelina/elastixbend";
 
 function pageUrl(relativePath: string): string {
@@ -21,6 +22,9 @@ export default defineConfig({
   // The docs demonstrate the package from this repo. Alias the public entry to
   // source so a doc build never depends on a prior library build.
   vite: {
+    define: {
+      __PLAYGROUND_URL__: JSON.stringify(playground),
+    },
     resolve: {
       alias: {
         elastixbend: fileURLToPath(new URL("../../src/index.ts", import.meta.url)),
@@ -85,6 +89,7 @@ export default defineConfig({
         link: "/reference/options",
         activeMatch: "/reference/",
       },
+      { text: "Playground", link: playground },
       { text: "Changelog", link: `${repo}/blob/main/CHANGELOG.md` },
       { text: "Feedback", link: `${repo}/issues/new/choose` },
     ],

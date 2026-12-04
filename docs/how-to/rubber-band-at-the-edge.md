@@ -62,6 +62,12 @@ programmatic scrolling release the band instead of pulling it. If you need those
 inputs to produce displacement too, use
 [`surface`](/how-to/lean-behind-scroll).
 
+## Try it
+
+<PlaygroundEmbed demo="edge" title="Edge demo" />
+
+Change a slider, then repeat the gesture. The code above uses the same options.
+
 ## Next
 
 - [Tune the weight and curve](/how-to/tune-the-feel)

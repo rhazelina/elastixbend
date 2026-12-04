@@ -2,6 +2,8 @@
 import { useData } from "vitepress";
 import { computed } from "vue";
 
+declare const __PLAYGROUND_URL__: string;
+
 /**
  * Every guide and how-to ends with the same next step. The target changes with
  * the page, so readers do not have to guess which demo proves the point.
@@ -17,7 +19,7 @@ const demo = computed(() => {
   return { page: "edge.html", label: "the edge demo" };
 });
 
-const url = "https://github.com/rhazelina/elastixbend#development";
+const url = __PLAYGROUND_URL__;
 </script>
 
 <template>
@@ -25,9 +27,9 @@ const url = "https://github.com/rhazelina/elastixbend#development";
     <div>
       <p class="playground-kicker">Try it</p>
       <p class="playground-text">
-        Run <code>npm run dev</code> to open {{ demo.label }} on your own machine.
+        Open {{ demo.label }} to change the numbers and repeat the gesture.
       </p>
     </div>
-    <a :href="url" class="playground-action">Setup instructions</a>
+    <a :href="url" class="playground-action">Open playground</a>
   </aside>
 </template>

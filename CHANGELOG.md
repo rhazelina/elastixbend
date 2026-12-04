@@ -12,6 +12,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   between Indonesian and English, remembers the choice, and accepts `?lang=en`.
 - The playground follows `prefers-color-scheme`, with checked contrast in both
   appearances and no app-specific appearance switch.
+- Docs can run any playground demo inline through a `PlaygroundEmbed` component
+  that loads `?embed=1`. The Playground nav item and end-of-page link point at
+  the same configurable `PLAYGROUND_URL`.
 
 ### Changed
 
