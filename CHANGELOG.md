@@ -11,7 +11,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Device benchmark now records `fpsMedian`, `fpsP95`, `longFrames`, and
   `dropRatio` alongside frame times. `bench:compare` compares the new metrics
   across versions, and the device measurement guide has a template ready for
-  real iOS Safari and low-end Android results. No device numbers are claimed yet.
+  real iOS Safari and low-end Android results.
+- First Android Chromium result recorded for the `edge` preset on a Pixel 10.
+  It is one run with synthetic touch events, so it is published as a directional
+  signal and not as iOS Safari evidence. The iOS rows remain unmeasured.
+
+### Fixed
+
+- The docs link checker now resolves absolute links to files in `public/`, so a
+  published raw benchmark result can be linked from a guide.
 
 ## [0.5.0] - 2026-12-02
 

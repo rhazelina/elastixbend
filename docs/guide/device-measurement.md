@@ -64,6 +64,12 @@ Save the copied text to `measure/results/0.5.0/iphone-13-webkit-edge.json`. The
 envelope has the same shape as the automated files, so the comparison script
 treats both sources alike.
 
+Check the metadata before saving. The `device`, `browser`, and `mode` fields
+must match the machine that produced the `userAgent`. A label saying
+`iphone-13` with an Android Chrome `userAgent` is not usable as iOS evidence,
+and a label saying `touch` is not a native finger gesture. Fix the envelope or
+rerun it rather than correcting the label after the fact.
+
 ## Comparing versions
 
 ```bash
@@ -126,7 +132,7 @@ throttled numbers separately from measured ones.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Not measured | iOS Safari | edge | | | | | | | | | Pending |
 | Not measured | iOS Safari | drag | | | | | | | | | Pending |
-| Not measured | Android Chrome, low end | edge | | | | | | | | | Pending |
+| Pixel 10, Android 16 | Chrome 155 | edge, synthetic touch | 10 | 10.1 | 100 | 99.01 | 0 | 0 | 0 | 476 | 1 sample, [raw JSON](/benchmarks/0.5.0/pixel-10-chromium-edge.json) |
 | Not measured | Android Chrome, low end | drag | | | | | | | | | Pending |
 
 Fill this table only with data collected using the protocol above. Take the
@@ -134,5 +140,9 @@ values from the `summary` block of the JSON file, not from a single run, and
 write the version being measured in the status column. When a row is filled,
 link the raw JSON file or recording next to it.
 
-No device numbers are published yet. A headless run is useful for regressions
-but must not be copied into these rows.
+The Pixel 10 row is one run with synthetic touch events dispatched from the
+browser console. It is an Android Chromium signal, not a native finger gesture
+and not an iOS Safari measurement. It is included to show the format, not to
+close the release gate for 1.0.0.
+
+A headless run is useful for regressions but must not be copied into these rows.
