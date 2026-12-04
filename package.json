@@ -24,7 +24,7 @@
     "react"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=18 <25"
   },
   "type": "module",
   "sideEffects": false,
@@ -132,5 +132,8 @@
   },
   "resolutions": {
     "object-assign": "npm:@socketregistry/object-assign@^1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }
