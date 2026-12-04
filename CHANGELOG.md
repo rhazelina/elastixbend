@@ -4,6 +4,16 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Docs and playground now share one `package.json` and one lock file. VitePress
+  is a root dev dependency, `docs/package.json` and `docs/package-lock.json` are
+  gone, and the docs scripts run from the repository root.
+- Vercel, the docs CI job, Dependabot, and contributor docs now point at the
+  root package. `npm run verify` includes the docs build and link check.
+
 ## [0.5.0] - 2026-12-02
 
 ### Added
