@@ -19,6 +19,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   screens. Keyboard focus, control heights, and small type sizes were improved.
 - A polite live region announces phase changes without reading every frame.
 
+### Fixed
+
+- The hub page now actually calls `initI18n`, so its language toggle is present
+  and pinned to the corner instead of missing entirely.
+
 ## [0.5.0] - 2026-12-02
 
 ### Added

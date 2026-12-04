@@ -33,4 +33,18 @@ test.describe("playground language", () => {
     await expect(page.locator("h1")).toHaveText("Drag the card below");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
+
+  test("keeps the toggle visible on the hub", async ({ page }) => {
+    await page.goto("/");
+    const toggle = page.locator("body > .lang-toggle");
+
+    await expect(toggle).toBeVisible();
+    const box = await toggle.boundingBox();
+    expect(box?.y).toBeLessThan(100);
+
+    await toggle.getByRole("button", { name: "English" }).click();
+    await expect(page.locator(".lede").first()).toContainText(
+      "Three presets, one core",
+    );
+  });
 });

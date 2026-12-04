@@ -78,6 +78,20 @@ label {
   font-weight: 600;
 }
 
+/* The hub has no topbar or axis nav to host the toggle, so pin the fallback
+   to the corner where it stays visible and does not cover the demo chrome. */
+body > .lang-toggle {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 30;
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
