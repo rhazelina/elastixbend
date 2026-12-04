@@ -15,17 +15,31 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Docs can run any playground demo inline through a `PlaygroundEmbed` component
   that loads `?embed=1`. The Playground nav item and end-of-page link point at
   the same configurable `PLAYGROUND_URL`.
+- Device benchmark now records `fpsMedian`, `fpsP95`, `longFrames`, and
+  `dropRatio` alongside frame times. `bench:compare` compares the new metrics
+  across versions, and the device measurement guide has a template ready for
+  real iOS Safari and low-end Android results.
+- First Android Chromium result recorded for the `edge` preset on a Pixel 10.
+  It is one run with synthetic touch events, so it is published as a directional
+  signal and not as iOS Safari evidence. The iOS rows remain unmeasured.
 
 ### Changed
 
 - Readout and controls now share one dock, so they no longer overlap on narrow
   screens. Keyboard focus, control heights, and small type sizes were improved.
 - A polite live region announces phase changes without reading every frame.
+- Docs and playground now share one `package.json` and one lock file. VitePress
+  is a root dev dependency, `docs/package.json` and `docs/package-lock.json` are
+  gone, and the docs scripts run from the repository root.
+- Vercel, the docs CI job, Dependabot, and contributor docs now point at the
+  root package. `npm run verify` includes the docs build and link check.
 
 ### Fixed
 
 - The hub page now actually calls `initI18n`, so its language toggle is present
   and pinned to the corner instead of missing entirely.
+- The docs link checker now resolves absolute links to files in `public/`, so a
+  published raw benchmark result can be linked from a guide.
 
 ## [0.5.0] - 2026-12-02
 

@@ -41,12 +41,12 @@ npm ci
 npm run dev        # playground at :5173
 ```
 
-The docs site is a separate package so the published manifest stays free of
-docs dependencies:
+The docs site shares the root package and lock file. VitePress is a dev
+dependency, so it never enters the published package:
 
 ```bash
-npm --prefix docs install
 npm run docs:dev
+npm run docs:build
 ```
 
 Playwright installs Chromium by default. Firefox and WebKit need system
@@ -106,14 +106,13 @@ rather than leaving the thread open indefinitely.
 ## Before you open a pull request
 
 Everything below must pass. `verify` already includes lint, typecheck, unit
-tests, build, the package audit, and both size gates.
+tests, build, the package audit, both size gates, the docs build, and the docs
+link check.
 
 ```bash
 npm run verify
 npm run test:e2e
 E2E_ALL_BROWSERS=1 npm run test:e2e
-npm --prefix docs run build
-npm --prefix docs run check:links
 npm pack --dry-run
 ```
 
@@ -268,12 +267,12 @@ npm ci
 npm run dev        # playground di :5173
 ```
 
-Situs docs adalah paket terpisah supaya manifest yang diterbitkan tidak memuat
-dependensi docs:
+Situs docs memakai package dan lock file yang sama dengan root. VitePress adalah
+dev dependency, jadi tidak pernah masuk paket yang diterbitkan:
 
 ```bash
-npm --prefix docs install
 npm run docs:dev
+npm run docs:build
 ```
 
 Playwright memasang Chromium secara default. Firefox dan WebKit membutuhkan
@@ -332,14 +331,13 @@ menunjukkan dokumentasi yang relevan, bukan membiarkan utas menggantung.
 ## Sebelum membuka pull request
 
 Semua perintah berikut harus lulus. `verify` sudah mencakup lint, typecheck,
-unit test, build, audit paket, dan kedua batas ukuran.
+unit test, build, audit paket, kedua batas ukuran, build docs, dan pengecekan
+tautan docs.
 
 ```bash
 npm run verify
 npm run test:e2e
 E2E_ALL_BROWSERS=1 npm run test:e2e
-npm --prefix docs run build
-npm --prefix docs run check:links
 npm pack --dry-run
 ```
 

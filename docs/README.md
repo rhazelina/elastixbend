@@ -1,35 +1,37 @@
 # elastixbend docs
 
-VitePress site for the library. It is a separate package on purpose: the root
-`package.json` is the published library manifest and does not carry docs
-dependencies.
+VitePress site for the library. It lives in `docs/` but shares the root
+`package.json` and lock file with the library and playground. VitePress is a dev
+dependency, so it never enters the published package.
 
 ## Local
 
+Run these from the repository root:
+
 ```bash
-cd docs
-npm install
-npm run dev       # http://localhost:5173
-npm run build     # static output in .vitepress/dist
-npm run preview
+npm ci
+npm run docs:dev          # http://localhost:5173
+npm run docs:build        # static output in docs/.vitepress/dist
+npm run docs:preview
+npm run docs:check:links
 ```
 
-From the repo root, the same commands are `npm run docs:dev`,
-`npm run docs:build`, and `npm run docs:preview`.
+There is no separate install step for the docs site. `npm run verify` also
+builds the docs and checks internal links.
 
 ## Vercel
 
 | Setting | Value |
 |---|---|
-| Root Directory | `docs` |
+| Root Directory | repository root, leave blank |
 | Framework Preset | VitePress |
 | Install Command | `npm ci` |
-| Build Command | `npm run build` |
-| Output Directory | `.vitepress/dist` |
+| Build Command | `npm run docs:build` |
+| Output Directory | `docs/.vitepress/dist` |
 | Node.js Version | `22.x` |
 
-`docs/package-lock.json` must stay committed, otherwise `npm ci` fails and the
-install becomes non-deterministic.
+The settings live in the root `vercel.json`. The root `package-lock.json` must
+stay committed so `npm ci` is deterministic.
 
 Set `PLAYGROUND_URL` when the playground has a public URL. Docs use it for the
 Playground nav item, the end-of-page link, and embedded demos. The default is
@@ -49,10 +51,10 @@ root `README.md`.
 
 ## Content
 
-- `index.md` — landing page.
-- `how-to/` — short task pages, first in the navigation.
-- `recipes/` — copy-paste integrations, including Lenis and device measurement.
-- `guide/` — task-oriented explanation pages.
-- `reference/` — the API, derived from `../SPEC.md`.
+- `index.md`: landing page.
+- `how-to/`: short task pages, first in the navigation.
+- `recipes/`: copy-paste integrations, including Lenis and device measurement.
+- `guide/`: task-oriented explanation pages.
+- `reference/`: the API, derived from `../SPEC.md`.
 - `../SPEC.md` remains the contract. If a page and the spec disagree, fix the
   page.

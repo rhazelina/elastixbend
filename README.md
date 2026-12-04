@@ -380,11 +380,11 @@ npm run size:react # react binding alone vs with core, gzip
 npm run measure     # frame/layout measurement, needs the dev server running
 npm run bench       # device benchmark, writes measure/results/<version>/*.json
 npm run bench:compare # compare two result directories across versions
-npm --prefix docs install  # once, installs the docs site
-npm run docs:dev   # documentation site (VitePress)
+npm run docs:dev   # documentation site (VitePress), no separate install
 npm run docs:build # static docs in docs/.vitepress/dist
+npm run docs:check:links # internal link check
 # PLAYGROUND_URL=http://localhost:5173 npm run docs:dev  # for embedded demos
-npm run verify     # lint + typecheck + test + build + package audit + size
+npm run verify     # lint + typecheck + test + build + package audit + size + docs
 ```
 
 Chromium runs out of the box. Firefox and WebKit need Playwright's system
