@@ -33,9 +33,10 @@ builds the docs and checks internal links.
 The settings live in the root `vercel.json`. The root `package-lock.json` must
 stay committed so `npm ci` is deterministic.
 
-Set `PLAYGROUND_URL` when the playground has a public URL. Docs use it for the
-Playground nav item, the end-of-page link, and embedded demos. The default is
-`http://localhost:5173`, which is useful in development.
+`npm run docs:build` builds the playground into `docs/public/play` first, so the
+Playground nav item, the end-of-page link, and embedded demos all work on the
+same origin at `/play`. Set `PLAYGROUND_URL` only when the playground is hosted
+separately.
 
 ## Changing the domain
 

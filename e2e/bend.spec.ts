@@ -61,15 +61,21 @@ test.describe("edge preset on the x axis", () => {
   test.beforeEach(async ({ page }) => {
     await open(page, "/edge-x.html");
     await page.waitForFunction(() => document.querySelector("#pull") !== null);
+    // WebKit CI can hold the first frame longer than the release timer. Let the
+    // first paint land before dispatching a gesture.
+    await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
   });
 
   test("pulls sideways past the left edge", async ({ page }) => {
     await page.mouse.move(400, 300);
-    await page.evaluate(() => {
-      window.dispatchEvent(
-        new WheelEvent("wheel", { deltaX: -600, bubbles: true, cancelable: true }),
-      );
-    });
+    for (let step = 0; step < 6; step += 1) {
+      await page.evaluate(() => {
+        window.dispatchEvent(
+          new WheelEvent("wheel", { deltaX: -120, bubbles: true, cancelable: true }),
+        );
+      });
+      await page.waitForTimeout(16);
+    }
 
     await expect.poll(() => readPull(page)).toBeGreaterThan(4);
     await expect.poll(() => readPhase(page), { timeout: 3000 }).toBe("idle");
