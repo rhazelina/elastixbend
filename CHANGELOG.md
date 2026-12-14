@@ -8,6 +8,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `elastixbend/scroll-indicator`: a transient elastic pill (track, thumb, and
+  an inner dot) that mirrors scroll position beside the native scrollbar and
+  fades at rest. It is passive by design — it reads scroll position, writes
+  only transforms on its own DOM, never writes scroll position, and never
+  hides or replaces the native scrollbar. Scroll velocity stretches the pill
+  and lags the dot; a linked bend adds an outward stretch while it pulls at
+  an edge. See SPEC §4.6 and DECISIONS D26/D27.
 - Playground copy is bilingual. A language toggle in the demo chrome switches
   between Indonesian and English, remembers the choice, and accepts `?lang=en`.
 - The playground follows `prefers-color-scheme`, with checked contrast in both
@@ -25,6 +32,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Docs pages now carry feature-status labels (`New`, `Updated`, `Re-Working`,
+  `Experimental`, `Deprecated`; no label means stable) in the sidebar, at the
+  top of the page, and in a "New and in progress" home section. The docs site
+  also runs the scroll indicator itself, so the feature can be felt on the
+  pages that describe it.
 - Readout and controls now share one dock, so they no longer overlap on narrow
   screens. Keyboard focus, control heights, and small type sizes were improved.
 - A polite live region announces phase changes without reading every frame.
