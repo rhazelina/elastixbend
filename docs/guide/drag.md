@@ -1,3 +1,7 @@
+---
+description: "The drag preset: an element follows a pointer inside itself and springs back on release."
+---
+
 # Drag preset
 
 `preset: "drag"` makes an element follow a pointer inside itself and spring back

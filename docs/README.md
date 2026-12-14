@@ -19,6 +19,18 @@ npm run docs:check:links
 There is no separate install step for the docs site. `npm run verify` also
 builds the docs and checks internal links.
 
+`docs:dev` rebuilds the playground into `docs/public/play` once at startup.
+When iterating on playground code, run the two dev servers instead so edits
+live-reload without a rebuild: `npm run playground:dev` (standalone
+playground at http://localhost:5173) in one terminal, and
+`PLAYGROUND_URL=http://localhost:5173 npm run docs:dev` in another. The docs
+embeds and the Playground nav item then point at the dev server.
+
+Playground slider state travels in the page URL (the control keys, for
+example `?stiffness=260&curve=1`), so a tuned configuration is a link.
+Invalid or out-of-range values fall back to the demo defaults, and unknown
+parameters (`lang`, `embed`, `bare`) are preserved untouched.
+
 ## Vercel
 
 | Setting | Value |
@@ -59,3 +71,16 @@ root `README.md`.
 - `reference/`: the API, derived from `../SPEC.md`.
 - `../SPEC.md` remains the contract. If a page and the spec disagree, fix the
   page.
+
+## Feature status labels
+
+Pages carry a `status` frontmatter field when their feature is not yet in a
+stable release: `new`, `updated`, `reworking`, `experimental`, or
+`deprecated`. No field means stable. The same assignment lives in the
+`featureStatus` map in `.vitepress/config.mts` for the sidebar badge, and
+`npm run docs:check:links` fails when frontmatter (either locale) and the map
+disagree. Graduate labels when the release lands: `new` is removed for the
+release that ships it, `updated` lasts one release cycle, and a finished
+`reworking` page becomes `updated` for one cycle before going stable.
+`statusNote` adds one page-specific sentence to the callout (for example,
+which measurements are still missing).

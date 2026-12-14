@@ -1,3 +1,7 @@
+---
+description: Every option, its default, and how resistance, curve, and spring change the feel.
+---
+
 # Tuning
 
 Every option is read **once**, when the instance is created. There is no

@@ -27,6 +27,25 @@ features:
     details: The requestAnimationFrame loop is scheduled on demand and unscheduled the frame it goes idle. No idle ticker, no polling.
 ---
 
+## New and in progress
+
+Pages carry a status label when a feature is not yet in a stable release:
+<span class="eb-status eb-status--new">New</span> added for the next release,
+<span class="eb-status eb-status--updated">Updated</span> changed since the
+last one, <span class="eb-status eb-status--reworking">Re-Working</span> under
+active revision. No label means stable.
+
+- <span class="eb-status eb-status--new">New</span>
+  [Scroll indicator](/reference/scroll-indicator) — a transient elastic pill
+  beside the native scrollbar. This site runs one; scroll and watch the edge.
+  Start with [the how-to](/how-to/scroll-cue).
+- <span class="eb-status eb-status--reworking">Re-Working</span>
+  [Device measurement](/guide/device-measurement) — the protocol is being
+  revised while real-device results are collected.
+- <span class="eb-status eb-status--reworking">Re-Working</span>
+  This home page and the docs theme are being reworked; layout may shift
+  between visits while that work lands.
+
 ## Thirty seconds to the first pull
 
 ```bash

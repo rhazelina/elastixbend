@@ -1,3 +1,9 @@
+---
+description: A protocol for collecting comparable elastixbend measurements on real hardware.
+status: reworking
+statusNote: "iOS Safari measurements are still missing, so the device tables are incomplete."
+---
+
 # Device measurement protocol
 
 The numbers in the README come from headless Chromium on one Linux machine.

@@ -1,3 +1,7 @@
+---
+description: All createBend options, defaults, types, and units.
+---
+
 # Options
 
 ```ts

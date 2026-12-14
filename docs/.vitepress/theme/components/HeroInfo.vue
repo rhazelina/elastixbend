@@ -5,8 +5,9 @@ import ElasticWordmark from "./ElasticWordmark.vue";
 
 /**
  * Replaces VitePress' default `home-hero-info` block. The wordmark is the one
- * animated element on the page; the tagline stays ordinary text, and the action
- * buttons still come from frontmatter through VPHero.
+ * animated element owned by this block; the tagline sits under it at a larger
+ * measure, and the contract proof plus actions follow in the hero slots
+ * rendered by VPHero around this block.
  */
 const { frontmatter } = useData();
 const tagline = computed(() => frontmatter.value.hero?.tagline ?? "");

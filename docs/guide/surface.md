@@ -1,3 +1,7 @@
+---
+description: "The surface preset: content trails scroll velocity and catches up, whatever produced the scroll."
+---
+
 # Surface preset
 
 `preset: "surface"` makes content lean behind scroll velocity and catch up. It

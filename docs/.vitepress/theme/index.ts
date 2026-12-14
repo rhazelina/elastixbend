@@ -2,33 +2,41 @@ import DefaultTheme from "vitepress/theme";
 import type { Theme } from "vitepress";
 import { h } from "vue";
 import BendDemo from "./components/BendDemo.vue";
+import DocStatus from "./components/DocStatus.vue";
+import ScrollIndicator from "./components/ScrollIndicator.vue";
 import HeroInfo from "./components/HeroInfo.vue";
 import HeroProof from "./components/HeroProof.vue";
+import HeroStage from "./components/HeroStage.vue";
 import PlaygroundEmbed from "./components/PlaygroundEmbed.vue";
 import PlaygroundLink from "./components/PlaygroundLink.vue";
-import PresetTabs from "./components/PresetTabs.vue";
-import "./custom.css";
+import "./css/tokens.css";
+import "./css/hero.css";
+import "./css/doc.css";
+import "./css/components.css";
 
 /**
- * Keep the familiar VitePress navigation and search. The only additions are a
- * proof strip after the hero and a contextual next step after each doc page.
- * Components are registered globally so authors can use `<PresetTabs />` in
- * Markdown without importing it.
+ * Keep the familiar VitePress navigation and search. The hero carries the
+ * wordmark, tagline, actions, and contract strip; the live preset stage
+ * follows it, and each doc page ends with a contextual next step.
+ * BendDemo, HeroStage, and PlaygroundEmbed are registered globally so
+ * authors can use them in Markdown without importing.
  */
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component("BendDemo", BendDemo);
     app.component("HeroInfo", HeroInfo);
-    app.component("HeroProof", HeroProof);
+    app.component("HeroStage", HeroStage);
     app.component("PlaygroundEmbed", PlaygroundEmbed);
     app.component("PlaygroundLink", PlaygroundLink);
-    app.component("PresetTabs", PresetTabs);
   },
   Layout() {
     return h(DefaultTheme.Layout, null, {
       "home-hero-info": () => h(HeroInfo),
-      "home-hero-after": () => [h(HeroProof), h(PresetTabs)],
+      "home-hero-actions-after": () => h(HeroProof),
+      "home-hero-after": () => [h(HeroStage)],
+      "doc-before": () => h(DocStatus),
+      "layout-top": () => h(ScrollIndicator),
       "doc-after": () => h(PlaygroundLink),
     });
   },

@@ -1,3 +1,7 @@
+---
+description: "The default edge preset: a rubber-band pull at the start or end of the scroll container."
+---
+
 # Edge preset
 
 `preset: "edge"` (the default) pulls content outward when a wheel or touch

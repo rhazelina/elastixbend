@@ -1,3 +1,7 @@
+---
+description: Use scroller self so the band works inside a gallery, carousel, modal list, or chat panel.
+---
+
 # Scrolling containers
 
 The `edge` preset normally reads the document's scroll range. With

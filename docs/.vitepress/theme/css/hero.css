@@ -1,0 +1,200 @@
+/* Hallmark · waive 38ii · the elastic wordmark is italic variable type by user request · it is the library identity itself */
+/* Hero identity: the elastic wordmark, its tagline row, and the contract proof. */
+
+.VPHome .VPHero {
+  /* Tighter top for a compact first screen; the nav is fixed over the
+     hero, so its height stays part of the clearance. */
+  padding-top: calc(var(--vp-nav-height) + clamp(0rem, 5vw, 4rem));
+  padding-bottom: var(--eb-space-6);
+}
+
+.VPHero .name {
+  letter-spacing: -0.03em;
+}
+
+/* 48px controls: style, not size, distinguishes the primary action. */
+.VPHero .action {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.VPHero .action .VPButton {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.VPHero .actions {
+  margin-top: var(--eb-gap-stack);
+}
+
+.VPHero .text {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* ---------- wordmark ---------- */
+
+/* Anybody Variable carries the three axes the wordmark animates: wght, wdth
+   and ital. It is self-hosted under docs/public/fonts with its OFL license. */
+@font-face {
+  font-family: "Anybody Variable";
+  font-style: italic;
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+  src: url("/fonts/anybody-latin-wdth-italic.woff2") format("woff2-variations");
+}
+
+.hero-info {
+  width: 100%;
+}
+
+.elastic-wordmark {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  font-family: "Anybody Variable", var(--vp-font-family-base);
+  font-synthesis: none;
+  font-style: italic;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 600;
+  font-variation-settings: "wght" 600, "wdth" 100, "ital" 0;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  user-select: none;
+  color: var(--vp-c-text-1);
+}
+
+.elastic-wordmark span {
+  display: inline-block;
+  will-change: font-variation-settings;
+}
+
+.hero-tagline {
+  margin: var(--eb-gap-stack) 0 0;
+  max-width: 40rem;
+  color: var(--vp-c-text-2);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elastic-wordmark span {
+    will-change: auto;
+  }
+}
+
+/* ---------- contract proof strip ---------- */
+
+/* Rendered in the home-hero-actions-after slot, inside the hero container,
+   so its left edge is the wordmark's by construction. */
+.hero-proof {
+  margin-top: var(--eb-gap-block);
+  border-top: var(--eb-rule);
+  padding-top: var(--eb-space-4);
+}
+
+.hero-proof-line {
+  margin: 0 0 var(--eb-space-3);
+  color: var(--vp-c-text-1);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hero-proof-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--eb-space-6);
+  margin: 0;
+}
+
+.hero-proof-fact dt {
+  color: var(--vp-c-text-3);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.hero-proof-fact dd {
+  margin: var(--eb-space-1) 0 0;
+  color: var(--vp-c-text-1);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 768px) {
+  .hero-proof-fact:not(:first-child) {
+    border-left: var(--eb-rule);
+    padding-left: var(--eb-space-6);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-proof-facts {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .hero-proof-fact {
+    padding: var(--eb-space-2) 0;
+    border-top: var(--eb-rule);
+  }
+}
+
+/* ---------- feature band ---------- */
+
+/* One surface with dividers instead of four floating cards. A box should be
+   small relative to its container, and nested boxes make a page busy
+   (`boxes.md > Best practices`). */
+.VPFeatures .items {
+  border: var(--eb-rule);
+  border-radius: var(--eb-radius);
+  background: var(--vp-c-bg-alt);
+  overflow: hidden;
+  /* VitePress offsets this row by -8px for its gutters; zeroing the offset
+     puts its left edge on the hero column line. */
+  margin-left: 0;
+}
+
+.VPFeatures .item {
+  margin: 0;
+}
+
+.VPFeatures .box {
+  border-radius: 0;
+  background: transparent;
+}
+
+.VPFeatures .items {
+  counter-reset: feature-index;
+}
+
+.VPFeatures .box h2 {
+  text-wrap: balance;
+}
+
+.VPFeatures .box h2::before {
+  counter-increment: feature-index;
+  content: counter(feature-index, decimal-leading-zero) "  ";
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.78em;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+}
+
+@media (min-width: 768px) {
+  .VPFeatures .item:not(:last-child) .box {
+    border-right: var(--eb-rule);
+  }
+}
+
+@media (max-width: 767px) {
+  .VPFeatures .item:not(:last-child) .box {
+    border-bottom: var(--eb-rule);
+  }
+}

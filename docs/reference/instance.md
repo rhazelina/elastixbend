@@ -1,3 +1,7 @@
+---
+description: "The BendInstance surface: state, subscribe, and destroy."
+---
+
 # Instance & state
 
 ## `createBend`

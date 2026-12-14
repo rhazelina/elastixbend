@@ -1,3 +1,7 @@
+---
+description: Cases where elastixbend deliberately does nothing because behaviour belongs to the browser or stylesheet.
+---
+
 # Limitations
 
 Some behaviour belongs to the browser or the stylesheet. This page collects the

@@ -1,3 +1,7 @@
+---
+description: The debug entry point and what its overlay reports.
+---
+
 # Debug overlay
 
 A small read-only panel that shows `pull`, `velocity`, and `phase` while you

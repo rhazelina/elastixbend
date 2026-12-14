@@ -1,0 +1,201 @@
+/* Reading rhythm: focus, tables, prose measure, and how-to steps. */
+
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-2);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/*
+ * Tables: full width once there is room, horizontally scrollable on narrow
+ * screens with enough column width to stay readable.
+ */
+@media (min-width: 768px) {
+  .vp-doc table {
+    display: table;
+    width: 100%;
+  }
+
+  .vp-doc th {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 767px) {
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .vp-doc th,
+  .vp-doc td {
+    min-width: 7.5rem;
+  }
+
+  .vp-doc th {
+    white-space: nowrap;
+  }
+}
+
+/* ---------- reading rhythm ---------- */
+
+.vp-doc {
+  max-width: var(--eb-content);
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.7;
+}
+
+/* Prose reads at a fixed measure; tables and code blocks keep the full
+   content width because reference pages need the room. */
+.vp-doc p,
+.vp-doc li,
+.vp-doc blockquote {
+  max-width: var(--eb-prose);
+}
+
+.vp-doc p {
+  text-wrap: pretty;
+}
+
+.vp-doc h2 {
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  /* Section breaks are one divider rule plus one fluid gap step. */
+  border-top: var(--eb-rule);
+  margin-top: var(--eb-gap-section);
+  padding-top: var(--eb-gap-block);
+}
+
+.vp-doc > h2:first-child {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.vp-doc hr {
+  border: 0;
+  border-top: var(--eb-rule);
+  margin: var(--eb-gap-section) 0;
+}
+
+/* Home sections carry editorial numbers; doc pages do not. */
+.VPHome .vp-doc {
+  counter-reset: home-section;
+}
+
+.VPHome .vp-doc h2::before {
+  counter-increment: home-section;
+  content: counter(home-section, decimal-leading-zero) "  ";
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.72em;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+}
+
+/* Keep the accent for primary actions and the current tab. Inline code is
+   content, so it takes the content color and a soft surface instead. */
+.vp-doc :not(pre) > code {
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg-soft);
+}
+
+/* ---------- how-to reading rhythm ---------- */
+
+/* Numbering belongs here because the steps really are a sequence. */
+.how-to .vp-doc ol {
+  padding-left: 1.5rem;
+}
+
+.how-to .vp-doc ol > li {
+  margin-bottom: var(--eb-gap-block);
+  padding-left: var(--eb-space-2);
+}
+
+.how-to .vp-doc ol > li::marker {
+  color: var(--vp-c-brand-1);
+  font-family: var(--vp-font-family-mono);
+  font-weight: 600;
+}
+
+.how-to .vp-doc h2:is(#result, #caveat, #hasil, #catatan) + p {
+  margin-left: var(--eb-space-4);
+  padding: var(--eb-space-4);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--eb-radius);
+  background: var(--vp-c-bg-alt);
+}
+
+/* ---------- feature status labels ---------- */
+
+/* Sidebar items get their badge as a span in the item text (VitePress
+   renders it with v-html); pages get the full callout from DocStatus.
+   Colour is never the only signal: the text carries the meaning. */
+.eb-status {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 0.45rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.eb-status--new {
+  color: var(--vp-badge-tip-text);
+  background: var(--vp-badge-tip-bg);
+}
+
+.eb-status--updated {
+  color: var(--vp-badge-note-text);
+  background: var(--vp-badge-note-bg);
+}
+
+.eb-status--reworking {
+  color: var(--vp-badge-warning-text);
+  background: var(--vp-badge-warning-bg);
+}
+
+.eb-status--experimental {
+  color: var(--vp-badge-important-text);
+  background: var(--vp-badge-important-bg);
+}
+
+.eb-status--deprecated {
+  color: var(--vp-badge-danger-text);
+  background: var(--vp-badge-danger-bg);
+}
+
+.doc-status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--eb-space-3);
+  margin: 0 0 var(--eb-gap-block);
+  padding: var(--eb-space-3) var(--eb-space-4);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--eb-radius);
+  background: var(--vp-c-bg-alt);
+}
+
+.doc-status .eb-status {
+  flex: none;
+  margin-inline-start: 0;
+  margin-top: 0.15rem;
+}
+
+.doc-status-text {
+  margin: 0;
+  color: var(--vp-c-text-2);
+  font-size: 0.9rem;
+}
+
+.doc-status-text a {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}

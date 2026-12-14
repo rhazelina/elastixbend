@@ -1,0 +1,432 @@
+/* Hallmark · answered F7 · one bordered surface recipe is the docs component system on purpose · role weight comes from fill and type, not a different box per part */
+/* Components: preset comparison, live demo, playground embed, next step. */
+
+/* ---------- live preset stage ---------- */
+
+/* One rule separates the hero from the stage. The stage itself is the only
+   dark surface on the home page; its height is fixed so switching presets
+   never shifts the page below it. */
+.hero-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--eb-space-8);
+  align-items: start;
+  width: min(72rem, calc(100% - 3rem));
+  /* +8px compensates the feature band's negative top offset. */
+  margin: var(--eb-gap-block) auto calc(var(--eb-gap-section) + var(--eb-space-2));
+  border-top: var(--eb-rule);
+  padding-top: var(--eb-gap-block);
+}
+
+.stage-kicker {
+  margin: 0 0 var(--eb-space-3);
+  color: var(--vp-c-text-3);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.stage-viewport {
+  height: 22rem;
+  border-radius: var(--eb-radius);
+  background: var(--eb-stage-bg);
+  /* The panel colour doubles as the ink colour on the dark stage. */
+  color: var(--eb-stage-panel);
+  overflow: hidden;
+  padding: var(--eb-space-4);
+}
+
+.stage-scroll {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--eb-stage-panel);
+  color: var(--eb-stage-panel-ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.stage-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+.stage-track {
+  padding: var(--eb-space-6);
+}
+
+/* The edge demo needs real scroll travel inside its box before the pull. */
+.stage-track--tall {
+  min-height: 160%;
+  box-sizing: border-box;
+}
+
+.stage-marker {
+  margin: 0;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.75rem;
+  color: var(--eb-stage-panel-muted);
+}
+
+.stage-heading {
+  margin: var(--eb-space-3) 0 var(--eb-space-6);
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.stage-lines {
+  display: grid;
+  gap: var(--eb-space-3);
+  margin-bottom: var(--eb-space-8);
+}
+
+.stage-lines span {
+  display: block;
+  height: 0.8rem;
+  border-radius: 4px;
+  background: var(--eb-stage-line);
+}
+
+.stage-lines span:nth-child(1) {
+  width: 92%;
+}
+.stage-lines span:nth-child(2) {
+  width: 100%;
+}
+.stage-lines span:nth-child(3) {
+  width: 84%;
+}
+.stage-lines span:nth-child(4) {
+  width: 96%;
+}
+.stage-lines span:nth-child(5) {
+  width: 60%;
+}
+
+.stage-dragzone {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.stage-card {
+  touch-action: none;
+  display: grid;
+  gap: var(--eb-space-1);
+  place-content: center;
+  width: min(18rem, 80%);
+  height: 10rem;
+  border: 1px solid var(--eb-rule);
+  border-radius: var(--eb-radius);
+  background: var(--eb-stage-panel);
+  color: var(--eb-stage-panel-ink);
+  text-align: center;
+  cursor: grab;
+  user-select: none;
+}
+
+.stage-card:active {
+  cursor: grabbing;
+}
+
+.stage-card strong {
+  font-size: 1.1rem;
+}
+
+.stage-card span {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.78rem;
+  color: var(--eb-stage-panel-muted);
+}
+
+.preset-tablist {
+  display: flex;
+  gap: var(--eb-space-1);
+  padding-bottom: var(--eb-space-3);
+  border-bottom: var(--eb-rule);
+}
+
+.preset-tablist button {
+  min-height: 44px;
+  padding: var(--eb-space-2) var(--eb-space-4);
+  border: 0;
+  border-radius: calc(var(--eb-radius) - 4px);
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.preset-tablist button:hover {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+
+.preset-tablist button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.preset-tablist button[aria-selected="true"] {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.preset-panel {
+  padding-top: var(--eb-space-4);
+}
+
+.preset-code {
+  /* The tallest snippet sets the height so tab switches never shift. */
+  min-height: 8rem;
+  box-sizing: border-box;
+}
+
+/* Enter-only fade: panels are visible by default, including with
+   scripting off or reduced motion, and animate in from @starting-style. */
+@media (prefers-reduced-motion: no-preference) {
+  .preset-panel {
+    transition:
+      opacity 0.12s ease,
+      transform 0.12s ease;
+  }
+
+  @starting-style {
+    .preset-panel {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
+
+.preset-driver {
+  margin: 0 0 var(--eb-space-3);
+  color: var(--vp-c-text-1);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.preset-panel pre {
+  margin: 0 0 var(--eb-space-3);
+}
+
+.preset-note {
+  margin: 0;
+  color: var(--vp-c-text-2);
+  font-size: 0.85rem;
+}
+
+/* Below desktop the two columns squeeze the controls, so the stage stacks
+   under them at tablet width already, not only on phones. */
+@media (max-width: 1023px) {
+  .hero-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-viewport {
+    height: 18rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .preset-tablist button {
+    flex: 1;
+    min-height: 44px;
+    padding-inline: var(--eb-space-2);
+  }
+}
+
+/* ---------- contextual next step ---------- */
+
+.playground-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--eb-space-6);
+  margin-top: var(--eb-gap-section);
+  padding: var(--eb-space-4) var(--eb-space-6);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--eb-radius);
+  background: var(--vp-c-bg-alt);
+}
+
+.playground-kicker {
+  margin: 0 0 var(--eb-space-1);
+  color: var(--vp-c-text-3);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.playground-text {
+  margin: 0;
+  color: var(--vp-c-text-1);
+  font-size: 0.9rem;
+}
+
+.playground-action {
+  flex: none;
+  color: var(--vp-c-brand-1);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.playground-action:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .playground-link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--eb-space-3);
+  }
+}
+
+/* ---------- live library demo ---------- */
+
+.bend-demo {
+  margin: var(--eb-gap-block) 0;
+  padding: var(--eb-space-6);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--eb-radius);
+  background: var(--vp-c-bg-alt);
+}
+
+.bend-demo-card {
+  margin-top: var(--eb-space-4);
+  /* The declaration the recipe asks the consumer to write. */
+  touch-action: none;
+  display: grid;
+  gap: var(--eb-space-1);
+  place-content: center;
+  height: 10rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--eb-radius);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  text-align: center;
+  cursor: grab;
+  user-select: none;
+}
+
+.bend-demo-card:active {
+  cursor: grabbing;
+}
+
+.bend-demo-card strong {
+  font-size: 1.05rem;
+}
+
+.bend-demo-card span {
+  color: var(--vp-c-text-3);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.76rem;
+}
+
+.bend-demo-readout {
+  display: flex;
+  gap: var(--eb-space-8);
+  margin: 0;
+}
+
+.bend-demo-readout dt {
+  color: var(--vp-c-text-3);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.bend-demo-readout dd {
+  margin: 0;
+  color: var(--vp-c-text-1);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bend-demo-note {
+  margin: var(--eb-space-2) 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 0.85rem;
+}
+
+/* ---------- playground embed ---------- */
+
+.playground-embed {
+  margin: var(--eb-gap-section) 0;
+  padding: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--eb-radius);
+  overflow: hidden;
+  background: var(--vp-c-bg-alt);
+}
+
+.playground-embed-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--eb-space-4);
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+}
+
+.playground-embed-bar a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.playground-embed-bar a:hover {
+  text-decoration: underline;
+}
+
+.playground-embed iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--vp-c-bg);
+}
+
+.playground-embed figcaption {
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-3);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 767px) {
+  /* The 620px desktop embed height swallows a phone screen. The height
+     attribute still reserves the space; this only caps it on small screens. */
+  .playground-embed iframe {
+    height: clamp(30rem, 140vw, 34rem);
+  }
+}
+
+/* ---------- home column alignment ---------- */
+
+/* The hero, stage, feature band, and home markdown share the hero
+   container's left edge at every breakpoint. Measured from the wordmark
+   position: 24px mobile, 48px at 768, 64px at 1024, then the capped 72rem
+   container centers itself. Widths give back the same inset on the right. */
+.hero-stage {
+  margin-left: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .hero-stage {
+    width: min(72rem, calc(100% - 6rem));
+    margin-left: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-stage {
+    width: min(72rem, calc(100% - 8rem));
+    /* The hero container caps at 72rem and centers; follow its left edge. */
+    margin-left: max(64px, calc((100vw - 72rem) / 2));
+  }
+}

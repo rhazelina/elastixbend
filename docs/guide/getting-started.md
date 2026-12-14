@@ -1,3 +1,8 @@
+---
+description: Install elastixbend and add an elastic offset while the page keeps scrolling natively.
+status: updated
+---
+
 # Getting started
 
 `elastixbend` adds an elastic offset to an element while the page keeps
@@ -99,6 +104,21 @@ export function Page() {
 `<Bend>` renders a wrapper `<div>`, creates the instance on mount, and destroys
 it on unmount. Options are read once; remount with a `key` if they need to
 change. See [React](/guide/react).
+
+## Entry points
+
+The core is the only entry a bending page needs. Three optional entries sit
+beside it and are imported only if you use them:
+
+| Entry point | What it adds |
+|---|---|
+| `elastixbend/react` | The `<Bend>` component and hooks |
+| `elastixbend/debug` | A read-only overlay showing pull, velocity, and phase |
+| `elastixbend/scroll-indicator` | A transient elastic pill that mirrors scroll position beside the native scrollbar |
+
+The scroll indicator never writes scroll position or replaces the native
+scrollbar — it is a companion cue, and this site runs one. See
+[Show a scroll cue beside the scrollbar](/how-to/scroll-cue).
 
 ## Reduced motion
 
