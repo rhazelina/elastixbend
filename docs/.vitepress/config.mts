@@ -93,6 +93,7 @@ const enLabels: Labels = {
     "Scrolling containers",
     "Limitations",
     "Device measurement",
+    "Browser support",
   ],
   sidebarRecipes: [
     "iOS-style overscroll",
@@ -143,6 +144,7 @@ const idLabels: Labels = {
     "Kontainer scroll",
     "Keterbatasan",
     "Pengukuran perangkat",
+    "Dukungan browser",
   ],
   sidebarRecipes: [
     "Overscroll gaya iOS",
@@ -225,6 +227,7 @@ function themeFor(prefix: string, labels: Labels, withPlayground = false) {
               text: withStatus(labels.sidebarGuide[9], "guide/device-measurement"),
               link: p("/guide/device-measurement"),
             },
+            { text: labels.sidebarGuide[10], link: p("/guide/browser-support") },
           ],
         },
       ],

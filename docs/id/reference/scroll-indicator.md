@@ -14,10 +14,10 @@ import { attachScrollIndicator } from "elastixbend/scroll-indicator";
 
 const indicator = attachScrollIndicator({ idleFadeMs: 1200 });
 
-// scroller lokal, horizontal:
+// a local scroller, horizontal:
 // attachScrollIndicator({ scroller: gallery, axis: "x" });
 
-// nanti
+// later
 indicator.destroy();
 ```
 
@@ -27,13 +27,13 @@ indicator.destroy();
 function attachScrollIndicator(options?: ScrollIndicatorOptions): ScrollIndicatorHandle;
 
 interface ScrollIndicatorOptions {
-  scroller?: HTMLElement;               // absen = dokumen
+  scroller?: HTMLElement;               // absent = the document
   axis?: "x" | "y";                     // default "y"
-  bend?: BendInstance;                  // sumbu yang sama; mengaktifkan cue tepi
+  bend?: BendInstance;                  // same axis; enables the edge cue
   stretch?: number;                     // default 0.35
-  dotLag?: number;                      // detik, default 0.05
-  idleFadeMs?: number | null;           // default 1200; null = selalu terlihat
-  inset?: number;                       // px dari tepi, default 10
+  dotLag?: number;                      // seconds, default 0.05
+  idleFadeMs?: number | null;           // default 1200; null = always visible
+  inset?: number;                       // px from the edge, default 10
   thickness?: number;                   // px, default 14
   spring?: { stiffness?: number; damping?: number; mass?: number };
   respectReducedMotion?: boolean;       // default true
