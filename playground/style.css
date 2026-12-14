@@ -324,6 +324,25 @@ body.embed .spacer {
   font-weight: 600;
 }
 
+/* Sibling of the readout in the dock: pushes the controls to the far end
+   and shares the readout's panel styling. */
+.copy-link {
+  margin-inline-end: auto;
+  min-height: 36px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  color: var(--ink);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.8125rem;
+}
+
+.copy-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .spacer {
   height: 60vh;
 }
@@ -403,6 +422,11 @@ body.embed .spacer {
     margin: 0;
   }
 
+  .copy-link {
+    align-self: flex-start;
+    min-height: 44px;
+  }
+
   /* Keep page content clear of the fixed dock (readout chip plus the
      two-column controls are roughly 15rem tall at phone widths). */
   .page,
@@ -418,7 +442,8 @@ body.embed .spacer {
   /* Solid panels on small screens: the translucent fill let demo text
      bleed through the controls and made the sliders hard to read. */
   .readout,
-  .controls {
+  .controls,
+  .copy-link {
     background: var(--paper);
   }
 
