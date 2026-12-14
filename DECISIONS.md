@@ -477,3 +477,39 @@ after the split: core returns to 4.53 kB brotli, `react` (+core) sits at the
 5 kB limit, and `elastixbend/scroll-indicator` lands at 3.08 kB against its own
 3.25 kB budget in `.size-limit.json`. The budget is new, explicit, and measured;
 the core budget was not raised to pay for someone else's feature.
+
+## D28. 1.0 requires evidence, not just features
+
+0.6.0 shipped the scroll indicator still labelled "New", with the device
+table holding one published result and three pending rows. Calling the next
+release 1.0 on the strength of the feature list alone would promise two
+things the project has not yet earned: that the newest entry point is proven,
+and that the performance story holds on the hardware people actually use.
+So 1.0 is gated on evidence, recorded here so the goalposts do not move
+later without a new decision:
+
+- The iOS Safari rows (`edge` and `drag`) and the low-end Android row (`drag`)
+  in the device measurement guide are filled from real runs of the session
+  runbook, with raw JSON published under `docs/public/benchmarks/<version>/`
+  and passing `npm run bench:validate`. Headless runs and CPU-throttled runs
+  never fill a device row.
+- The scroll indicator finishes at least one full release cycle labelled
+  "New" without a blocking issue, and is only then promoted to stable (the
+  absence of a status label) in the same PR that removes the label.
+- The public surface of all four entry points (`elastixbend`, `/react`,
+  `/debug`, `/scroll-indicator`) is reviewed against SPEC one final time,
+  with no breaking change known to be waiting in the pipeline.
+- Deprecation policy from here on: a deprecated feature is announced in the
+  changelog and marked in SPEC, keeps working for at least one following
+  minor release, and is removed no earlier than the minor after that.
+- The browser support page mirrors the CI matrix as actually run. If CI ever
+  drops an engine, the page changes in the same PR, not afterwards.
+- Documentation versioning starts at 1.0. Until then the site documents the
+  latest release only, which is honest while the API can still move by
+  minor increments.
+
+Two things are explicitly not 1.0 blockers. A custom domain is deployment
+metadata: when one is bought, `DOCS_HOSTNAME` and the robots sitemap line
+follow it, and nothing in the library changes. VitePress being pre-stable is
+a documentation-tooling risk contained to the website; the published package
+does not depend on it, so it is monitored rather than gated on.
