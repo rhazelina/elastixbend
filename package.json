@@ -51,6 +51,9 @@
       ],
       "debug": [
         "dist/debug.d.ts"
+      ],
+      "scroll-indicator": [
+        "dist/scroll-indicator.d.ts"
       ]
     }
   },
@@ -70,10 +73,17 @@
       "import": "./dist/debug.js",
       "default": "./dist/debug.js"
     },
+    "./scroll-indicator": {
+      "types": "./dist/scroll-indicator.d.ts",
+      "import": "./dist/scroll-indicator.js",
+      "default": "./dist/scroll-indicator.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
     "dev": "vite",
+    "playground:dev": "vite",
+    "playground:build": "vite build",
     "build": "tsup",
     "preview": "vite preview",
     "lint": "oxlint",
@@ -91,7 +101,7 @@
     "docs:dev": "vite build --base /play/ --outDir ../docs/public/play && vitepress dev docs",
     "docs:build": "vite build --base /play/ --outDir ../docs/public/play && vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "docs:check:links": "node docs/scripts/check-links.mjs",
+    "docs:check:links": "node docs/scripts/check-links.mjs && node docs/scripts/check-status.mjs",
     "verify": "npm run lint && npm run typecheck && npm run test && npm run build && npm run lint:package && npm run size && npm run size:react && npm run docs:build && npm run docs:check:links",
     "prepublishOnly": "npm run verify"
   },

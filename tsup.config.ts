@@ -5,6 +5,7 @@ export default defineConfig({
     index: "src/index.ts",
     react: "src/react.tsx",
     debug: "src/debug.ts",
+    "scroll-indicator": "src/scroll-indicator.ts",
   },
   format: ["esm"],
   target: "es2020",

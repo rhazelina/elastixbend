@@ -26,6 +26,7 @@ export default defineConfig({
         framer: fileURLToPath(new URL("./playground/interop-framer.html", import.meta.url)),
         gsap: fileURLToPath(new URL("./playground/interop-gsap.html", import.meta.url)),
         surface: fileURLToPath(new URL("./playground/surface.html", import.meta.url)),
+        scrollIndicator: fileURLToPath(new URL("./playground/scroll-indicator.html", import.meta.url)),
       },
     },
   },

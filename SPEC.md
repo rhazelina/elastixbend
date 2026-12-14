@@ -10,7 +10,10 @@ A scroll **displacement** effect. While the page scrolls normally, the target
 element is moved by a small elastic offset and springs back.
 
 It is not a scroll library. It does not own scroll position, does not smooth
-scroll, and does not replace a native scrollbar.
+scroll, and does not replace a native scrollbar. The optional
+`elastixbend/scroll-indicator` entry (§4.6) is a passive companion to the
+native scrollbar: it reads scroll position and shows a transient elastic pill,
+and it never controls, hides, or replaces the native bar.
 
 ## 2. Hard constraints
 
@@ -30,8 +33,9 @@ These are invariants, not defaults. Code that breaks one is a bug.
 ## 3. Entry points
 
 ```
-elastixbend          → core, framework-agnostic
-elastixbend/react    → optional React binding
+elastixbend                 → core, framework-agnostic
+elastixbend/react           → optional React binding
+elastixbend/scroll-indicator → optional passive scroll indicator
 ```
 
 Both are ESM with `.d.ts`. There is no CommonJS build.
@@ -166,6 +170,56 @@ DEFAULT_* constants, and all public types.
 
 The preset host interface (`PresetHost`, `PresetModule`) is internal. It is
 typed but not exported, so a custom preset is not supported.
+
+### 4.6 Scroll indicator
+
+```ts
+function attachScrollIndicator(options?: ScrollIndicatorOptions): ScrollIndicatorHandle;
+```
+
+```ts
+interface ScrollIndicatorOptions {
+  scroller?: HTMLElement;               // absent = document
+  axis?: "x" | "y";                     // default "y"
+  bend?: BendInstance;                  // same axis; enables the edge cue
+  stretch?: number;                     // default 0.35
+  dotLag?: number;                      // seconds, default 0.05
+  idleFadeMs?: number | null;           // default 1200; null = always visible
+  inset?: number;                       // px from the edge, default 10
+  thickness?: number;                   // px across the axis, default 14
+  spring?: { stiffness?: number; damping?: number; mass?: number };
+  respectReducedMotion?: boolean;       // default true
+}
+interface ScrollIndicatorHandle { refresh(): void; destroy(): void; }
+```
+
+The indicator is a read-only companion to the native scrollbar. It listens
+passively to scroll, reads the scroll offset through its own cached geometry,
+and writes only `transform` and `opacity` on its own pill DOM. It never writes
+scroll position (C2 applies unchanged), never calls `preventDefault`, never
+sets `scrollbar-width`/`scrollbar-color` or any `::-webkit-scrollbar` rule,
+and keeps `pointer-events: none`, so it captures no pointer or keyboard input
+and a click lands on the page beneath it. It is `aria-hidden`: the native
+scrollbar remains the accessible position control, so the pill adds nothing
+for assistive technology to announce twice.
+
+The pill is transient by default: it appears while scrolling (or while a
+linked bend pulls at an edge) and fades after `idleFadeMs` of quiet. Its thumb
+length is the visible fraction of the content and its centre tracks
+`offset / limit`; scroll velocity stretches the thumb around that centre and
+lags the dot inside it, both on springs. A linked `bend` adds an outward
+stretch while it pulls at the start or end edge. Under
+`prefers-reduced-motion: reduce` (when `respectReducedMotion` is on) stretch,
+dot lag, and the fade transition are disabled; the thumb still follows scroll
+position because that movement is the user's own.
+
+With `scroller`, the pill is absolutely positioned inside that element and
+translated by the scroll offset each frame, staying inside the visible box so
+it does not enlarge the scroll range it measures. A static scroller is
+promoted to `position: relative` for the instance's lifetime and restored on
+`destroy()`. Options are read once, as in §4.2. The pure metric kernel
+(`computeScrollIndicatorMetrics`, `scrollVelocityNorm`) is exported from the
+entry for testing and for consumers building their own read-only rendering.
 
 ## 5. Presets
 
@@ -311,6 +365,10 @@ installed and the effect runs regardless of the preference.
 Not implemented:
 
 - Smooth scrolling / scroll hijacking, in any form.
+- An interactive custom scrollbar. The scroll indicator (§4.6) is a passive
+  companion only: it cannot be dragged, clicked, or focused, and it never
+  hides the native scrollbar. Consumers who want a controllable scrollbar
+  write their own — the library will not write scroll position for them.
 - A Lenis adapter or any scroll-library compatibility layer.
 - Custom presets from outside the package.
 - Server rendering of the effect itself. Importing is SSR-safe, and calling

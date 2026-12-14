@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { createBend } from "../src/core";
 import { Bend, type BendProps } from "../src/react";
 import { attachDebugOverlay } from "../src/debug";
+import { attachScrollIndicator } from "../src/scroll-indicator";
 import type { BendInstance } from "../src/types";
 
 /**
@@ -49,6 +50,14 @@ describe("createBend on the server", () => {
   it("returns a no-op debug overlay without a DOM", () => {
     const overlay = attachDebugOverlay({} as BendInstance);
     expect(() => overlay.destroy()).not.toThrow();
+  });
+
+  it("returns an inert scroll indicator without a DOM", () => {
+    const indicator = attachScrollIndicator();
+    expect(() => {
+      indicator.refresh();
+      indicator.destroy();
+    }).not.toThrow();
   });
 
   it("renders the React wrapper without touching a browser API", () => {
