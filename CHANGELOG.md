@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
 ### Added
 
 - `elastixbend/scroll-indicator`: a transient elastic pill (track, thumb, and
@@ -29,6 +31,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - First Android Chromium result recorded for the `edge` preset on a Pixel 10.
   It is one run with synthetic touch events, so it is published as a directional
   signal and not as iOS Safari evidence. The iOS rows remain unmeasured.
+- The docs site is now bilingual: a full Indonesian edition lives under `/id/`
+  with per-locale navigation, sidebar, search, and metadata. The English
+  edition stays at the root; `SPEC.md` remains the contract in English.
+- Playground slider configuration is encoded in the page URL (the control
+  keys, e.g. `?stiffness=260&curve=1`), so a tuned setup is a shareable link.
+  Invalid values fall back to the demo defaults, and moving a slider updates
+  the URL in place.
+- The home hero carries a live preset stage: the edge, surface, and drag
+  tabs run the exact snippets they display on a real bend surface.
 
 ### Changed
 
@@ -45,6 +56,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   gone, and the docs scripts run from the repository root.
 - Vercel, the docs CI job, Dependabot, and contributor docs now point at the
   root package. `npm run verify` includes the docs build and link check.
+- Docs layout spacing rebuilt on fluid gap tokens (`--eb-gap-section`,
+  `--eb-gap-block`, `--eb-gap-stack`) with one shared divider rule, and the
+  playground dock no longer overlaps demo content on narrow screens.
 
 ### Fixed
 
@@ -294,7 +308,8 @@ First public release.
 - `axis: "x"` is wired but no preset listens to horizontal input yet.
 - No Lenis adapter. Scroll ownership stays with whoever owns it.
 
-[Unreleased]: https://github.com/rhazelina/elastixbend/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/rhazelina/elastixbend/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/rhazelina/elastixbend/releases/tag/v0.6.0
 [0.5.0]: https://github.com/rhazelina/elastixbend/releases/tag/v0.5.0
 [0.4.0]: https://github.com/rhazelina/elastixbend/releases/tag/v0.4.0
 [0.3.0]: https://github.com/rhazelina/elastixbend/releases/tag/v0.3.0
