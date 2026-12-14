@@ -98,6 +98,7 @@
     "measure": "node measure/perf.mjs",
     "bench": "node measure/harness.mjs",
     "bench:compare": "node measure/compare.mjs",
+    "bench:validate": "node measure/validate-results.mjs",
     "docs:dev": "vite build --base /play/ --outDir ../docs/public/play && vitepress dev docs",
     "docs:build": "vite build --base /play/ --outDir ../docs/public/play && vitepress build docs",
     "docs:preview": "vitepress preview docs",

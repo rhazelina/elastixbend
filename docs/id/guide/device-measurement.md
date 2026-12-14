@@ -9,7 +9,10 @@ statusNote: "Pengukuran iOS Safari masih kosong, jadi tabel device belum lengkap
 Angka-angka di README berasal dari Chromium headless di satu mesin Linux.
 Angka-angka ini berguna untuk pemeriksaan regresi, bukan untuk klaim tentang
 ponsel nyata. Halaman ini mendefinisikan cara mengumpulkan data yang sebanding
-di hardware. Belum ada hasil device yang dipublikasikan.
+di hardware. Baru satu hasil device yang terpublikasi sejauh ini (Pixel 10,
+Android Chromium, di tabel di akhir); baris iOS Safari dan Android low-end
+masih pending. Runbook di bawah menyiapkan sesi yang dapat mengisinya tanpa
+mengubah protokolnya.
 
 ## Siapkan halamannya
 
@@ -39,13 +42,13 @@ CDP. Script ini membaca waktu frame dengan `performance.now()` dan
 
 ```bash
 # Baseline on one machine, with Chromium-only layout and style counters
-npm run bench -- --version 0.4.0 --device local --cdp --samples 3
+npm run bench -- --version <version> --device local --cdp --samples 3
 
 # Safari engine on a laptop, as a stand-in for the real device
-npm run bench -- --version 0.5.0 --device local --browser webkit --pages edge
+npm run bench -- --version <version> --device local --browser webkit --pages edge
 
 # A phone served from your machine over the LAN
-npm run bench -- --version 0.5.0 --device android-low \
+npm run bench -- --version <version> --device android-low \
   --base http://192.168.1.4:5173 --cdp
 ```
 
@@ -62,14 +65,14 @@ console, lalu jalankan:
 ```js
 copy(JSON.stringify(
   await __bendBenchEnvelope({
-    version: "0.5.0", device: "iphone-13", browser: "webkit", page: "edge"
+    version: "<version>", device: "iphone-13", browser: "webkit", page: "edge"
   }),
   null,
   2
 ));
 ```
 
-Simpan teks yang disalin ke `measure/results/0.5.0/iphone-13-webkit-edge.json`.
+Simpan teks yang disalin ke `measure/results/<version>/iphone-13-webkit-edge.json`.
 Envelope ini memiliki bentuk yang sama seperti file otomatis, jadi script
 perbandingan memperlakukan kedua sumber secara sama.
 
@@ -82,7 +85,7 @@ envelope atau jalankan ulang, alih-alih memperbaiki label setelah kejadian.
 ## Membandingkan versi
 
 ```bash
-npm run bench:compare -- measure/results/0.4.0 measure/results/0.5.0
+npm run bench:compare -- measure/results/<older-version> measure/results/<version>
 ```
 
 Hasil dicocokkan berdasarkan device, browser, dan halaman. Waktu frame, FPS,
@@ -129,6 +132,62 @@ Gunakan input yang sama di setiap device:
 Catat tiga run per gestur dan gunakan median. Frame pertama yang dingin
 berperilaku berbeda dari frame yang sudah hangat, jadi catat apakah run
 tersebut dingin.
+
+## Runbook sesi
+
+Ada dua jalur, dan satu run hanya boleh masuk ke salah satunya:
+
+- **Envelope otomatis**: input sintetis lewat `measure/browser-harness.js`.
+  Dapat dibandingkan antar-device. Hasil `mode: touch` di jalur ini adalah
+  sentuhan sintetis yang dikirim dari konsol, bukan gestur jari asli.
+- **Gestur manual asli**: jari di device fisik, direkam secara langsung.
+  Bernilai sebagai bukti rasa, tetapi tidak pernah dilabeli sebagai data
+  otomatis.
+
+Sebelum setiap sesi, di setiap device:
+
+1. Isi daya di atas 50% (atau biarkan device tercolok). Matikan Low Power Mode
+   atau battery saver, tetapkan kecerahan layar, dan tutup aplikasi latar
+   sebisa mungkin.
+2. Pertahankan device di LAN yang sama dengan mesin yang menyajikan playground.
+3. Catat model device, versi OS, dan versi browser yang persis terlebih dulu.
+4. Beri device waktu istirahat di antara run agar panas tidak menjadi variabel,
+   dan catat apakah run tersebut dingin atau hangat.
+
+Khusus iOS Safari:
+
+1. Di Mac, aktifkan menu Develop, sambungkan iPhone via USB, percayai komputer,
+   lalu buka Safari, Develop, iPhone Anda, Show Page Inspector.
+2. Safari memblokir paste di konsolnya sampai Anda mengetik `allow pasting`.
+   Lakukan itu sebelum menempel `measure/browser-harness.js`.
+3. Isi metadata envelope dari device yang sebenarnya. Bila `copy()` tidak
+   tersedia di konsol itu, pakai `console.log(JSON.stringify(..., null, 2))`
+   dan salin teks yang tercetak keluar dari inspector.
+4. Sebelum menyimpan, pastikan `userAgent` mengandung iPhone dan Safari. Lalu
+   biarkan validator memeriksa file yang disimpan (di bawah) sebelum boleh
+   dipublikasikan.
+
+Khusus Android low-end:
+
+1. Kelas targetnya adalah device entry-level dengan RAM paling banyak 4 GB.
+   Device apa pun di kelas itu sah, asalkan model persisnya dicatat.
+2. Inspeksi tab lewat USB (`chrome://inspect`) atau sajikan base URL LAN.
+   Catat counter layout dan script sebagai hilang kecuali memang ada sesi CDP
+   yang benar-benar menangkapnya di browser ini.
+
+Menerbitkan baris yang sudah terisi:
+
+```bash
+npm run bench:validate -- measure/results/<version>
+```
+
+1. Perbaiki atau jalankan ulang apa pun yang ditolak validator. Jangan pernah
+   membetulkan label agar cocok dengan file setelah kejadiannya.
+2. Salin JSON mentah yang dipilih ke `docs/public/benchmarks/<version>/`,
+   mengikuti file Pixel 10 yang sudah terpublikasi di sana.
+3. Isi baris hasil dari blok `summary`, tautkan JSON mentahnya di sebelahnya,
+   dan perbarui `statusNote` frontmatter hanya setelah baris iOS benar-benar
+   terisi.
 
 ## Aproksimasi low-end
 
