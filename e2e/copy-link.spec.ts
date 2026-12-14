@@ -5,7 +5,18 @@ test.describe("playground copy link", () => {
   test("copies the current configuration, including a slider change still in its debounce window", async ({
     page,
   }) => {
-    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    // Firefox and WebKit reject clipboard permissions in grantPermissions,
+    // so capture the write instead of depending on a real clipboard read.
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          writeText: async (text: string) => {
+            (window as unknown as { __copiedText?: string }).__copiedText = text;
+          },
+        },
+      });
+    });
     await open(page, "/edge.html?lang=en&stiffness=420");
 
     const button = page.locator(".copy-link");
@@ -20,7 +31,9 @@ test.describe("playground copy link", () => {
     await button.click();
 
     await expect(button).toHaveText("Copied");
-    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    const copied = await page.evaluate(
+      () => (window as unknown as { __copiedText?: string }).__copiedText ?? "",
+    );
     expect(copied).toContain("stiffness=300");
     expect(copied).toContain("lang=en");
   });
