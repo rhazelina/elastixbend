@@ -8,8 +8,10 @@ statusNote: "iOS Safari measurements are still missing, so the device tables are
 
 The numbers in the README come from headless Chromium on one Linux machine.
 They are useful for regression checks, not for claims about real phones. This
-page defines how to collect comparable data on hardware. No device results have
-been published yet.
+page defines how to collect comparable data on hardware. One device result has
+been published so far (Pixel 10, Android Chromium, in the table at the end);
+the iOS Safari and low-end Android rows are still pending. The runbook below
+prepares a session that can fill them without changing the protocol.
 
 ## Prepare the page
 
@@ -36,13 +38,13 @@ loop state from `window.__bendDebug.activeTaskCount()` in the playground.
 
 ```bash
 # Baseline on one machine, with Chromium-only layout and style counters
-npm run bench -- --version 0.4.0 --device local --cdp --samples 3
+npm run bench -- --version <version> --device local --cdp --samples 3
 
 # Safari engine on a laptop, as a stand-in for the real device
-npm run bench -- --version 0.5.0 --device local --browser webkit --pages edge
+npm run bench -- --version <version> --device local --browser webkit --pages edge
 
 # A phone served from your machine over the LAN
-npm run bench -- --version 0.5.0 --device android-low \
+npm run bench -- --version <version> --device android-low \
   --base http://192.168.1.4:5173 --cdp
 ```
 
@@ -59,14 +61,14 @@ console, then run:
 ```js
 copy(JSON.stringify(
   await __bendBenchEnvelope({
-    version: "0.5.0", device: "iphone-13", browser: "webkit", page: "edge"
+    version: "<version>", device: "iphone-13", browser: "webkit", page: "edge"
   }),
   null,
   2
 ));
 ```
 
-Save the copied text to `measure/results/0.5.0/iphone-13-webkit-edge.json`. The
+Save the copied text to `measure/results/<version>/iphone-13-webkit-edge.json`. The
 envelope has the same shape as the automated files, so the comparison script
 treats both sources alike.
 
@@ -79,7 +81,7 @@ rerun it rather than correcting the label after the fact.
 ## Comparing versions
 
 ```bash
-npm run bench:compare -- measure/results/0.4.0 measure/results/0.5.0
+npm run bench:compare -- measure/results/<older-version> measure/results/<version>
 ```
 
 Results are matched by device, browser, and page. Frame time, FPS, frame drops,
@@ -124,6 +126,60 @@ Use the same input on every device:
 
 Record three runs per gesture and use the median. A cold first frame behaves
 differently from a warm one, so note whether the run is cold.
+
+## Session runbook
+
+Two tracks exist, and a run belongs to exactly one of them:
+
+- **Automated envelope**: synthetic input through `measure/browser-harness.js`.
+  Comparable across devices. A `mode: touch` result here is synthetic touch
+  dispatched from the console, never a native finger gesture.
+- **Manual native gesture**: a finger on the physical device, recorded live.
+  Valuable as evidence of feel, but never labelled as automated data.
+
+Before every session, on every device:
+
+1. Charge above 50% (or keep the device plugged in). Turn Low Power Mode or
+   battery saver off, fix the screen brightness, and close background apps
+   where you can.
+2. Keep the device on the same LAN as the machine serving the playground.
+3. Write down the exact device model, OS version, and browser version first.
+4. Let the device rest between runs so heat does not become the variable, and
+   note whether each run was cold or warm.
+
+iOS Safari specifics:
+
+1. On the Mac, enable the Develop menu, connect the iPhone by USB, trust the
+   computer, then open Safari, Develop, your iPhone, Show Page Inspector.
+2. Safari blocks pasting into its console until you type `allow pasting`. Do
+   that before pasting `measure/browser-harness.js`.
+3. Fill the envelope metadata from the actual device. If `copy()` is not
+   available in that console, `console.log(JSON.stringify(..., null, 2))` and
+   copy the printed text out of the inspector instead.
+4. Before saving, confirm the `userAgent` contains iPhone and Safari. Then let
+   the validator check the saved file (below) before it can be published.
+
+Android low-end specifics:
+
+1. The target class is an entry-level device with at most 4 GB of RAM. Any
+   device in that class counts, provided the exact model is recorded.
+2. Inspect the tab over USB (`chrome://inspect`) or serve the LAN base URL.
+   Record layout and script counters as missing unless a CDP session actually
+   captured them on this browser.
+
+Publishing a filled row:
+
+```bash
+npm run bench:validate -- measure/results/<version>
+```
+
+1. Fix or rerun anything the validator rejects. Never correct a label to match
+   a file after the fact.
+2. Copy the chosen raw JSON to `docs/public/benchmarks/<version>/`, following
+   the Pixel 10 file already published there.
+3. Fill the result row from the `summary` block, link the raw JSON beside it,
+   and update the frontmatter `statusNote` only once an iOS row is truly
+   filled.
 
 ## Low-end approximation
 
