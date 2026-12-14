@@ -21,6 +21,9 @@ const dictionary: Record<string, Entry> = {
   },
   pages_label: { id: "Halaman", en: "Pages" },
   language_label: { id: "Bahasa", en: "Language" },
+  copy_link: { id: "Salin tautan", en: "Copy link" },
+  copied: { id: "Tersalin", en: "Copied" },
+  copy_failed: { id: "Gagal menyalin", en: "Copy failed" },
 
   top_edge: {
     id: "tarik di tepi atas atau bawah",
@@ -298,6 +301,16 @@ function translate(key: string): string | undefined {
   return dictionary[key]?.[language];
 }
 
+const languageListeners = new Set<(language: Language) => void>();
+
+/**
+ * Elements created after initI18n() ran miss the one-time apply(), so they
+ * subscribe here and re-render themselves on every language change.
+ */
+export function onLanguageChange(callback: (language: Language) => void): void {
+  languageListeners.add(callback);
+}
+
 function apply(): void {
   document.documentElement.lang = language;
 
@@ -324,6 +337,8 @@ function apply(): void {
     button.setAttribute("aria-pressed", String(chosen));
     button.classList.toggle("is-active", chosen);
   }
+
+  for (const callback of languageListeners) callback(language);
 }
 
 function setLanguage(next: Language): void {

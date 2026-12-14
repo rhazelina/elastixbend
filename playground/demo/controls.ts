@@ -52,15 +52,19 @@ export function mountControls(
 
   const params = new URLSearchParams(location.search);
   let writeTimer: ReturnType<typeof setTimeout> | null = null;
+  const writeUrlNow = (): void => {
+    if (writeTimer) clearTimeout(writeTimer);
+    writeTimer = null;
+    const next = new URLSearchParams(location.search);
+    for (const spec of specs) next.set(spec.key, String(state[spec.key]));
+    history.replaceState(null, "", `${location.pathname}?${next.toString()}`);
+  };
   const scheduleUrlWrite = (): void => {
     if (writeTimer) clearTimeout(writeTimer);
-    writeTimer = setTimeout(() => {
-      writeTimer = null;
-      const next = new URLSearchParams(location.search);
-      for (const spec of specs) next.set(spec.key, String(state[spec.key]));
-      history.replaceState(null, "", `${location.pathname}?${next.toString()}`);
-    }, 250);
+    writeTimer = setTimeout(writeUrlNow, 250);
   };
+  // A copy action must not read a URL that is still waiting out its debounce.
+  window.addEventListener("elastixbend:flush-config-url", writeUrlNow);
 
   for (const spec of specs) {
     const initial = resolveInitialValue(spec, params);
