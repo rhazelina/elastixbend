@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>elastixbend · scroll indicator</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <strong>scroll indicator</strong>
+      <span data-i18n="top_indicator">pil elastis mengikuti scroll, lalu menghilang</span>
+      <span class="grow"></span>
+      <a href="/" data-i18n="nav_all">semua preset</a>
+      <a href="https://github.com/rhazelina/elastixbend/issues/new/choose" data-i18n="nav_feedback">masukan</a>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="page">
+        <h1 data-i18n="indicator_h1">Gulir cepat, pill-nya memanjang</h1>
+        <p data-i18n="indicator_lede">
+          Pill transparan di tepi kanan mengikuti posisi scroll. Makin cepat gulirnya,
+          makin panjang pill dan makin tertinggal lingkaran di dalamnya. Berhenti
+          sebentar, pill memudar. Scrollbar native tidak disentuh dan tetap bisa
+          dipakai seperti biasa.
+        </p>
+        <p class="note" data-i18n="indicator_note">
+          Panel di bawah punya indikatornya sendiri. Keduanya hanya membaca posisi
+          scroll; tidak ada yang menulis posisi scroll atau menahan gestur.
+        </p>
+        <section class="indicator-scroller" id="panel" aria-label="Panel scroll lokal">
+          <div class="indicator-scroller-inner">
+            <p data-i18n="indicator_panel">Panel lokal. Gulir di sini.</p>
+            <div class="spacer"></div>
+            <p data-i18n="indicator_panel_end">Ujung panel.</p>
+          </div>
+        </section>
+        <div class="spacer"></div>
+        <p data-i18n="indicator_mid">Bagian tengah halaman. Gulir cepat ke atas dan ke bawah.</p>
+        <div class="spacer"></div>
+        <p data-i18n="indicator_bottom">Ujung bawah. Terus gulir untuk melihat cue tarikan edge.</p>
+        <div class="spacer"></div>
+      </div>
+    </main>
+
+    <script type="module" src="/demo/scroll-indicator.ts"></script>
+  </body>
+</html>

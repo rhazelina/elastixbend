@@ -439,3 +439,41 @@ to the core at runtime, only a type import, so importing the debug entry does
 not create a second copy of the kernel. `measure/size.mjs` checks that the debug
 attribute never appears in the core entry, which turns the separation into a
 test rather than a convention.
+
+## D26. The scroll indicator is a companion, never a scrollbar
+
+A pill track with a thumb and an inner dot is easy to draw, and the stretch
+and dot lag fall out of the existing spring. The hard question was whether the
+thumb should be draggable. Making it draggable means writing `scrollTop` /
+`scrollLeft` in response to pointer movement, which breaks C2, and replacing
+the native scrollbar breaks the stated non-goal in SPEC §1. Amending C2 for a
+control the browser already provides was not worth the invariant.
+
+So the pill is passive. It reads scroll position through the same geometry the
+presets use, writes only transforms on its own DOM, sets `pointer-events:
+none`, and fades while the page is idle. The native scrollbar is never hidden —
+the library does not write `scrollbar-width` or any `::-webkit-scrollbar` rule —
+and it stays the only position control, including for assistive technology,
+which is why the pill is `aria-hidden`. Transient by default is what keeps the
+two from competing: the native bar is the permanent control, the pill is a cue
+that something is moving.
+
+An interactive version remains possible later without breaking the motto: a
+consumer can build their own draggable thumb on the exported metric kernel and
+write their own scroll position. The library would still never write it.
+
+## D27. The indicator caches its own sizes; core geometry does not grow
+
+The first implementation added `clientSize`/`scrollSize` getters to
+`createGeometry`, shared by every entry through the core chunk. That pushed
+`react` (+core) 44 B over its 5 kB brotli limit (D23) while core itself stayed
+under, because the getter names ride in the shared chunk. The getters were
+removed and geometry reverted byte-for-byte.
+
+Instead the indicator entry measures client and scroll sizes itself, cached
+and re-measured only on creation, resize, a `ResizeObserver` tick on a local
+scroller, or a geometry limit change — never inside the frame tick. Measured
+after the split: core returns to 4.53 kB brotli, `react` (+core) sits at the
+5 kB limit, and `elastixbend/scroll-indicator` lands at 3.08 kB against its own
+3.25 kB budget in `.size-limit.json`. The budget is new, explicit, and measured;
+the core budget was not raised to pay for someone else's feature.

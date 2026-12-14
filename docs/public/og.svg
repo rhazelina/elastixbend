@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fbf9f4"/>
+  <rect x="72" y="252" width="1056" height="2" fill="#d5cfc2"/>
+  <text x="72" y="238" font-family="Arial, Helvetica, sans-serif" font-style="italic" font-weight="700" font-size="96" letter-spacing="-3" fill="#17150f">elastixbend</text>
+  <text x="72" y="330" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#4a443a">Elastic scroll displacement that never hijacks scroll.</text>
+  <text x="72" y="386" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#6a6357">passive listeners · scroll never written · 4.53 kB brotli</text>
+  <rect x="72" y="540" width="56" height="8" fill="#9a3412"/>
+</svg>

@@ -175,6 +175,30 @@ const dictionary: Record<string, Entry> = {
   },
   bottom_page: { id: "Ujung halaman.", en: "Bottom of the page." },
 
+  top_indicator: {
+    id: "pil elastis mengikuti scroll, lalu menghilang",
+    en: "an elastic pill follows scroll, then fades",
+  },
+  indicator_h1: { id: "Gulir cepat, pill-nya memanjang", en: "Scroll fast, the pill stretches" },
+  indicator_lede: {
+    id: "Pill transparan di tepi kanan mengikuti posisi scroll. Makin cepat gulirnya, makin panjang pill dan makin tertinggal lingkaran di dalamnya. Berhenti sebentar, pill memudar. Scrollbar native tidak disentuh dan tetap bisa dipakai seperti biasa.",
+    en: "A translucent pill at the right edge follows scroll position. The faster you scroll, the longer the pill and the further its inner dot trails. Pause briefly and the pill fades. The native scrollbar is untouched and keeps working as always.",
+  },
+  indicator_note: {
+    id: "Panel di bawah punya indikatornya sendiri. Keduanya hanya membaca posisi scroll; tidak ada yang menulis posisi scroll atau menahan gestur.",
+    en: "The panel below has its own indicator. Both only read scroll position; neither writes scroll position or holds a gesture.",
+  },
+  indicator_panel: { id: "Panel lokal. Gulir di sini.", en: "Local panel. Scroll here." },
+  indicator_panel_end: { id: "Ujung panel.", en: "End of the panel." },
+  indicator_mid: {
+    id: "Bagian tengah halaman. Gulir cepat ke atas dan ke bawah.",
+    en: "Middle of the page. Scroll quickly up and down.",
+  },
+  indicator_bottom: {
+    id: "Ujung bawah. Terus gulir untuk melihat cue tarikan edge.",
+    en: "Bottom of the page. Keep scrolling to see the edge-pull cue.",
+  },
+
   hub_lede: {
     id: "Tiga preset, satu inti. Tidak ada yang menulis posisi scroll, dan tidak ada yang memanggil <code>preventDefault</code> pada gestur scroll.",
     en: "Three presets, one core. Nothing writes scroll position, and nothing calls <code>preventDefault</code> on a scroll gesture.",
@@ -211,6 +235,10 @@ const dictionary: Record<string, Entry> = {
     id: "ScrollTrigger menganimasi konten, band tetap membaca scroll.",
     en: "ScrollTrigger animates content, the band keeps reading scroll.",
   },
+  hub_indicator: {
+    id: "Pill elastis transparan mengikuti posisi scroll lalu memudar. Pendamping native scrollbar, bukan penggantinya.",
+    en: "A transient elastic pill follows scroll position, then fades. A companion to the native scrollbar, never a replacement.",
+  },
   hub_why_h2: { id: "Kenapa tiga", en: "Why three" },
   hub_why: {
     id: 'Semuanya memakai pegas dan renderer yang sama. Bedanya hanya target: <code>edge</code> membaca gestur di tepi dokumen, <code>surface</code> membaca kecepatan scroll, <code>drag</code> mengikuti pointer di dalam elemennya sendiri. Sumbu dipilih lewat <code>axis: "x"</code>. Tidak ada preset yang menulis posisi scroll. <code>drag</code> satu-satunya yang menahan gestur, dan itu hanya bisa karena halaman menyerahkan area kecil lewat <code>touch-action: none</code>.',
@@ -230,6 +258,10 @@ const titles: Record<string, Entry> = {
   "nested.html": {
     id: "elastixbend · nested scroller",
     en: "elastixbend · nested scroller",
+  },
+  "scroll-indicator.html": {
+    id: "elastixbend · scroll indicator",
+    en: "elastixbend · scroll indicator",
   },
   "index.html": {
     id: "elastixbend playground",

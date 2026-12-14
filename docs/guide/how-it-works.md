@@ -1,3 +1,7 @@
+---
+description: How the spring, scheduler, and renderers produce a bounded offset without writing scroll position.
+---
+
 # How it works
 
 ## Displacement, not scrolling

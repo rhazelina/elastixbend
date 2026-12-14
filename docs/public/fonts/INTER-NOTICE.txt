@@ -1,0 +1,7 @@
+Inter (inter-roman-latin.woff2, inter-roman-latin-ext.woff2,
+inter-italic-latin.woff2, inter-italic-latin-ext.woff2) is licensed under the
+SIL Open Font License 1.1. Copyright (c) The Inter Project Authors.
+Full license text: https://openfontlicense.org/licenses/OFL-1.1
+
+Anybody Variable (anybody-latin-wdth-italic.woff2) is licensed under the
+SIL Open Font License 1.1; see LICENSE in this directory.

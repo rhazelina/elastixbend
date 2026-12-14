@@ -1,3 +1,7 @@
+---
+description: Transform and CSS variable renderers, and when to compose your own transform.
+---
+
 # Renderers
 
 The renderer decides how the computed pull reaches the DOM. The physics is

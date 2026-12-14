@@ -1,3 +1,7 @@
+---
+description: "The React binding at elastixbend/react: hooks and components without frame-rate re-renders."
+---
+
 # React
 
 The binding lives at a separate entry point so the core stays framework-free:

@@ -47,6 +47,12 @@ if (readFileSync("dist/index.js", "utf8").includes("data-elastixbend-debug")) {
   throw new Error("debug overlay leaked into the core entry");
 }
 
+// The scroll indicator is opt-in for the same reason: its pill DOM and
+// geometry cadence belong in `elastixbend/scroll-indicator` only.
+if (readFileSync("dist/index.js", "utf8").includes("data-elastixbend-scroll-indicator")) {
+  throw new Error("scroll indicator leaked into the core entry");
+}
+
 const reactExternal = ["react", "react-dom", "react/jsx-runtime"];
 
 report(
@@ -60,6 +66,10 @@ report(
 report(
   "react binding + core",
   esbuild("dist/react.js", "/tmp/eb-react-full.min.js", reactExternal),
+);
+report(
+  "scroll-indicator",
+  esbuild("dist/scroll-indicator.js", "/tmp/eb-indicator.min.js", []),
 );
 
 // Guard against a stale build silently passing: the chunk must exist and be non-empty.

@@ -200,6 +200,32 @@ if (import.meta.env.DEV) {
 }
 ```
 
+### Scroll indicator
+
+`elastixbend/scroll-indicator` draws a transient elastic pill — a track, a
+thumb, and a dot inside the thumb — that follows scroll position beside the
+native scrollbar. Scroll fast and the pill stretches while its dot trails;
+pause and it fades. It reads scroll position and writes transforms on its own
+DOM only: it never writes scroll position, never hides or replaces the native
+scrollbar, and captures no input (`pointer-events: none` everywhere).
+
+```ts
+import { attachScrollIndicator } from "elastixbend/scroll-indicator";
+
+const indicator = attachScrollIndicator({ bend, idleFadeMs: 1200 });
+// a local scroller instead of the document:
+// attachScrollIndicator({ scroller: gallery, axis: "x" });
+
+// later
+indicator.destroy();
+```
+
+Passing the `BendInstance` adds one cue: while the band pulls at an edge, the
+pill stretches outward with it. The pill is `aria-hidden` — the native
+scrollbar stays the accessible control. Theme it from your CSS with
+`--bend-scrollbar-track`, `--bend-scrollbar-thumb`, and `--bend-scrollbar-dot`.
+Full contract in [`SPEC.md`](./SPEC.md) §4.6.
+
 ### Server rendering
 
 Importing the package is safe on the server. Calling `createBend` without
@@ -271,6 +297,7 @@ Reproduce with `npm run size` and `npm run measure`.
 | `elastixbend` (core) | **4.53 kB** | 5.24 kB | 5 kB |
 | `elastixbend/react` (binding only) | not applicable | **0.57 kB** | 1.5 kB |
 | `elastixbend/react` (binding + core) | **4.99 kB** | 5.43 kB | 5 kB |
+| `elastixbend/scroll-indicator` | **3.08 kB** | 3.50 kB | 3.25 kB |
 
 The React binding is reported two ways on purpose: on its own (0.57 kB, what it
 adds to a page that already imported the core) and bundled with the core
@@ -415,7 +442,10 @@ Test layout:
 | `test/renderers.test.ts` | both renderers, style restoration, reduced motion |
 | `test/core.test.ts` | full preset behaviour, lifecycle, reduced motion |
 | `test/react.test.tsx` | stable instance, phase, ref-without-render |
+| `test/scrollIndicatorMetrics.test.ts` | indicator geometry: progress, stretch, dot clamp, velocity norm |
+| `test/scrollIndicator.test.ts` | indicator lifecycle, fade, loop sleep, reduced motion, element mode |
 | `e2e/bend.spec.ts` | real browser: edge/surface/touch/reduced motion |
+| `e2e/scroll-indicator.spec.ts` | real browser: pill shows/stretches/fades, clicks pass through, native bar untouched |
 | `e2e/contract.spec.ts` | **never cancels a gesture, never writes scroll** |
 
 The `e2e/contract.spec.ts` file exists to keep constraints C1 and C2 honest. If
