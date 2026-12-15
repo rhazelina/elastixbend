@@ -14,7 +14,7 @@ npm install elastixbend
 Zero runtime dependencies. React is an optional peer, only if you import
 `elastixbend/react`.
 
-Documentation: **https://elastixbend.vercel.app**
+Documentation: **https://elastixbend.vercel.app** [ Temporary use **https://docs-theta-ochre.vercel.app/** ]
 
 Before opening an issue or a pull request, read [CONTRIBUTING.md](CONTRIBUTING.md).
 All participants are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
